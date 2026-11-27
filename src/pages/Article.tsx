@@ -32,13 +32,13 @@ export function Article({ slug = '' }: { slug?: string }) {
     <>
       <article className="pb-16 pt-28 sm:pt-36">
         <Container size="md">
-          <Link href="/news" className="inline-flex min-h-10 items-center gap-2 rounded-[8px] text-[15px] text-muted transition-colors hover:text-white">
+          <Link href="/blog" className="inline-flex min-h-10 items-center gap-2 rounded-[8px] text-[15px] text-muted transition-colors hover:text-white">
             <ArrowLeft className="size-4" aria-hidden />
-            All news
+            Voltar ao blog
           </Link>
           <Reveal>
             <p className="mt-6 flex gap-3 text-[14px]">
-              <span className="font-medium text-plasma-text">{post.category}</span>
+              <span className="font-medium text-violet-text">{post.category}</span>
               <time dateTime={post.date} className="text-faint">
                 {formatDate(post.date)}
               </time>
@@ -59,10 +59,10 @@ export function Article({ slug = '' }: { slug?: string }) {
           <div className="mt-10 flex items-center gap-3 border-t border-white/10 pt-6">
             <Button variant="secondary" size="sm" onClick={copy}>
               {copied === 'done' ? <Check className="size-4" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
-              {copied === 'done' ? 'Link copied' : 'Copy link'}
+              {copied === 'done' ? 'Link copiado' : 'Copiar link'}
             </Button>
             <span role="status" className="text-[14px] text-faint">
-              {copied === 'error' ? 'Copying is blocked here. Copy the address bar instead.' : ''}
+              {copied === 'error' ? 'A cópia foi bloqueada aqui. Copie o endereço da barra.' : ''}
             </span>
           </div>
         </Container>
@@ -70,7 +70,7 @@ export function Article({ slug = '' }: { slug?: string }) {
       <section aria-labelledby="more-title" className="pb-24">
         <Container size="xl">
           <h2 id="more-title" className="text-[24px] font-medium tracking-[-0.02em]">
-            More from Tidewell
+            Mais da Nexora
           </h2>
           <ul className="mt-8 grid gap-x-6 gap-y-12 md:grid-cols-3">
             {more.map((p) => (

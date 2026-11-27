@@ -11,14 +11,14 @@ import { Nav } from './sections/Nav'
 // Inner pages load on demand so the landing page ships alone.
 const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ slug?: string }>>>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] })))
-const Technology = page(() => import('./pages/Technology'), 'Technology')
-const Applications = page(() => import('./pages/Applications'), 'Applications')
+const Services = page(() => import('./pages/Services'), 'Services')
+const Solutions = page(() => import('./pages/Solutions'), 'Solutions')
 const Company = page(() => import('./pages/Company'), 'Company')
 const Careers = page(() => import('./pages/Careers'), 'Careers')
 const Job = page(() => import('./pages/Job'), 'Job')
-const News = page(() => import('./pages/News'), 'News')
+const Blog = page(() => import('./pages/Blog'), 'Blog')
 const Article = page(() => import('./pages/Article'), 'Article')
-const EarlyAccess = page(() => import('./pages/EarlyAccess'), 'EarlyAccess')
+const Quote = page(() => import('./pages/Quote'), 'Quote')
 const Contact = page(() => import('./pages/Contact'), 'Contact')
 const StyleGuide = page(() => import('./pages/StyleGuide'), 'StyleGuide')
 
@@ -31,15 +31,15 @@ type Route = { path: string; title: string | ((p: Params) => string | null); ren
 
 const routes: Route[] = [
   { path: '/', title: brand.name, render: () => <Home /> },
-  { path: '/technology', title: 'Technology', render: () => <Technology /> },
-  { path: '/applications', title: 'Applications', render: () => <Applications /> },
-  { path: '/company', title: 'Company', render: () => <Company /> },
-  { path: '/careers', title: 'Careers', render: () => <Careers /> },
-  { path: '/careers/:slug', title: (p) => jobs.find((j) => j.slug === p.slug)?.title ?? null, render: (p) => <Job slug={p.slug} /> },
-  { path: '/news', title: 'News', render: () => <News /> },
-  { path: '/news/:slug', title: (p) => posts.find((x) => x.slug === p.slug)?.title ?? null, render: (p) => <Article slug={p.slug} /> },
-  { path: '/early-access', title: 'Early access', render: () => <EarlyAccess /> },
-  { path: '/contact', title: 'Contact', render: () => <Contact /> },
+  { path: '/servicos', title: 'Serviços', render: () => <Services /> },
+  { path: '/solucoes', title: 'Soluções', render: () => <Solutions /> },
+  { path: '/empresa', title: 'Empresa', render: () => <Company /> },
+  { path: '/carreiras', title: 'Carreiras', render: () => <Careers /> },
+  { path: '/carreiras/:slug', title: (p) => jobs.find((j) => j.slug === p.slug)?.title ?? null, render: (p) => <Job slug={p.slug} /> },
+  { path: '/blog', title: 'Blog', render: () => <Blog /> },
+  { path: '/blog/:slug', title: (p) => posts.find((x) => x.slug === p.slug)?.title ?? null, render: (p) => <Article slug={p.slug} /> },
+  { path: '/orcamento', title: 'Orçamento', render: () => <Quote /> },
+  { path: '/contato', title: 'Contato', render: () => <Contact /> },
   { path: '/styleguide', title: 'Style guide', render: () => <StyleGuide /> },
 ]
 
@@ -60,10 +60,10 @@ export function App() {
   const hit = resolve(path)
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
-  const title = hit ? hit.title : 'Page not found'
+  const title = hit ? hit.title : 'Página não encontrada'
 
   useEffect(() => {
-    document.title = title === brand.name ? `${brand.name}: maritime fusion power` : `${title} | ${brand.name}`
+    document.title = title === brand.name ? `${brand.name}: criação de sites e lojas` : `${title} | ${brand.name}`
   }, [title])
 
   // On navigation: jump to the hash target (after the page renders) or the
@@ -95,7 +95,7 @@ export function App() {
         href="#main"
         className="sr-only rounded-control bg-white px-5 py-2.5 text-[14px] font-medium text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]"
       >
-        Skip to content
+        Ir para o conteúdo
       </a>
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">

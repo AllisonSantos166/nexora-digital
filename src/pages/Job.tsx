@@ -59,13 +59,13 @@ export function Job({ slug = '' }: { slug?: string }) {
   return (
     <article className="pb-24 pt-28 sm:pt-36">
       <Container size="xl">
-        <Link href="/careers" className="inline-flex min-h-10 items-center gap-2 rounded-[8px] text-[15px] text-muted transition-colors hover:text-white">
+        <Link href="/carreiras" className="inline-flex min-h-10 items-center gap-2 rounded-[8px] text-[15px] text-muted transition-colors hover:text-white">
           <ArrowLeft className="size-4" aria-hidden />
-          All roles
+          Todas as vagas
         </Link>
         <div className="mt-6 grid gap-12 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
-            <p className="flex flex-wrap gap-x-4 text-[14px] font-medium text-plasma-text">
+            <p className="flex flex-wrap gap-x-4 text-[14px] font-medium text-violet-text">
               <span>{job.team}</span>
               <span>{job.location}</span>
               <span>{job.type}</span>
@@ -76,8 +76,8 @@ export function Job({ slug = '' }: { slug?: string }) {
             </div>
             <p className="mt-4 max-w-[560px] text-[18px] leading-[1.55] text-muted">{job.summary}</p>
             {[
-              { title: 'What you’ll do', items: job.responsibilities },
-              { title: 'What you bring', items: job.requirements },
+              { title: 'O que você vai fazer', items: job.responsibilities },
+              { title: 'O que esperamos', items: job.requirements },
             ].map((s) => (
               <section key={s.title} className="mt-10">
                 <h2 className="text-[20px] font-medium tracking-[-0.02em]">{s.title}</h2>
@@ -91,14 +91,14 @@ export function Job({ slug = '' }: { slug?: string }) {
               {done ? (
                 <div className="flex flex-col items-start gap-4" role="status">
                   <SuccessMark />
-                  <h2 className="text-[24px] font-medium tracking-[-0.02em]">Application sent</h2>
-                  <p className="text-[16px] text-muted">Thanks for applying. A member of the {job.team.toLowerCase()} team reads every application and will reply within a week.</p>
+                  <h2 className="text-[24px] font-medium tracking-[-0.02em]">Candidatura enviada</h2>
+                  <p className="text-[16px] text-muted">Obrigado pelo interesse. Lemos todas as candidaturas e respondemos em até uma semana.</p>
                   <div className="flex flex-wrap gap-2">
-                    <ButtonLink href="/careers" variant="secondary">
-                      See other roles
+                    <ButtonLink href="/carreiras" variant="secondary">
+                      Ver outras vagas
                     </ButtonLink>
                     <Button variant="ghost" onClick={() => setApplied((a) => a.filter((x) => x !== slug))}>
-                      Apply again
+                      Candidatar de novo
                     </Button>
                   </div>
                 </div>
@@ -106,36 +106,36 @@ export function Job({ slug = '' }: { slug?: string }) {
                 <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-labelledby="apply-title">
                   <div>
                     <h2 id="apply-title" className="text-[24px] font-medium tracking-[-0.02em]">
-                      Apply for this role
+                      Candidate-se a esta vaga
                     </h2>
-                    <p className="mt-1 text-[14px] text-faint">Your draft saves on this device as you type.</p>
+                    <p className="mt-1 text-[14px] text-faint">Seu rascunho é salvo neste dispositivo enquanto você digita.</p>
                   </div>
-                  {serverError ? <Notice tone="error" title="We couldn’t send that">{serverError}</Notice> : null}
+                  {serverError ? <Notice tone="error" title="Não conseguimos enviar">{serverError}</Notice> : null}
                   <div data-field="name">
-                    <Field label="Full name" error={errors.name}>
+                    <Field label="Nome completo" error={errors.name}>
                       {(p) => <Input {...p} autoComplete="name" value={draft.name} onChange={(e) => set('name', e.target.value)} />}
                     </Field>
                   </div>
                   <div data-field="email">
-                    <Field label="Email" error={errors.email}>
+                    <Field label="E-mail" error={errors.email}>
                       {(p) => <Input {...p} type="email" autoComplete="email" value={draft.email} onChange={(e) => set('email', e.target.value)} />}
                     </Field>
                   </div>
                   <div data-field="link">
-                    <Field label="CV or portfolio link" hint="LinkedIn, a PDF link or a personal site." error={errors.link}>
+                    <Field label="Currículo ou portfólio" hint="LinkedIn, link de PDF ou site pessoal." error={errors.link}>
                       {(p) => <Input {...p} type="url" inputMode="url" placeholder="https://" value={draft.link} onChange={(e) => set('link', e.target.value)} />}
                     </Field>
                   </div>
                   <div data-field="note">
-                    <Field label="Something you built" hint="A short note on hardware you’ve made work." error={errors.note}>
+                    <Field label="Algo que você fez" hint="Um parágrafo sobre um projeto que te orgulha." error={errors.note}>
                       {(p) => <Textarea {...p} value={draft.note} onChange={(e) => set('note', e.target.value)} />}
                     </Field>
                   </div>
                   <Button type="submit" size="lg" loading={busy}>
-                    {busy ? 'Sending' : 'Send application'}
+                    {busy ? 'Enviando' : 'Enviar candidatura'}
                   </Button>
-                  <TextLink href="/contact?topic=general" tone="muted" className="self-start text-[14px]">
-                    Questions first? Contact us
+                  <TextLink href="/contato?topic=outro" tone="muted" className="self-start text-[14px]">
+                    Dúvidas? Fale com a gente
                   </TextLink>
                 </form>
               )}

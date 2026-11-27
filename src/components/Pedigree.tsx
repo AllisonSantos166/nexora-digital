@@ -1,9 +1,9 @@
 import { cx } from '../lib/cx'
 
 /*
-  The strip of former employers and universities on the team card. Names are
-  placeholders set as typographic wordmarks (no real logos); replace them in
-  content.ts with your own, or swap the spans for logo files.
+  The strip of client names on the team card. They are typographic wordmarks
+  (no real logos); replace them in content.ts with your own, or swap the spans
+  for logo files.
 */
 type Mark = { name: string; style: 'wide' | 'mono' | 'serif-caps' | 'serif' }
 
@@ -17,7 +17,7 @@ const styles: Record<Mark['style'], string> = {
 export function Pedigree({ marks, className }: { marks: Mark[]; className?: string }) {
   return (
     <ul
-      aria-label="Where our team has worked and studied"
+      aria-label="Marcas que confiam na Nexora"
       className={cx('flex items-center justify-between gap-2 overflow-hidden rounded-[18px] bg-black/90 px-4 py-3.5 text-white/90 ring-1 ring-white/10', className)}
     >
       {marks.map((m) => (

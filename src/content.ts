@@ -4,281 +4,260 @@
 */
 
 export const brand = {
-  name: 'Tidewell Fusion',
-  short: 'Tidewell',
-  tagline: 'Fusion power for ships that never refuel.',
-  email: 'hello@tidewell.example',
-  pressEmail: 'press@tidewell.example',
-  address: ['Pier 70, Building 12', 'San Francisco, CA 94107'],
+  name: 'Nexora Digital',
+  short: 'NEXORA',
+  suffix: 'DIGITAL',
+  tagline: 'Sites que fazem sua marca crescer.',
+  email: 'contato@nexoradigital.com.br',
+  pressEmail: 'imprensa@nexoradigital.com.br',
+  address: ['Estúdio em São Paulo', 'Projetos em todo o Brasil'],
 }
 
-/*
-  Every photo and render on the site goes through this one map. The files in
-  public/images are generated stand-ins: swap in real photography by dropping
-  files there and changing the paths here. Renders marked "cut-out" need a
-  transparent background. Diagrams, icons and the reactor explorer stay SVG.
-*/
+/* Every image on the site goes through this one map. */
 export const photos = {
-  /** Shown through the thermal filter (ThermalImage), so any portrait works. */
-  crew: '/images/crew.webp',
-  /** Cut-out render of the reactor module: home hero and the prototype card. */
-  reactor: '/images/reactor.webp',
-  /** Cut-out holographic vessels: "Who we’re building for" and the Applications hero. */
-  shipCargo: '/images/ship-cargo.webp',
-  shipFrigate: '/images/ship-frigate.webp',
-  /** Applications page: one photo per market. */
-  seaCargo: '/images/sea-cargo.webp',
-  seaFrigate: '/images/sea-frigate.webp',
-  seaOffshore: '/images/sea-offshore.webp',
-  /** News covers (posts[].image). */
-  newsCoil: '/images/news-coil.webp',
-  newsStellarator: '/images/news-stellarator.webp',
-  newsRotterdam: '/images/news-rotterdam.webp',
-  /** Careers page header. */
-  careers: '/images/careers.webp',
+  logo: '/images/nexora-logo.jpg',
+  background: '/images/nexora-bg.jpg',
 }
 export type PhotoKey = keyof typeof photos
 
 export const nav = [
-  { label: 'Technology', href: '/technology' },
-  { label: 'Applications', href: '/applications' },
-  { label: 'Company', href: '/company' },
-  { label: 'Careers', href: '/careers' },
-  { label: 'News', href: '/news' },
+  { label: 'Serviços', href: '/servicos' },
+  { label: 'Soluções', href: '/solucoes' },
+  { label: 'Empresa', href: '/empresa' },
+  { label: 'Carreiras', href: '/carreiras' },
+  { label: 'Blog', href: '/blog' },
 ]
 
-export const cta = { label: 'Get early access', href: '/early-access' }
+export const cta = { label: 'Pedir orçamento', href: '/orcamento' }
 
 export const hero = {
-  eyebrow: 'First reactor build underway',
-  title: ['Fusion power', 'for the open ocean'],
-  body: 'Tidewell is building a compact fusion reactor sized for a ship’s engine room: clean power for long voyages with no fuel stops and no emissions.',
-  primary: { label: 'Get early access', href: '/early-access' },
-  secondary: { label: 'How it works', href: '/technology' },
+  eyebrow: 'Estúdio de design e desenvolvimento',
+  title: ['Sites que fazem', 'sua marca crescer'],
+  body: 'Somos a Nexora Digital. Criamos sites institucionais, lojas e aplicações web sob medida — do primeiro rascunho ao ar, com design que vende e código que escala.',
+  primary: { label: 'Pedir orçamento', href: '/orcamento' },
+  secondary: { label: 'Ver serviços', href: '/servicos' },
   stats: [
-    { value: '0', unit: 't', label: 'Fuel bunkered per voyage' },
-    { value: '40', unit: 'MW', label: 'Net electric, per unit' },
-    { value: '20', unit: 'yr', label: 'Between core refits' },
+    { value: '120', unit: '+', label: 'Sites publicados' },
+    { value: '7', unit: 'dias', label: 'Até o primeiro protótipo' },
+    { value: '98', unit: '/100', label: 'Performance no Lighthouse' },
   ],
 }
 
-export type Segment = 'shipping' | 'defense' | 'offshore'
+export type Segment = 'institucional' | 'loja' | 'landing' | 'app'
 
 export const audiences: Array<{ id: Segment; title: string; body: string; href: string }> = [
   {
-    id: 'shipping',
-    title: 'Commercial Shipping',
-    body: 'Record demand for large ships creates a unique opening for sustainable propulsion.',
-    href: '/early-access?segment=shipping',
+    id: 'institucional',
+    title: 'Negócios locais',
+    body: 'Clínicas, restaurantes e escritórios que precisam aparecer no Google e transformar visita em contato.',
+    href: '/orcamento?segment=institucional',
   },
   {
-    id: 'defense',
-    title: 'Defense',
-    body: 'The defense sector needs safe, reliable energy for long missions without refueling at sea.',
-    href: '/early-access?segment=defense',
+    id: 'landing',
+    title: 'Marcas e startups',
+    body: 'Produto novo, mercado competitivo: presença digital com identidade forte e pronta para escalar.',
+    href: '/orcamento?segment=landing',
   },
 ]
 
 export const why = {
-  title: ['Why', 'Maritime Fusion?'],
+  title: ['Por que', 'Nexora Digital?'],
   cards: [
     {
       kind: 'team' as const,
-      title: 'Team with deep tech roots',
-      body: 'With deep tech backgrounds and hands-on experience, our team knows how to move fast and build hard things.',
+      title: 'Um time, do design ao deploy',
+      body: 'Design e desenvolvimento trabalham juntos. Nada de repassar o projeto e perder o prazo no meio do caminho.',
     },
     {
       kind: 'prototype' as const,
-      title: 'Prototype in progress',
-      body: 'This isn’t just theory. We’re designing and building parts for our first reactor right now.',
+      title: 'Protótipo em 7 dias',
+      body: 'Você navega pelo seu site antes de qualquer linha de código ir para produção. Sem surpresas na entrega.',
     },
     {
       kind: 'volume' as const,
-      title: 'Fits the engine room',
-      body: 'A full plant fits in the space a two-stroke diesel and its fuel tanks take today.',
-      stat: '150',
-      unit: 'm³',
+      title: 'Feito para performar',
+      body: 'Sites leves, acessíveis e otimizados para o Google desde o primeiro commit.',
+      stat: '98',
+      unit: '/100',
     },
   ],
-  // Where the team has worked and studied. Placeholder institutions: replace
-  // with your own as typographic wordmarks or logo files.
+  // Client names, set as typographic wordmarks (no real logos).
   pedigree: [
-    { name: 'Arclight', style: 'wide' as const },
-    { name: 'Meridian Orbital', style: 'mono' as const },
-    { name: 'Northgate University', style: 'serif-caps' as const },
-    { name: 'Halden', style: 'serif' as const },
+    { name: 'Aurora Labs', style: 'wide' as const },
+    { name: 'Vértice', style: 'mono' as const },
+    { name: 'Casa Noma', style: 'serif-caps' as const },
+    { name: 'Orla', style: 'serif' as const },
   ],
 }
 
 export const milestones = [
-  { when: '2024', title: 'Founded', body: 'Spun out of a compact-stellarator research group with a maritime-first thesis.' },
-  { when: '2025', title: 'Magnet test stand', body: 'High-temperature superconducting coil reached full field on the bench.' },
-  { when: '2026', title: 'Prototype build', body: 'Vacuum vessel and first coil set in fabrication at Pier 70.', current: true },
-  { when: '2028', title: 'First plasma', body: 'Integrated prototype fires its first plasma at our Bay Area site.' },
-  { when: '2031', title: 'Sea trials', body: 'A demonstration unit sails aboard a partner vessel.' },
+  { when: 'Dia 1', title: 'Briefing', body: 'Reunião de diagnóstico: objetivos, público, concorrência e o que o site precisa resolver.' },
+  { when: 'Dia 3', title: 'Arquitetura', body: 'Mapa do site, jornada do visitante e conteúdo definidos antes do desenho.' },
+  { when: 'Dia 7', title: 'Protótipo', body: 'Você recebe um protótipo navegável no Figma para aprovar cada tela.', current: true },
+  { when: 'Dia 15', title: 'Desenvolvimento', body: 'Interface em código, animações, integrações e revisão de acessibilidade.' },
+  { when: 'Dia 21', title: 'Publicação', body: 'Deploy, monitoramento e 30 dias de suporte incluso para ajustes.' },
 ]
 
 export const mission = {
-  title: ['Be part', 'of the mission'],
+  title: ['Vamos construir', 'o seu próximo site?'],
   rows: [
-    { title: 'For Engineers', body: 'Join a fast-moving team solving real problems with real hardware.', href: '/careers' },
-    { title: 'For Shipping Partners', body: 'Join as an early adopter and lead the shift to zero-emission shipping.', href: '/early-access?segment=shipping' },
-    { title: 'For Investors', body: 'Back the company building the power plant for the next century at sea.', href: '/contact?topic=investors' },
+    { title: 'Pedir um orçamento', body: 'Conte o que precisa e receba uma proposta com escopo, prazo e valor.', href: '/orcamento' },
+    { title: 'Falar com o estúdio', body: 'Dúvidas, parcerias ou indicações: fale direto com a gente.', href: '/contato' },
+    { title: 'Trabalhar com a gente', body: 'Designers e devs que gostam de detalhe: veja as vagas abertas.', href: '/carreiras' },
   ],
 }
 
 export const footer = {
-  blurb: 'Compact fusion reactors for commercial shipping and defense.',
+  blurb: 'Estúdio de design e desenvolvimento de sites, lojas e aplicações web.',
   columns: [
     {
-      title: 'Company',
+      title: 'Empresa',
       links: [
-        { label: 'About', href: '/company' },
-        { label: 'Careers', href: '/careers' },
-        { label: 'News', href: '/news' },
-        { label: 'Contact', href: '/contact' },
+        { label: 'Sobre', href: '/empresa' },
+        { label: 'Carreiras', href: '/carreiras' },
+        { label: 'Blog', href: '/blog' },
+        { label: 'Contato', href: '/contato' },
       ],
     },
     {
-      title: 'Product',
+      title: 'Serviços',
       links: [
-        { label: 'Technology', href: '/technology' },
-        { label: 'Applications', href: '/applications' },
-        { label: 'Early access', href: '/early-access' },
+        { label: 'Serviços', href: '/servicos' },
+        { label: 'Soluções', href: '/solucoes' },
+        { label: 'Orçamento', href: '/orcamento' },
         { label: 'Style guide', href: '/styleguide' },
       ],
     },
   ],
-  legal: '© 2026 Tidewell Fusion, Inc. A template site: all figures are illustrative.',
+  legal: '© 2026 Nexora Digital. Todos os direitos reservados. Site de demonstração: números ilustrativos.',
 }
 
-/* ---------- Technology ---------- */
+/* ---------- Serviços ---------- */
 
-export const technology = {
-  eyebrow: 'Technology',
-  title: 'A stellarator built for the sea',
-  body: 'Our reactor holds plasma in a twisted magnetic bottle made by high-temperature superconducting coils. No pulsed current, no disruptions: a steady burn that suits a ship’s steady load.',
+export const services = {
+  eyebrow: 'Serviços',
+  title: 'Do site institucional ao produto digital',
+  body: 'Cada projeto começa pelo problema, não pelo template. Definimos o que o site precisa fazer, desenhamos a experiência e construímos com tecnologia que o seu time consegue manter.',
   parts: [
     {
-      id: 'coils',
-      name: 'HTS magnet coils',
-      body: 'Twelve non-planar coils wound from REBCO tape create a 12 tesla field at 20 kelvin. They are the reason the plant is small.',
-      spec: '12 T on coil',
-      x: 24,
+      id: 'estrategia',
+      name: 'Estratégia e conteúdo',
+      body: 'Pesquisa, mapa do site e textos que explicam o seu negócio em segundos — para quem chega e para o Google.',
+      spec: 'Semanas 1–2',
+      x: 26,
+      y: 26,
+    },
+    {
+      id: 'design',
+      name: 'Design e identidade',
+      body: 'Direção de arte, UI e um sistema visual que continua coerente em cada página, e-mail e anúncio.',
+      spec: 'Figma',
+      x: 72,
       y: 30,
     },
     {
-      id: 'plasma',
-      name: 'Plasma chamber',
-      body: 'Deuterium-tritium plasma at 150 million °C circulates in a helical path, never touching the vessel wall.',
-      spec: '150 M °C',
-      x: 50,
-      y: 52,
+      id: 'dev',
+      name: 'Desenvolvimento',
+      body: 'React, Next.js e CMS headless. Código limpo, acessível e fácil de evoluir quando o negócio mudar.',
+      spec: 'React + TypeScript',
+      x: 54,
+      y: 62,
     },
     {
-      id: 'blanket',
-      name: 'Lithium blanket',
-      body: 'A liquid lithium-lead blanket catches fast neutrons, turns them into heat and breeds the tritium the reactor needs.',
-      spec: 'Self-sufficient fuel',
-      x: 76,
-      y: 34,
-    },
-    {
-      id: 'power',
-      name: 'Power conversion',
-      body: 'A closed-cycle supercritical CO₂ turbine converts blanket heat to electricity for the ship’s electric drive.',
-      spec: '42% efficiency',
-      x: 62,
-      y: 80,
+      id: 'performance',
+      name: 'Performance e SEO',
+      body: 'Core Web Vitals, dados estruturados e analítica configurada para o site ser encontrado e converter.',
+      spec: '98/100',
+      x: 30,
+      y: 84,
     },
   ],
   specs: [
-    { label: 'Net electric output', value: '40 MW' },
-    { label: 'Plant volume', value: '150 m³' },
-    { label: 'Plant mass', value: '1,100 t' },
-    { label: 'Fuel load', value: '< 1 kg per year' },
-    { label: 'Refit interval', value: '20 years' },
-    { label: 'Emissions', value: 'None at point of use' },
+    { label: 'Prazo típico', value: '3 a 6 semanas' },
+    { label: 'Páginas', value: '5 a 30' },
+    { label: 'Performance', value: '95+ Lighthouse' },
+    { label: 'Acessibilidade', value: 'WCAG 2.2 AA' },
+    { label: 'Suporte incluso', value: '30 dias' },
+    { label: 'Propriedade', value: '100% sua' },
   ],
   principles: [
-    { title: 'Steady state', body: 'Stellarators run continuously, so the plant follows the ship’s load without pulsing or storage.' },
-    { title: 'Passively safe', body: 'There is no chain reaction to run away. Lose power and the plasma simply cools in milliseconds.' },
-    { title: 'Built to be serviced', body: 'Modular blanket cassettes swap out in port with a standard crane in under a week.' },
+    { title: 'Sem caixa-preta', body: 'Você acompanha o projeto num painel, com entregas semanais e acesso ao arquivo de design.' },
+    { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para gerar contato, orçamento ou venda — não só para ganhar prêmio.' },
+    { title: 'Rápido por padrão', body: 'Imagens otimizadas, pouco JavaScript e hospedagem na edge. O site abre antes do visitante desistir.' },
   ],
 }
 
-/* ---------- Applications ---------- */
+/* ---------- Soluções ---------- */
 
-export const applications = {
-  eyebrow: 'Applications',
-  title: 'Power for the ships that move the world',
-  body: 'Shipping burns 300 million tonnes of fuel a year. A single Tidewell unit can drive a large container ship for two decades.',
+export const solutions = {
+  eyebrow: 'Soluções',
+  title: 'Todo tipo de site. Um padrão de entrega.',
+  body: 'Site institucional, loja virtual, landing page ou sistema web: a mesma obsessão com clareza, velocidade e resultado.',
   segments: [
     {
-      id: 'shipping' as Segment,
-      title: 'Commercial Shipping',
-      body: 'Container ships, bulk carriers and tankers run on heavy fuel oil and face tightening emissions rules. Fusion removes both the fuel bill and the exhaust.',
-      points: ['Meets IMO 2050 net-zero with no offsets', 'Frees fuel-tank volume for cargo', 'Constant speed regardless of bunker price'],
+      id: 'institucional' as Segment,
+      title: 'Sites institucionais',
+      body: 'Para empresas que precisam de presença séria e conteúdo que se atualiza sem depender de programador. Sua história, seus serviços e seus diferenciais em páginas rápidas e fáceis de editar.',
+      points: ['Design sob medida, sem template', 'Textos e SEO inclusos', 'CMS para editar sozinho'],
     },
     {
-      id: 'defense' as Segment,
-      title: 'Defense',
-      body: 'Navies plan around fuel logistics. A fusion plant lets surface ships stay on station for months and powers directed-energy systems.',
-      points: ['Endurance limited by crew, not fuel', 'No fissile material aboard', 'Megawatt-class power for sensors and lasers'],
+      id: 'landing' as Segment,
+      title: 'Landing pages e web apps',
+      body: 'Campanhas que precisam converter e produtos digitais que precisam viver. Construímos páginas de lançamento, áreas de cliente e painéis com foco em usabilidade.',
+      points: ['Testes A/B desde o início', 'Integração com CRM e automações', 'Deploy contínuo e monitoramento'],
     },
     {
-      id: 'offshore' as Segment,
-      title: 'Offshore and Research',
-      body: 'Floating platforms, icebreakers and research vessels work far from ports and grids, where every litre of fuel is costly to deliver.',
-      points: ['Grid-scale power at remote sites', 'Long polar seasons', 'Quiet operation for acoustic science'],
+      id: 'loja' as Segment,
+      title: 'Lojas virtuais',
+      body: 'Catálogo, conteúdo e checkout trabalhando juntos. Desenhamos a vitrine e integro o pagamento, o frete e o estoque para vender sem atrito.',
+      points: ['Checkout e pagamentos integrados', 'Catálogo com curadoria', 'Painel de pedidos simples'],
     },
   ],
   calculator: {
-    title: 'What a voyage costs today',
-    body: 'Pick a vessel and a route length to see the fuel and CO₂ a Tidewell unit would replace.',
-    vessels: [
-      { id: 'feeder', label: 'Feeder container ship', tonnesPerDay: 35 },
-      { id: 'ulcv', label: 'Ultra-large container ship', tonnesPerDay: 220 },
-      { id: 'tanker', label: 'Crude tanker', tonnesPerDay: 75 },
-      { id: 'frigate', label: 'Frigate', tonnesPerDay: 45 },
+    title: 'Quanto tempo e quanto custa?',
+    body: 'Escolha o tipo de projeto e o tamanho para ver uma faixa de investimento e prazo. São valores de referência: a proposta final vem depois do briefing.',
+    projects: [
+      { id: 'institucional', label: 'Site institucional', setup: 4500, perPage: 450, baseWeeks: 3 },
+      { id: 'landing', label: 'Landing page', setup: 3500, perPage: 600, baseWeeks: 2 },
+      { id: 'loja', label: 'Loja virtual', setup: 12000, perPage: 900, baseWeeks: 6 },
+      { id: 'app', label: 'Aplicação web', setup: 22000, perPage: 1400, baseWeeks: 8 },
     ],
-    knots: 16,
-    fuelUsdPerTonne: 620,
-    co2PerTonne: 3.114,
+    includedPages: 5,
+    supportHours: 20,
   },
 }
 
-/* ---------- Company ---------- */
+/* ---------- Empresa ---------- */
 
 export const company = {
-  eyebrow: 'Company',
-  title: 'We build hard things at sea level',
-  body: 'Tidewell started with one question: what if the fusion plant didn’t have to power a city, just a ship? A smaller target makes a smaller, sooner reactor.',
+  eyebrow: 'Empresa',
+  title: 'Um estúdio pequeno com padrão grande',
+  body: 'A Nexora Digital nasceu em 2019, em uma mesa compartilhada em São Paulo, com uma ideia simples: sites bonitos que também funcionam. Hoje somos um time enxuto que atende marcas de todo o Brasil.',
   stats: [
-    { value: '38', label: 'People on the team' },
-    { value: '$62M', label: 'Raised to date' },
-    { value: '14', label: 'Patents filed' },
-    { value: '3', label: 'Shipping partners signed' },
+    { value: '120', label: 'Sites publicados' },
+    { value: '38', label: 'Marcas atendidas' },
+    { value: '6', label: 'Pessoas no time' },
+    { value: '4,9', label: 'Nota média dos clientes' },
   ],
   team: [
-    { name: 'Mara Lindqvist', role: 'Co-founder, CEO', bio: 'Led propulsion programs at a launch company; naval architect by training.' },
-    { name: 'Dev Okafor', role: 'Co-founder, CTO', bio: 'Built superconducting magnets for compact stellarator experiments.' },
-    { name: 'Ines Duarte', role: 'Head of Plasma Physics', bio: 'Fifteen years in confinement theory and stellarator optimisation.' },
-    { name: 'Tom Achebe', role: 'Head of Marine Integration', bio: 'Former chief engineer on ultra-large container ships.' },
-    { name: 'Yuki Tanabe', role: 'Head of Manufacturing', bio: 'Scaled battery-pack production from prototype to gigafactory.' },
-    { name: 'Sam Reyes', role: 'Head of Safety and Licensing', bio: 'Worked with maritime class societies on novel propulsion rules.' },
+    { name: 'Marina Duarte', role: 'Direção de criação', bio: 'Designer de produto com passagem por agências e fintechs. Cuida da identidade de cada projeto.' },
+    { name: 'Caio Ferraz', role: 'Direção de tecnologia', bio: 'Desenvolvedor full-stack. Escreve o código que sustenta os sites e as integrações.' },
+    { name: 'Luiza Prado', role: 'Design de interface', bio: 'Transforma pesquisa e conteúdo em telas claras, acessíveis e fáceis de usar.' },
+    { name: 'Rafael Nunes', role: 'Desenvolvimento front-end', bio: 'React, animação e performance. Obsessivo com cada milissegundo de carregamento.' },
+    { name: 'Bianca Rocha', role: 'Conteúdo e SEO', bio: 'Escreve os textos que explicam o negócio e organiza o site para ser encontrado.' },
+    { name: 'Diego Matos', role: 'Atendimento e projetos', bio: 'Organiza prazos, prioridades e conversas para o projeto andar sem ruído.' },
   ],
   values: [
-    { title: 'Hardware first', body: 'We learn by building. A part on the bench beats a slide every time.' },
-    { title: 'Small is fast', body: 'Every design choice is judged by whether it makes the plant smaller.' },
-    { title: 'Safety is the product', body: 'A reactor nobody trusts will never leave port.' },
+    { title: 'Detalhe importa', body: 'Um espaçamento errado ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
+    { title: 'Clareza antes de estilo', body: 'Se o visitante não entende o que você faz em cinco segundos, nenhum efeito visual resolve.' },
+    { title: 'Parceria de verdade', body: 'Explicamos o porquê de cada escolha e entregamos o projeto pronto para o seu time tocar.' },
   ],
-  backers: ['Breakwater Ventures', 'Longshore Capital', 'Polaris Climate Fund', 'Harbor Light Partners', 'Kestrel Deep Tech'],
+  clients: ['Aurora Labs', 'Vértice Saúde', 'Casa Noma', 'Orla Café', 'Pulso Fitness'],
 }
 
-/* ---------- Careers ---------- */
+/* ---------- Carreiras ---------- */
 
-export const teams = ['Engineering', 'Physics', 'Marine', 'Operations'] as const
+export const teams = ['Design', 'Desenvolvimento', 'Conteúdo'] as const
 export type Team = (typeof teams)[number]
 
 export type Job = {
@@ -294,70 +273,60 @@ export type Job = {
 
 export const jobs: Job[] = [
   {
-    slug: 'magnet-engineer',
-    title: 'Superconducting Magnet Engineer',
-    team: 'Engineering',
-    location: 'San Francisco',
-    type: 'Full time',
-    summary: 'Design, wind and test the REBCO coils at the heart of the reactor.',
-    responsibilities: ['Own coil winding from tape spool to cold test', 'Model quench behaviour and protection circuits', 'Work with physics on coil shape tolerances'],
-    requirements: ['Experience with superconducting or high-field magnets', 'Comfort in a lab with cryogenics', 'Clear written design reviews'],
+    slug: 'designer-ui',
+    title: 'Designer de Interface (UI/UX)',
+    team: 'Design',
+    location: 'Remoto — Brasil',
+    type: 'Tempo integral',
+    summary: 'Desenhar sites e produtos digitais do wireframe ao protótipo navegável.',
+    responsibilities: ['Traduzir briefing em arquitetura e wireframes', 'Criar UI com base no sistema visual do estúdio', 'Apresentar e defender decisões com o cliente'],
+    requirements: ['Portfólio com sites ou produtos digitais', 'Domínio de Figma e prototipagem', 'Boa escrita para documentar decisões'],
   },
   {
-    slug: 'vacuum-systems-engineer',
-    title: 'Vacuum Systems Engineer',
-    team: 'Engineering',
-    location: 'San Francisco',
-    type: 'Full time',
-    summary: 'Build the ultra-high vacuum vessel and its pumping systems.',
-    responsibilities: ['Design UHV vessels, ports and seals', 'Specify pumps and gauges', 'Run leak checks and bake-outs'],
-    requirements: ['UHV design experience', 'Mechanical CAD fluency', 'Hands-on assembly skills'],
+    slug: 'dev-frontend',
+    title: 'Desenvolvedor(a) Front-end',
+    team: 'Desenvolvimento',
+    location: 'Remoto — Brasil',
+    type: 'Tempo integral',
+    summary: 'Transformar protótipos em interfaces rápidas, acessíveis e fiéis ao design.',
+    responsibilities: ['Implementar interfaces em React e TypeScript', 'Cuidar de performance e acessibilidade', 'Integrar APIs e CMS headless'],
+    requirements: ['Experiência com React e CSS moderno', 'Atenção a detalhe visual', 'Noções de acessibilidade e SEO técnico'],
   },
   {
-    slug: 'plasma-physicist',
-    title: 'Computational Plasma Physicist',
-    team: 'Physics',
-    location: 'San Francisco or remote',
-    type: 'Full time',
-    summary: 'Optimise stellarator configurations for a compact marine plant.',
-    responsibilities: ['Run equilibrium and transport codes', 'Feed coil shapes to engineering', 'Publish and present results'],
-    requirements: ['PhD in plasma physics or a related field', 'Python and a compiled language', 'Experience with stellarator codes a plus'],
+    slug: 'dev-fullstack',
+    title: 'Desenvolvedor(a) Full-stack',
+    team: 'Desenvolvimento',
+    location: 'Híbrido — São Paulo',
+    type: 'Tempo integral',
+    summary: 'Construir as integrações, painéis e APIs que os projetos precisam.',
+    responsibilities: ['Desenvolver APIs e fluxos de dados', 'Integrar pagamentos, CRM e automações', 'Cuidar de deploy e monitoramento'],
+    requirements: ['Experiência com Node.js ou equivalente', 'Bancos de dados relacionais', 'Inglês para leitura técnica'],
   },
   {
-    slug: 'naval-architect',
-    title: 'Naval Architect',
-    team: 'Marine',
-    location: 'Rotterdam',
-    type: 'Full time',
-    summary: 'Integrate the reactor into real hulls with our shipping partners.',
-    responsibilities: ['Lay out engine rooms around the plant', 'Work with class societies on approval', 'Model stability and shielding mass'],
-    requirements: ['Degree in naval architecture', 'Five years on commercial vessels', 'Familiarity with class rules'],
+    slug: 'redator-seo',
+    title: 'Redator(a) de Conteúdo e SEO',
+    team: 'Conteúdo',
+    location: 'Remoto — Brasil',
+    type: 'Meio período',
+    summary: 'Escrever páginas que explicam o negócio do cliente e rankeiam no Google.',
+    responsibilities: ['Pesquisar palavras-chave e concorrência', 'Escrever e revisar textos do site', 'Ajustar títulos, metadados e dados estruturados'],
+    requirements: ['Portfólio de textos para web', 'Noções de SEO on-page', 'Português impecável'],
   },
   {
-    slug: 'marine-electrical-engineer',
-    title: 'Marine Electrical Engineer',
-    team: 'Marine',
-    location: 'Rotterdam',
-    type: 'Full time',
-    summary: 'Design the electric drive and power distribution aboard ship.',
-    responsibilities: ['Specify switchboards, drives and motors', 'Plan redundancy for propulsion power', 'Support sea trials'],
-    requirements: ['Marine or utility power experience', 'Medium-voltage systems', 'Willingness to travel to shipyards'],
-  },
-  {
-    slug: 'technician',
-    title: 'Fabrication Technician',
-    team: 'Operations',
-    location: 'San Francisco',
-    type: 'Full time',
-    summary: 'Machine, weld and assemble prototype hardware on our shop floor.',
-    responsibilities: ['Run manual and CNC machines', 'TIG weld stainless and aluminium', 'Keep the shop safe and tidy'],
-    requirements: ['Three years in a machine shop', 'Read engineering drawings', 'Certified welding a plus'],
+    slug: 'estagio-design',
+    title: 'Estágio em Design Digital',
+    team: 'Design',
+    location: 'Híbrido — São Paulo',
+    type: 'Estágio',
+    summary: 'Apoiar a equipe de design em pesquisa, referências e produção de telas.',
+    responsibilities: ['Organizar referências e moodboards', 'Apoiar a produção de componentes no Figma', 'Participar das revisões com o time'],
+    requirements: ['Cursando Design, Comunicação ou área próxima', 'Figma básico', 'Curiosidade e organização'],
   },
 ]
 
-/* ---------- News ---------- */
+/* ---------- Blog ---------- */
 
-export const newsCategories = ['Milestones', 'Press', 'Research'] as const
+export const newsCategories = ['Estúdio', 'Processo', 'Tendências'] as const
 export type NewsCategory = (typeof newsCategories)[number]
 
 export type Post = {
@@ -367,108 +336,106 @@ export type Post = {
   date: string
   summary: string
   body: string[]
-  tone: 'fire' | 'ocean' | 'steel'
-  /** Large text on the cover (fire covers only). */
+  tone: 'violet' | 'indigo' | 'steel'
+  /** Large text on the cover. */
   cover?: string
-  /** Cover photo from `photos`; without one the cover is drawn from `tone`. */
-  image?: PhotoKey
 }
 
 export const posts: Post[] = [
   {
-    slug: 'first-coil-full-field',
-    title: 'Our first coil reaches full field',
-    category: 'Milestones',
+    slug: 'site-em-21-dias',
+    title: 'Como entregamos um site em 21 dias',
+    category: 'Processo',
     date: '2026-10-14',
-    summary: 'The first production coil held 12 tesla at 20 kelvin for six hours on the test stand.',
-    tone: 'ocean',
-    image: 'newsCoil',
+    summary: 'O cronograma que usamos em quase todo projeto, e por que ele começa pelo conteúdo.',
+    tone: 'violet',
+    cover: '21 dias',
     body: [
-      'Last week the first of twelve production coils for our prototype reached its full design field on the test stand at Pier 70, and held it for six hours.',
-      'The coil is wound from about 9 kilometres of REBCO tape on a non-planar former machined in-house. Getting the winding tension right on a twisted shape took four practice coils.',
-      'Next we will cycle the coil a hundred times and then deliberately quench it to prove the protection system. The remaining eleven coils are already being wound.',
+      'Todo projeto da Nexora começa com uma pergunta desconfortável: o que esse site precisa fazer pelo negócio? Responder isso antes de abrir o Figma é o que permite entregar em três semanas sem retrabalho.',
+      'Na primeira semana definimos arquitetura, conteúdo e referências. Na segunda, desenhamos e validamos o protótipo com você. Na terceira, desenvolvemos, revisamos acessibilidade e publicamos.',
+      'O segredo não é pressa: é não desenhar telas que ainda não têm texto, nem programar páginas que ninguém aprovou.',
     ],
   },
   {
-    slug: 'series-a',
-    title: 'Tidewell raises $50M to build its prototype',
-    category: 'Press',
-    date: '2026-07-02',
-    summary: 'The round funds the integrated prototype and doubles the engineering team.',
-    tone: 'fire',
-    cover: '$50M',
+    slug: 'performance-que-vende',
+    title: 'Performance também é design',
+    category: 'Tendências',
+    date: '2026-08-02',
+    summary: 'Cada segundo de carregamento custa conversão. O que fazemos para manter o site abaixo de 1s.',
+    tone: 'indigo',
     body: [
-      'Tidewell Fusion has raised a $50M Series A led by Breakwater Ventures, with Longshore Capital and Polaris Climate Fund.',
-      'The money funds the integrated prototype through first plasma and lets us double the engineering team across San Francisco and Rotterdam.',
-      'Shipping produces nearly three percent of global emissions. We think the fastest route to zero runs through a reactor small enough to fit in a hull.',
+      'Um site bonito que demora quatro segundos para abrir é um site que perde visitante. Tratamos performance como parte do design, não como ajuste final.',
+      'Imagens em AVIF e WebP, fontes com subset, JavaScript mínimo e renderização na edge. Medimos com Lighthouse e dados reais de usuários antes de cada publicação.',
+      'O resultado aparece nas métricas: menos rejeição, mais tempo de página e mais contatos vindos do orgânico.',
     ],
   },
   {
-    slug: 'compact-stellarator-paper',
-    title: 'A compact stellarator for marine duty',
-    category: 'Research',
-    date: '2026-04-18',
-    summary: 'Our physics team publishes the configuration behind the 150 m³ plant.',
+    slug: 'identidade-digital',
+    title: 'Sua marca cabe em uma tela?',
+    category: 'Estúdio',
+    date: '2026-05-18',
+    summary: 'Um roteiro para levar identidade visual de marca para o digital sem perder personalidade.',
     tone: 'steel',
-    image: 'newsStellarator',
+    cover: 'Marca',
     body: [
-      'Today our physics team published the magnetic configuration at the heart of our design: a four-period quasi-isodynamic stellarator optimised for size.',
-      'The paper shows how relaxing a few reactor-scale constraints, like tritium breeding ratio margins, shrinks the plant enough for a ship.',
-      'All the input files are public so others can reproduce and critique the work.',
+      'Muitas marcas chegam com um manual de identidade bonito e nenhuma regra para a web. Cores pensadas para impressão, tipografia sem versão de tela e nenhum componente de interface.',
+      'Nosso trabalho é traduzir: definir escala tipográfica, estados de botão, grids, imagens e movimento. A marca continua reconhecível, mas agora funciona em qualquer tela.',
+      'O sistema vira um arquivo de design organizado — e um conjunto de componentes em código que o cliente pode reutilizar depois.',
     ],
   },
   {
-    slug: 'rotterdam-office',
-    title: 'Opening our Rotterdam office',
-    category: 'Milestones',
+    slug: 'acessibilidade-na-pratica',
+    title: 'Acessibilidade não é opcional',
+    category: 'Processo',
     date: '2026-02-09',
-    summary: 'Our marine integration team moves next to the shipyards and class societies.',
-    tone: 'ocean',
-    image: 'newsRotterdam',
+    summary: 'Contraste, foco visível e navegação por teclado: o mínimo que todo site deveria entregar.',
+    tone: 'indigo',
     body: [
-      'Our marine integration team now works from Rotterdam, a short ride from the yards and class societies we work with every week.',
-      'The office is hiring naval architects and marine electrical engineers. See the open roles on our careers page.',
+      'Acessibilidade começa com decisões simples: contraste suficiente, foco visível, campos com rótulo e uma ordem de leitura que faça sentido.',
+      'Testamos cada entrega com teclado, leitor de tela e zoom de 200%. Também revisamos os estados de erro dos formulários, que costumam ser os pontos mais frágeis.',
+      'Além de ser o certo, um site acessível é mais fácil de usar para todo mundo — e melhor posicionado no Google.',
     ],
   },
 ]
 
-/* ---------- Forms ---------- */
+/* ---------- Formulários ---------- */
 
-export const earlyAccess = {
-  eyebrow: 'Early access',
-  title: 'Reserve a reactor slot',
-  body: 'Early partners help shape the first marine units and get first allocation from our production line.',
-  steps: ['Who you are', 'Your fleet', 'Review'],
+export const quote = {
+  eyebrow: 'Orçamento',
+  title: 'Vamos tirar seu site do papel',
+  body: 'Conte em três passos o que você precisa. Respondemos com uma proposta e os próximos passos em até dois dias úteis.',
+  steps: ['Sobre você', 'Seu projeto', 'Revisão'],
   segments: [
-    { id: 'shipping', label: 'Commercial shipping', hint: 'Owners, operators, charterers' },
-    { id: 'defense', label: 'Defense', hint: 'Navies, coast guards, contractors' },
-    { id: 'offshore', label: 'Offshore and research', hint: 'Platforms, icebreakers, science' },
+    { id: 'institucional', label: 'Site institucional', hint: 'Empresa, clínica, escritório' },
+    { id: 'loja', label: 'Loja virtual', hint: 'Vender produtos online' },
+    { id: 'landing', label: 'Landing page', hint: 'Campanha ou lançamento' },
+    { id: 'app', label: 'Aplicação web', hint: 'Sistema ou área de cliente' },
   ],
-  fleetSizes: ['1 to 5 vessels', '6 to 25 vessels', '26 to 100 vessels', 'More than 100'],
-  timelines: ['Newbuild before 2032', 'Newbuild after 2032', 'Retrofit', 'Exploring'],
+  fleetSizes: ['Até R$ 5 mil', 'R$ 5 mil a R$ 10 mil', 'R$ 10 mil a R$ 25 mil', 'Acima de R$ 25 mil'],
+  timelines: ['Para o quanto antes', 'Em até 1 mês', 'Em 2 a 3 meses', 'Ainda pesquisando'],
   success: {
-    title: 'You’re on the list',
-    body: 'Thanks. Our partnerships team will reply within two working days.',
+    title: 'Briefing recebido',
+    body: 'Obrigado! Vamos analisar e responder em até dois dias úteis com os próximos passos.',
   },
 }
 
 export const contact = {
-  eyebrow: 'Contact',
-  title: 'Talk to Tidewell',
-  body: 'Investors, press and partners: tell us what you need and we’ll route it to the right person.',
+  eyebrow: 'Contato',
+  title: 'Fale com a Nexora',
+  body: 'Orçamento, parceria, imprensa ou uma dúvida rápida: conte o que precisa e encaminhamos para a pessoa certa.',
   topics: [
-    { id: 'investors', label: 'Investors' },
-    { id: 'press', label: 'Press' },
-    { id: 'partnerships', label: 'Partnerships' },
-    { id: 'general', label: 'General' },
+    { id: 'orcamento', label: 'Orçamento' },
+    { id: 'parceria', label: 'Parceria' },
+    { id: 'imprensa', label: 'Imprensa' },
+    { id: 'outro', label: 'Outro' },
   ],
   offices: [
-    { city: 'San Francisco', lines: ['Pier 70, Building 12', 'San Francisco, CA 94107'] },
-    { city: 'Rotterdam', lines: ['Maashaven Zuidzijde 2', '3081 AE Rotterdam'] },
+    { city: 'São Paulo', lines: ['Estúdio em Pinheiros', 'Atendimento com hora marcada'] },
+    { city: 'Remoto', lines: ['Projetos em todo o Brasil', 'Seg a sex, 9h às 18h'] },
   ],
 }
 
 export const notFound = {
-  title: 'Lost at sea',
-  body: 'This page drifted off our charts. Head back to port or try one of these.',
+  title: 'Página fora do ar',
+  body: 'O link que você seguiu não existe ou mudou de lugar. Volte para o início ou escolha um caminho abaixo.',
 }

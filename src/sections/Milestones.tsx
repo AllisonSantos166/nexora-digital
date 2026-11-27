@@ -4,8 +4,8 @@ import { SectionHeading } from '../components/Typography'
 import { milestones } from '../content'
 import { cx } from '../lib/cx'
 
-/** The road to sea trials, with the current milestone lit. */
-export function Milestones({ title = 'The road to sea trials' }: { title?: string }) {
+/** The project timeline, with the current step lit. */
+export function Milestones({ title = 'Como um projeto acontece' }: { title?: string }) {
   return (
     <section aria-labelledby="milestones-title" className="py-20 sm:py-28">
       <Container>
@@ -18,14 +18,14 @@ export function Milestones({ title = 'The road to sea trials' }: { title?: strin
             <Reveal as="li" key={m.when} delay={i * 0.06} className="relative flex flex-col gap-2 pl-8 md:pl-0 md:pt-8">
               <span
                 className={cx(
-                  'round absolute left-0 top-0.5 size-[15px] rounded-full ring-4 ring-black md:top-0',
-                  m.current ? 'bg-fire-2 shadow-[0_0_24px_4px_rgb(255_154_46/0.6)]' : i < milestones.findIndex((x) => x.current) ? 'bg-white' : 'bg-white/25',
+                  'round absolute left-0 top-0.5 size-[15px] rounded-full ring-4 ring-[#050208] md:top-0',
+                  m.current ? 'bg-violet-2 shadow-[0_0_24px_4px_rgb(168_85_247/0.6)]' : i < milestones.findIndex((x) => x.current) ? 'bg-white' : 'bg-white/25',
                 )}
                 aria-hidden
               />
-              <span className={cx('text-[14px] font-medium', m.current ? 'text-fire-3' : 'text-muted')}>
+              <span className={cx('text-[14px] font-medium', m.current ? 'text-violet-3' : 'text-muted')}>
                 {m.when}
-                {m.current ? <span className="ml-2 text-soft">Now</span> : null}
+                {m.current ? <span className="ml-2 text-soft">Agora</span> : null}
               </span>
               <h3 className="text-[17px] font-medium">{m.title}</h3>
               <p className="text-pretty text-[15px] leading-[1.5] text-muted">{m.body}</p>

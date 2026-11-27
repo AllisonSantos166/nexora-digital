@@ -6,47 +6,47 @@ export const colorGroups = [
   {
     name: 'Surfaces',
     colors: [
-      { name: 'bg', hex: '#000000' },
-      { name: 'surface', hex: '#0a0c11' },
-      { name: 'surface-2', hex: '#11141b' },
-      { name: 'raised', hex: '#181c25' },
+      { name: 'bg', hex: '#050208' },
+      { name: 'surface', hex: '#0b0614' },
+      { name: 'surface-2', hex: '#140b22' },
+      { name: 'raised', hex: '#1d1130' },
     ],
   },
   {
     name: 'Text',
     colors: [
       { name: 'fg', hex: '#ffffff' },
-      { name: 'soft', hex: '#d6dae2' },
-      { name: 'muted', hex: '#9ca3af' },
-      { name: 'faint', hex: '#7d8492' },
+      { name: 'soft', hex: '#e2d9f2' },
+      { name: 'muted', hex: '#a79dbb' },
+      { name: 'faint', hex: '#8a7f9e' },
     ],
   },
   {
-    name: 'Fire',
+    name: 'Violet',
     colors: [
-      { name: 'fire-1', hex: '#ff5a0a' },
-      { name: 'fire-2', hex: '#ff9a2e' },
-      { name: 'fire-3', hex: '#ffd36b' },
-      { name: 'ember', hex: '#8a2a06' },
+      { name: 'violet-1', hex: '#7c3aed' },
+      { name: 'violet-2', hex: '#a855f7' },
+      { name: 'violet-3', hex: '#d8b4fe' },
+      { name: 'violet-deep', hex: '#2e0a5e' },
     ],
   },
   {
-    name: 'Ocean',
+    name: 'Indigo',
     colors: [
-      { name: 'ocean-1', hex: '#0b1530' },
-      { name: 'ocean-2', hex: '#1d3263' },
-      { name: 'ocean-3', hex: '#3c5a99' },
-      { name: 'sky', hex: '#9fb5dc' },
-      { name: 'ice', hex: '#dce7ff' },
-      { name: 'plasma', hex: '#4f9dff' },
-      { name: 'plasma-text', hex: '#8cbcff' },
+      { name: 'indigo-1', hex: '#0f0820' },
+      { name: 'indigo-2', hex: '#241046' },
+      { name: 'indigo-3', hex: '#4c1d95' },
+      { name: 'lilac', hex: '#b9a8d6' },
+      { name: 'mist', hex: '#f1e9ff' },
+      { name: 'violet', hex: '#8b5cf6' },
+      { name: 'violet-text', hex: '#c4a2ff' },
     ],
   },
   {
     name: 'Status',
     colors: [
       { name: 'success', hex: '#6ad8a2' },
-      { name: 'danger', hex: '#ff8a7a' },
+      { name: 'danger', hex: '#ff8fa3' },
     ],
   },
 ]
@@ -75,15 +75,15 @@ export const radii = [
 
 export const shadows = [
   { name: 'card', value: '0 40px 80px -30px rgb(0 0 0 / 0.85)', cls: 'shadow-card' },
-  { name: 'glow-fire', value: '0 0 120px -20px rgb(255 120 30 / 0.55)', cls: 'shadow-glow-fire' },
-  { name: 'glow-plasma', value: '0 0 120px -10px rgb(79 157 255 / 0.55)', cls: 'shadow-glow-plasma' },
+  { name: 'glow-violet', value: '0 0 120px -20px rgb(139 92 246 / 0.6)', cls: 'shadow-glow-violet' },
+  { name: 'glow-indigo', value: '0 0 120px -10px rgb(168 85 247 / 0.45)', cls: 'shadow-glow-indigo' },
   { name: 'depth edge', value: 'inset 1px line + 1px top highlight', cls: 'depth' },
 ]
 
 export const motion = [
   { name: 'reveal', value: '0.8s cubic-bezier(0.22, 1, 0.36, 1), rise 18px', kind: 'reveal' as const },
-  { name: 'plasma', value: '4.8s ease-in-out infinite (reactor core)', kind: 'plasma' as const },
-  { name: 'float', value: '8s ease-in-out infinite (hero reactor, ships)', kind: 'float' as const },
+  { name: 'violet', value: '4.8s ease-in-out infinite (logo glow)', kind: 'violet' as const },
+  { name: 'float', value: '8s ease-in-out infinite (hero preview)', kind: 'float' as const },
   { name: 'press', value: '200ms scale 0.97 on :active', kind: 'press' as const },
   { name: 'streaks', value: 'canvas sway, paused off screen and with reduced motion', kind: 'streaks' as const },
 ]

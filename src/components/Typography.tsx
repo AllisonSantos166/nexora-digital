@@ -3,12 +3,12 @@ import type { ReactNode } from 'react'
 import { cx } from '../lib/cx'
 
 /** Small label above a heading. Sentence case, never all caps. */
-export function Eyebrow({ children, className, tone = 'plasma' }: { children: ReactNode; className?: string; tone?: 'plasma' | 'fire' | 'muted' }) {
+export function Eyebrow({ children, className, tone = 'plasma' }: { children: ReactNode; className?: string; tone?: 'plasma' | 'violet' | 'muted' }) {
   return (
     <p
       className={cx(
         'text-[14px] font-medium tracking-[-0.005em]',
-        tone === 'plasma' ? 'text-plasma-text' : tone === 'fire' ? 'text-fire-3' : 'text-muted',
+        tone === 'plasma' ? 'text-violet-text' : tone === 'violet' ? 'text-violet-3' : 'text-muted',
         className,
       )}
     >

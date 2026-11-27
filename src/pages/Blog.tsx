@@ -11,7 +11,7 @@ import { Reveal } from '../components/Reveal'
 import { newsCategories, posts } from '../content'
 import type { NewsCategory } from '../content'
 
-export function News() {
+export function Blog() {
   const [cat, setCat] = useState<NewsCategory | 'all'>('all')
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date))
   const list = cat === 'all' ? sorted : sorted.filter((p) => p.category === cat)
@@ -19,12 +19,12 @@ export function News() {
 
   return (
     <>
-      <PageHeader eyebrow="News" title="Notes from the build" body="Milestones, research and press from the Tidewell team." />
+      <PageHeader eyebrow="Blog" title="Notas do estúdio" body="Processo, bastidores e o que aprendemos construindo sites." />
       <section aria-label="Posts" className="pb-20">
         <Container size="xl">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
             <Chip selected={cat === 'all'} onClick={() => setCat('all')} count={posts.length}>
-              All
+              Todos
             </Chip>
             {newsCategories.map((c) => (
               <Chip key={c} selected={cat === c} onClick={() => setCat(c)} count={posts.filter((p) => p.category === c).length}>
@@ -35,11 +35,11 @@ export function News() {
           {!featured ? (
             <EmptyState
               className="mt-10"
-              title="Nothing here yet"
-              body="No posts in this category so far."
+              title="Ainda não há posts"
+              body="Nenhum texto nesta categoria por enquanto."
               action={
                 <Button variant="secondary" onClick={() => setCat('all')} className="mt-2">
-                  Show all posts
+                  Ver todos os posts
                 </Button>
               }
             />
@@ -65,14 +65,14 @@ export function News() {
       </section>
       <section aria-labelledby="updates-title" className="pb-24">
         <Container size="xl">
-          <Card tone="ocean" className="grid gap-8 p-7 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
+          <Card tone="indigo" className="grid gap-8 p-7 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
             <div>
               <h2 id="updates-title" className="display text-[34px] sm:text-[44px]">
-                Follow the build
+                Receba o próximo texto
               </h2>
-              <p className="mt-3 max-w-[440px] text-[17px] text-white/80">A short monthly note on what we built, what broke and what we learned. Unsubscribe any time.</p>
+              <p className="mt-3 max-w-[440px] text-[17px] text-white/80">Uma nota por mês sobre design, código e projetos que saíram do forno. Cancele quando quiser.</p>
             </div>
-            <Newsletter label="Email address" compact />
+            <Newsletter label="Seu e-mail" compact />
           </Card>
         </Container>
       </section>

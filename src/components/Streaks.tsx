@@ -4,10 +4,10 @@ import { cx } from '../lib/cx'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 /*
-  The orange light streaks behind "Why Maritime Fusion?": a few hundred thin
-  curves drawn on a canvas that pinch together in the middle like light
-  pulled through a lens. They sway slowly while on screen; with reduced
-  motion they are drawn once and held still.
+  Violet light streaks behind the proof cards: a few hundred thin curves drawn
+  on a canvas that pinch together in the middle like light pulled through a
+  lens. They sway slowly while on screen; with reduced motion they are drawn
+  once and held still.
 */
 type Line = { offset: number; hue: number; light: number; alpha: number; width: number; phase: number; speed: number }
 
@@ -21,9 +21,9 @@ function makeLines(count: number, seed = 7): Line[] {
     const r = rand() * 2 - 1
     return {
       offset: Math.sign(r) * Math.pow(Math.abs(r), 0.8),
-      hue: 14 + rand() * 26,
-      light: 45 + rand() * 25,
-      alpha: 0.18 + rand() * 0.55,
+      hue: 258 + rand() * 32,
+      light: 48 + rand() * 26,
+      alpha: 0.16 + rand() * 0.5,
       width: 0.4 + rand() * 1.3,
       phase: rand() * Math.PI * 2,
       speed: 0.2 + rand() * 0.5,
@@ -31,7 +31,7 @@ function makeLines(count: number, seed = 7): Line[] {
   })
 }
 
-export function FireStreaks({ className, intensity = 1 }: { className?: string; intensity?: number }) {
+export function Streaks({ className, intensity = 1 }: { className?: string; intensity?: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const reduce = useReducedMotion()
 
@@ -63,11 +63,11 @@ export function FireStreaks({ className, intensity = 1 }: { className?: string; 
       for (const l of lines) {
         const grad = ctx.createLinearGradient(0, 0, w, 0)
         const a = l.alpha * intensity
-        grad.addColorStop(0, `hsla(${l.hue},100%,${l.light}%,0)`)
-        grad.addColorStop(0.25, `hsla(${l.hue},100%,${l.light}%,${a * 0.5})`)
-        grad.addColorStop(0.5, `hsla(${l.hue + 8},100%,${l.light + 15}%,${a})`)
-        grad.addColorStop(0.75, `hsla(${l.hue},100%,${l.light}%,${a * 0.5})`)
-        grad.addColorStop(1, `hsla(${l.hue},100%,${l.light}%,0)`)
+        grad.addColorStop(0, `hsla(${l.hue},95%,${l.light}%,0)`)
+        grad.addColorStop(0.25, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
+        grad.addColorStop(0.5, `hsla(${l.hue + 8},95%,${l.light + 15}%,${a})`)
+        grad.addColorStop(0.75, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
+        grad.addColorStop(1, `hsla(${l.hue},95%,${l.light}%,0)`)
         ctx.strokeStyle = grad
         ctx.lineWidth = l.width
         ctx.beginPath()

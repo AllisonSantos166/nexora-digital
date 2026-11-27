@@ -27,11 +27,11 @@ export function Nav() {
     <header
       className={cx(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300',
-        scrolled ? 'bg-black/70 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl' : 'bg-transparent',
+        scrolled ? 'bg-[#050208]/75 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl' : 'bg-transparent',
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" aria-label="Tidewell Fusion home" className="-m-2 inline-flex items-center rounded-[12px] p-2">
+        <Link href="/" aria-label="Nexora Digital — início" className="-m-2 inline-flex items-center rounded-[12px] p-2">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
@@ -59,15 +59,15 @@ export function Nav() {
           <ButtonLink href={cta.href} size="sm" className="hidden sm:inline-flex">
             {cta.label}
           </ButtonLink>
-          <IconButton onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="lg:hidden">
+          <IconButton onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} className="lg:hidden">
             <Menu className="size-5" aria-hidden />
           </IconButton>
         </div>
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title="Menu">
-        <nav aria-label="Mobile" className="mt-4 flex flex-1 flex-col">
+        <nav aria-label="Menu" className="mt-4 flex flex-1 flex-col">
           <ul className="flex flex-col gap-1">
-            {[{ label: 'Home', href: '/' }, ...nav].map((n) => {
+            {[{ label: 'Início', href: '/' }, ...nav].map((n) => {
               const current = isCurrent(n.href, path)
               return (
                 <li key={n.href}>

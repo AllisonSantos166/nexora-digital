@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 
+import { BrowserMockup } from '../components/BrowserMockup'
 import { ButtonLink } from '../components/Button'
 import { Badge } from '../components/Controls'
 import { Container } from '../components/Container'
@@ -10,13 +11,16 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* Black sky lifting to deep sea blue at the horizon */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#000_45%,#071233_78%,#17306a_100%)]" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-sky/50 to-transparent" aria-hidden />
+      {/* The supplied art, dimmed under a black sky */}
+      <div className="absolute inset-0 -z-20" aria-hidden>
+        <img src={photos.background} alt="" width={1600} height={900} fetchPriority="high" className="h-full w-full object-cover opacity-70" />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(5,2,8,0.55)_0%,rgba(5,2,8,0.7)_45%,#050208_100%)]" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-violet-2/60 to-transparent" aria-hidden />
       <Container size="xl" className="grid min-h-[min(100svh,920px)] items-center gap-10 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:pb-10 lg:pt-24">
         <div className="flex flex-col items-start gap-7">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-            <Badge tone="plasma" pulse>
+            <Badge tone="violet" pulse>
               {hero.eyebrow}
             </Badge>
           </motion.div>
@@ -75,10 +79,10 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.1, ease }}
-          className="relative mx-auto w-full max-w-[600px]"
+          className="relative mx-auto w-full max-w-[560px]"
         >
-          <div className="absolute inset-[8%] -z-10 rounded-full bg-plasma/25 blur-[90px]" aria-hidden />
-          <img src={photos.reactor} alt="Render of the Tidewell reactor module, plasma glowing blue inside the vessel" width={900} height={972} fetchPriority="high" className="mx-auto w-[78%] animate-float drop-shadow-[0_40px_60px_rgb(0_0_0/0.6)]" />
+          <div className="absolute inset-[10%] -z-10 rounded-full bg-violet/35 blur-[90px]" aria-hidden />
+          <BrowserMockup className="animate-float shadow-card" />
         </motion.div>
       </Container>
     </section>

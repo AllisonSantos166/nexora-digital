@@ -6,11 +6,11 @@ import { Link } from '../lib/router'
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-black pb-10 pt-16">
+    <footer className="border-t border-white/[0.08] bg-[#050208] pb-10 pt-16">
       <Container size="xl">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.6fr_0.6fr_1.2fr]">
           <div className="flex flex-col gap-4">
-            <Link href="/" aria-label="Tidewell Fusion home" className="-m-2 self-start rounded-[12px] p-2">
+            <Link href="/" aria-label="Nexora Digital — início" className="-m-2 self-start rounded-[12px] p-2">
               <Logo />
             </Link>
             <p className="max-w-[280px] text-[15px] text-muted">{footer.blurb}</p>

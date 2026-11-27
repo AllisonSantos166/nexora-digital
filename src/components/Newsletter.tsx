@@ -8,10 +8,10 @@ import { Notice } from './Controls'
 import { Field, Input } from './Field'
 
 /*
-  Email capture for build updates. Posts to /api/subscribe; once subscribed,
+  Email capture for studio notes. Posts to /api/subscribe; once subscribed,
   the address is remembered in localStorage and the form becomes a receipt.
 */
-export function Newsletter({ label = 'Get build updates', compact = false }: { label?: string; compact?: boolean }) {
+export function Newsletter({ label = 'Receba as novidades', compact = false }: { label?: string; compact?: boolean }) {
   const [subscribed, setSubscribed, clear] = useStored<string | null>('newsletter', null)
   const [email, setEmail] = useState('')
   const [error, setError] = useState<string>()
@@ -31,10 +31,10 @@ export function Newsletter({ label = 'Get build updates', compact = false }: { l
 
   if (subscribed) {
     return (
-      <Notice tone="success" title="You’re subscribed">
-        Updates will go to {subscribed}.{' '}
+      <Notice tone="success" title="Inscrição confirmada">
+        As novidades vão para {subscribed}.{' '}
         <button type="button" onClick={clear} className="font-medium text-white underline underline-offset-2 hover:no-underline">
-          Use another address
+          Usar outro e-mail
         </button>
       </Notice>
     )
@@ -42,14 +42,14 @@ export function Newsletter({ label = 'Get build updates', compact = false }: { l
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-      <Field label={label} error={error} hint={compact ? undefined : 'One email a month. Unsubscribe any time.'}>
+      <Field label={label} error={error} hint={compact ? undefined : 'Um e-mail por mês. Cancele quando quiser.'}>
         {(p) => (
           <div className="flex gap-2">
             <Input
               {...p}
               type="email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder="voce@empresa.com.br"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value)
@@ -58,7 +58,7 @@ export function Newsletter({ label = 'Get build updates', compact = false }: { l
               className="!h-11"
             />
             <Button type="submit" loading={busy} className="shrink-0">
-              Subscribe
+              Assinar
             </Button>
           </div>
         )}

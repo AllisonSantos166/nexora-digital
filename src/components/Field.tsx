@@ -9,11 +9,11 @@ import { cx } from '../lib/cx'
   Form primitives. `Field` owns the label, hint and error text and wires the
   ids (aria-describedby / aria-invalid) into whichever control it wraps via a
   render prop. Input, Textarea and Select share one look: a 52px dark well
-  with a 1px ring that turns blue on focus and coral on error.
+  with a 1px ring that turns violet on focus and coral on error.
 */
 
 export const controlClass =
-  'w-full min-w-0 rounded-field bg-white/[0.05] px-4 text-[16px] text-white outline-none ring-1 ring-white/10 transition-[box-shadow,background-color] duration-200 placeholder:text-faint hover:ring-white/20 data-[force=hover]:ring-white/20 data-[force=focus]:ring-2 data-[force=focus]:ring-plasma-text data-[force=focus]:bg-white/[0.08] focus:bg-white/[0.08] focus:ring-2 focus:ring-plasma-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-danger aria-[invalid=true]:focus:ring-danger'
+  'w-full min-w-0 rounded-field bg-white/[0.05] px-4 text-[16px] text-white outline-none ring-1 ring-white/10 transition-[box-shadow,background-color] duration-200 placeholder:text-faint hover:ring-white/20 data-[force=hover]:ring-white/20 data-[force=focus]:ring-2 data-[force=focus]:ring-violet-text data-[force=focus]:bg-white/[0.08] focus:bg-white/[0.08] focus:ring-2 focus:ring-violet-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-danger aria-[invalid=true]:focus:ring-danger'
 
 export type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean }
 
@@ -43,7 +43,7 @@ export function Field({
       <div className="flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="text-[14px] font-medium text-soft">
           {label}
-          {optional ? <span className="ml-1.5 font-normal text-faint">(optional)</span> : null}
+          {optional ? <span className="ml-1.5 font-normal text-faint">(opcional)</span> : null}
         </label>
         {labelAction}
       </div>
@@ -101,7 +101,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   )
 })
 
-/** A square checkbox with a plasma-blue fill and an animated tick. */
+/** A square checkbox with a violet-blue fill and an animated tick. */
 export function Checkbox({
   checked,
   onChange,
@@ -130,7 +130,7 @@ export function Checkbox({
             onChange={(e) => onChange(e.target.checked)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-err` : undefined}
-            className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] bg-white/[0.06] ring-1 ring-white/20 transition-colors checked:bg-plasma checked:ring-plasma group-hover:ring-white/35 aria-[invalid=true]:ring-danger disabled:cursor-not-allowed"
+            className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] bg-white/[0.06] ring-1 ring-white/20 transition-colors checked:bg-violet checked:ring-violet group-hover:ring-white/35 aria-[invalid=true]:ring-danger disabled:cursor-not-allowed"
           />
           <motion.span initial={false} animate={{ scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }} transition={{ type: 'spring', stiffness: 500, damping: 26 }} className="pointer-events-none relative">
             <Check className="size-3.5 text-white" strokeWidth={3} aria-hidden />

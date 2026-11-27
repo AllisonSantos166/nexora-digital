@@ -7,8 +7,8 @@ import { useCallback, useSyncExternalStore } from 'react'
   to memory.
 */
 
-const PREFIX = 'tidewell:'
-const EVENT = 'tidewell:store'
+const PREFIX = 'nexora:'
+const EVENT = 'nexora:store'
 const memory = new Map<string, string>()
 const cache = new Map<string, { raw: string | null; value: unknown }>()
 

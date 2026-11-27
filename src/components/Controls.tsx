@@ -11,8 +11,7 @@ import type { ForceState } from './Button'
 
 const badgeTones = {
   neutral: 'bg-white/[0.08] text-soft',
-  plasma: 'bg-plasma/15 text-plasma-text',
-  fire: 'bg-fire-1/15 text-fire-3',
+  violet: 'bg-violet/15 text-violet-text',
   success: 'bg-success/12 text-success',
 }
 
@@ -55,7 +54,7 @@ export function Chip({
       disabled={disabled}
       data-force={force}
       className={cx(
-        'inline-flex h-10 items-center gap-2 rounded-control px-4 text-[14px] font-medium transition-colors duration-200 focus-visible:outline-2 data-[force=focus]:outline-2 data-[force=focus]:outline-offset-3 data-[force=focus]:outline-plasma-text disabled:opacity-45 active:scale-[0.97] data-[force=pressed]:scale-[0.97]',
+        'inline-flex h-10 items-center gap-2 rounded-control px-4 text-[14px] font-medium transition-colors duration-200 focus-visible:outline-2 data-[force=focus]:outline-2 data-[force=focus]:outline-offset-3 data-[force=focus]:outline-violet-text disabled:opacity-45 active:scale-[0.97] data-[force=pressed]:scale-[0.97]',
         selected
           ? 'bg-white text-black'
           : 'bg-white/[0.06] text-soft ring-1 ring-inset ring-white/10 hover:bg-white/[0.11] hover:text-white data-[force=hover]:bg-white/[0.11] data-[force=hover]:text-white',
@@ -75,11 +74,11 @@ export function SaveToggle({ saved, onToggle, label, force }: { saved: boolean; 
       type="button"
       onClick={onToggle}
       aria-pressed={saved}
-      aria-label={saved ? `Remove ${label} from saved roles` : `Save ${label}`}
+      aria-label={saved ? `Remover ${label} das vagas salvas` : `Salvar ${label}`}
       data-force={force}
       className={cx(
-        'relative z-10 grid size-11 shrink-0 place-items-center rounded-[14px] transition-colors focus-visible:outline-2 data-[force=focus]:outline-2 data-[force=focus]:outline-offset-3 data-[force=focus]:outline-plasma-text active:scale-95',
-        saved ? 'bg-plasma/20 text-plasma-text' : 'bg-white/[0.06] text-muted hover:bg-white/[0.12] hover:text-white data-[force=hover]:bg-white/[0.12] data-[force=hover]:text-white',
+        'relative z-10 grid size-11 shrink-0 place-items-center rounded-[14px] transition-colors focus-visible:outline-2 data-[force=focus]:outline-2 data-[force=focus]:outline-offset-3 data-[force=focus]:outline-violet-text active:scale-95',
+        saved ? 'bg-violet/20 text-violet-text' : 'bg-white/[0.06] text-muted hover:bg-white/[0.12] hover:text-white data-[force=hover]:bg-white/[0.12] data-[force=hover]:text-white',
       )}
     >
       <Bookmark className="size-[18px]" fill={saved ? 'currentColor' : 'none'} aria-hidden />
@@ -90,7 +89,7 @@ export function SaveToggle({ saved, onToggle, label, force }: { saved: boolean; 
 /* ---------- Notice ---------- */
 
 const noticeTones = {
-  info: { cls: 'bg-white/[0.04] text-soft', icon: Info, iconCls: 'text-plasma-text' },
+  info: { cls: 'bg-white/[0.04] text-soft', icon: Info, iconCls: 'text-violet-text' },
   success: { cls: 'bg-success/10 text-[#c9f4dd] [--depth-edge:rgb(106_216_162/0.3)]', icon: CheckCircle2, iconCls: 'text-success' },
   error: { cls: 'bg-danger/10 text-[#ffd8d1] [--depth-edge:rgb(255_138_122/0.35)]', icon: AlertCircle, iconCls: 'text-danger' },
 }
@@ -138,7 +137,7 @@ export function LinkRow({ href, title, body, force, className }: { href: string;
       href={href}
       data-force={force}
       className={cx(
-        'group flex items-center gap-6 border-t border-white/20 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 data-[force=focus]:outline-2 data-[force=focus]:outline-plasma-text',
+        'group flex items-center gap-6 border-t border-white/20 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 data-[force=focus]:outline-2 data-[force=focus]:outline-violet-text',
         className,
       )}
     >
@@ -182,15 +181,15 @@ export function ChoiceGroup<T extends string>({
             <label
               key={o.id}
               className={cx(
-                'relative flex min-h-[56px] cursor-pointer flex-col justify-center gap-0.5 rounded-[18px] px-4 py-3 ring-1 ring-inset transition-[background-color,box-shadow] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-plasma-text',
-                checked ? 'bg-plasma/12 ring-2 ring-plasma-text' : 'bg-white/[0.04] ring-white/10 hover:bg-white/[0.07] hover:ring-white/20',
+                'relative flex min-h-[56px] cursor-pointer flex-col justify-center gap-0.5 rounded-[18px] px-4 py-3 ring-1 ring-inset transition-[background-color,box-shadow] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-text',
+                checked ? 'bg-violet/12 ring-2 ring-violet-text' : 'bg-white/[0.04] ring-white/10 hover:bg-white/[0.07] hover:ring-white/20',
                 error && !checked && 'ring-danger/70',
               )}
             >
               <input type="radio" name={id} value={o.id} checked={checked} onChange={() => onChange(o.id)} className="sr-only" />
               <span className="flex items-center justify-between gap-2 text-[15px] font-medium text-white">
                 {o.label}
-                <span className={cx('round grid size-5 place-items-center rounded-full ring-1 transition-colors', checked ? 'bg-plasma-text text-black ring-plasma-text' : 'ring-white/25')}>
+                <span className={cx('round grid size-5 place-items-center rounded-full ring-1 transition-colors', checked ? 'bg-violet-text text-black ring-violet-text' : 'ring-white/25')}>
                   {checked ? <Check className="size-3" strokeWidth={3} aria-hidden /> : null}
                 </span>
               </span>
@@ -218,7 +217,7 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
         const state = i < current ? 'done' : i === current ? 'current' : 'todo'
         return (
           <li key={s} className="flex flex-1 flex-col gap-2" aria-current={state === 'current' ? 'step' : undefined}>
-            <span className={cx('h-1 rounded-full transition-colors duration-500', state === 'todo' ? 'bg-white/10' : 'bg-plasma-text')} />
+            <span className={cx('h-1 rounded-full transition-colors duration-500', state === 'todo' ? 'bg-white/10' : 'bg-violet-text')} />
             <span className={cx('text-[13px]', state === 'todo' ? 'text-faint' : 'text-soft')}>
               <span className="sr-only">{state === 'done' ? 'Completed: ' : state === 'current' ? 'Current: ' : 'Next: '}</span>
               {s}
@@ -292,7 +291,7 @@ export function CheckList({ items, className }: { items: string[]; className?: s
     <ul className={cx('flex flex-col gap-3', className)}>
       {items.map((it) => (
         <li key={it} className="flex items-start gap-3 text-[16px] text-soft">
-          <span className="round mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-plasma/20 text-plasma-text">
+          <span className="round mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet/20 text-violet-text">
             <Check className="size-3" strokeWidth={3} aria-hidden />
           </span>
           {it}
