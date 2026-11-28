@@ -5,7 +5,7 @@ import { cx } from '../lib/cx'
 export function LogoMark({ className }: { className?: string }) {
   return (
     <span className={cx('relative block size-10 shrink-0 overflow-hidden rounded-[10px] bg-black', className)} aria-hidden>
-      <img src={photos.logo} alt="" width={439} height={439} className="absolute left-[-62%] top-[-15%] w-[224%] max-w-none select-none" />
+      <img src={photos.logo} alt="" width={320} height={320} className="absolute left-[-62%] top-[-15%] w-[224%] max-w-none select-none" />
     </span>
   )
 }

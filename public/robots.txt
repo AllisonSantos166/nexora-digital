@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# As páginas legais também podem ser indexadas.
+Allow: /privacidade
+Allow: /termos
+Allow: /cookies

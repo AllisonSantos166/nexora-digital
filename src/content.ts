@@ -16,8 +16,10 @@ export const brand = {
 
 /* Every image on the site goes through this one map. */
 export const photos = {
-  logo: '/images/nexora-logo.jpg',
-  background: '/images/nexora-bg.jpg',
+  logo: '/images/nexora-logo-320.webp',
+  background: '/images/nexora-bg-1600.webp',
+  // The same art at phone width, so small screens do not fetch the full file.
+  backgroundSmall: '/images/nexora-bg-900.webp',
 }
 export type PhotoKey = keyof typeof photos
 

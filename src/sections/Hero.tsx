@@ -15,6 +15,8 @@ export function Hero() {
       <div className="absolute inset-0 -z-20" aria-hidden>
         <img
           src={photos.background}
+          srcSet={`${photos.backgroundSmall} 900w, ${photos.background} 1600w`}
+          sizes="100vw"
           alt=""
           width={1600}
           height={900}
