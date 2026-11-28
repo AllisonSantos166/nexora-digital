@@ -1,6 +1,5 @@
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
-import { Newsletter } from '../components/Newsletter'
 import { brand, footer } from '../content'
 import { Link } from '../lib/router'
 
@@ -8,19 +7,12 @@ export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] bg-[#050208] pb-10 pt-16">
       <Container size="xl">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.6fr_0.6fr_1.2fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_0.6fr]">
           <div className="flex flex-col gap-4">
-            <Link href="/" aria-label="Nexora Digital — início" className="-m-2 self-start rounded-[12px] p-2">
+            <Link href="/" aria-label={`${brand.name} — início`} className="-m-2 self-start rounded-[12px] p-2">
               <Logo />
             </Link>
             <p className="max-w-[280px] text-[15px] text-muted">{footer.blurb}</p>
-            <address className="text-[14px] not-italic leading-relaxed text-faint">
-              {brand.address.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </address>
           </div>
           {footer.columns.map((c) => (
             <nav key={c.title} aria-label={c.title}>
@@ -36,9 +28,6 @@ export function Footer() {
               </ul>
             </nav>
           ))}
-          <div className="max-w-[420px]">
-            <Newsletter compact />
-          </div>
         </div>
         <p className="mt-14 border-t border-white/[0.08] pt-6 text-[13px] text-faint">{footer.legal}</p>
       </Container>

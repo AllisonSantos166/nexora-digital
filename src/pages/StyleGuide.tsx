@@ -12,13 +12,9 @@ import { Container } from '../components/Container'
 import { Badge, ChoiceGroup, Chip, EmptyState, LinkRow, Notice, SaveToggle, Skeleton, Slider, Stepper } from '../components/Controls'
 import { Checkbox, Field, Input, Select, Textarea } from '../components/Field'
 import { Logo, LogoMark } from '../components/Logo'
-import { Newsletter } from '../components/Newsletter'
-import { Pedigree } from '../components/Pedigree'
-import { PostCard } from '../components/PostCard'
 import { Sheet } from '../components/Sheet'
 import { Streaks } from '../components/Streaks'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { posts, why } from '../content'
 import { colorGroups, motion, radii, shadows, spacing, typeScale } from '../lib/tokens'
 
 const states: Array<{ label: string; force?: ForceState; disabled?: boolean; loading?: boolean }> = [
@@ -225,9 +221,9 @@ export function StyleGuide() {
               <Label>
                 <span className="block pt-4 text-white/80">Link row: padrão, hover, foco</span>
               </Label>
-              <LinkRow href="/carreiras" title="Para Designers" body="Padrão" />
-              <LinkRow href="/carreiras" title="Para Designers" body="Hover" force="hover" />
-              <LinkRow href="/carreiras" title="Para Designers" body="Foco" force="focus" />
+              <LinkRow href="/servicos" title="Linha de exemplo" body="Padrão" />
+              <LinkRow href="/servicos" title="Linha de exemplo" body="Hover" force="hover" />
+              <LinkRow href="/servicos" title="Linha de exemplo" body="Foco" force="focus" />
             </div>
           </div>
         </Block>
@@ -307,7 +303,7 @@ export function StyleGuide() {
               {(p) => (
                 <Select {...p} defaultValue="b">
                   <option value="a">Site institucional</option>
-                  <option value="b">Loja virtual</option>
+                  <option value="b">Landing page</option>
                 </Select>
               )}
             </Field>
@@ -331,7 +327,7 @@ export function StyleGuide() {
                 columns={2}
                 options={[
                   { id: 'a', label: 'Site institucional', hint: 'Empresa, clínica' },
-                  { id: 'b', label: 'Loja virtual', hint: 'Vender online' },
+                  { id: 'b', label: 'Landing page', hint: 'Campanha ou lançamento' },
                 ]}
                 value={choice}
                 onChange={setChoice}
@@ -352,26 +348,20 @@ export function StyleGuide() {
               Seu rascunho é salvo neste dispositivo.
             </Notice>
             <Notice tone="success" title="Sucesso">
-              Candidatura enviada.
+              Mensagem enviada.
             </Notice>
             <Notice tone="error" title="Erro">
               Você parece estar sem conexão.
             </Notice>
           </div>
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
-            <EmptyState title="Nenhuma vaga encontrada" body="Tente outra busca ou outro time." action={<Button variant="secondary">Limpar filtros</Button>} />
+            <EmptyState title="Nenhum resultado" body="Tente outro filtro ou outra busca." action={<Button variant="secondary">Limpar filtros</Button>} />
             <div className="flex flex-col gap-3 rounded-card bg-surface p-6" aria-label="Exemplo de carregamento">
               <Label>Skeleton de carregamento</Label>
               <Skeleton className="h-6 w-2/3" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-5/6" />
               <Skeleton className="mt-3 h-11 w-36 rounded-control" />
-            </div>
-          </div>
-          <div className="mt-6">
-            <Label>Newsletter (ao vivo: assinar, erro, confirmação)</Label>
-            <div className="max-w-[440px]">
-              <Newsletter />
             </div>
           </div>
         </Block>
@@ -386,14 +376,6 @@ export function StyleGuide() {
               </li>
             ))}
           </ul>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            <li>
-              <PostCard post={posts[1]} />
-            </li>
-            <li>
-              <PostCard post={posts[2]} />
-            </li>
-          </ul>
         </Block>
 
         <Block id="imagery" title="Imagens" note="O logo e o fundo vêm do material da marca; as prévias de site, os feixes e os cards são desenhados em código.">
@@ -402,15 +384,13 @@ export function StyleGuide() {
               <BrowserMockup className="w-[80%]" />
             </Card>
             <Card className="flex h-[280px] flex-col items-center justify-center gap-4">
-              <BrowserMockup variant="loja" className="w-[70%]" />
+              <BrowserMockup variant="landing" className="w-[70%]" />
             </Card>
             <Card tone="violet" className="h-[280px]">
               <div className="absolute inset-0 grid place-items-center">
                 <LogoMark className="size-24 rounded-[24px] shadow-glow-violet" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-1.5">
-                <Pedigree marks={why.pedigree} />
-              </div>
+              <p className="absolute inset-x-0 bottom-0 p-4 text-center text-[13px] text-white/80">Símbolo sobre o violeta</p>
             </Card>
             <Card className="h-[220px] bg-black md:col-span-2">
               <Streaks />

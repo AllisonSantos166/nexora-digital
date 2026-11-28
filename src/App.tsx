@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
-import { brand, jobs, posts } from './content'
+import { brand } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
@@ -14,12 +14,11 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ sl
 const Services = page(() => import('./pages/Services'), 'Services')
 const Solutions = page(() => import('./pages/Solutions'), 'Solutions')
 const Company = page(() => import('./pages/Company'), 'Company')
-const Careers = page(() => import('./pages/Careers'), 'Careers')
-const Job = page(() => import('./pages/Job'), 'Job')
-const Blog = page(() => import('./pages/Blog'), 'Blog')
-const Article = page(() => import('./pages/Article'), 'Article')
 const Quote = page(() => import('./pages/Quote'), 'Quote')
 const Contact = page(() => import('./pages/Contact'), 'Contact')
+const Privacy = page(() => import('./pages/Legal'), 'Privacy')
+const Terms = page(() => import('./pages/Legal'), 'Terms')
+const Cookies = page(() => import('./pages/Legal'), 'Cookies')
 const StyleGuide = page(() => import('./pages/StyleGuide'), 'StyleGuide')
 
 /*
@@ -34,12 +33,11 @@ const routes: Route[] = [
   { path: '/servicos', title: 'Serviços', render: () => <Services /> },
   { path: '/solucoes', title: 'Soluções', render: () => <Solutions /> },
   { path: '/empresa', title: 'Empresa', render: () => <Company /> },
-  { path: '/carreiras', title: 'Carreiras', render: () => <Careers /> },
-  { path: '/carreiras/:slug', title: (p) => jobs.find((j) => j.slug === p.slug)?.title ?? null, render: (p) => <Job slug={p.slug} /> },
-  { path: '/blog', title: 'Blog', render: () => <Blog /> },
-  { path: '/blog/:slug', title: (p) => posts.find((x) => x.slug === p.slug)?.title ?? null, render: (p) => <Article slug={p.slug} /> },
   { path: '/orcamento', title: 'Orçamento', render: () => <Quote /> },
   { path: '/contato', title: 'Contato', render: () => <Contact /> },
+  { path: '/privacidade', title: 'Política de privacidade', render: () => <Privacy /> },
+  { path: '/termos', title: 'Termos de uso', render: () => <Terms /> },
+  { path: '/cookies', title: 'Política de cookies', render: () => <Cookies /> },
   { path: '/styleguide', title: 'Style guide', render: () => <StyleGuide /> },
 ]
 
@@ -63,7 +61,7 @@ export function App() {
   const title = hit ? hit.title : 'Página não encontrada'
 
   useEffect(() => {
-    document.title = title === brand.name ? `${brand.name}: criação de sites e lojas` : `${title} | ${brand.name}`
+    document.title = title === brand.name ? `${brand.name}: criação de sites` : `${title} | ${brand.name}`
   }, [title])
 
   // On navigation: jump to the hash target (after the page renders) or the

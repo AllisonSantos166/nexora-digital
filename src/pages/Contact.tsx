@@ -1,4 +1,3 @@
-import { Mail } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 
@@ -8,7 +7,7 @@ import { Container } from '../components/Container'
 import { ChoiceGroup, Notice, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
-import { brand, contact } from '../content'
+import { contact } from '../content'
 import { useLocation } from '../lib/router'
 import { postJson } from '../lib/store'
 import { TOPICS, hasErrors, validateContact } from '../lib/validate'
@@ -58,14 +57,14 @@ export function Contact() {
   return (
     <>
       <PageHeader eyebrow={contact.eyebrow} title={contact.title} body={contact.body} />
-      <section aria-label="Formulário e escritórios" className="pb-24">
-        <Container size="xl" className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+      <section aria-label="Formulário de contato" className="pb-24">
+        <Container size="md">
           <Card className="p-6 sm:p-9">
             {status === 'sent' ? (
               <div className="flex flex-col items-start gap-4" role="status">
                 <SuccessMark />
                 <h2 className="text-[26px] font-medium tracking-[-0.02em]">Mensagem enviada</h2>
-                <p className="text-[16px] text-muted">Obrigado. A pessoa certa vai responder em até dois dias úteis.</p>
+                <p className="text-[16px] text-muted">Obrigado. Vamos responder pelo e-mail que você informou.</p>
                 <Button variant="secondary" onClick={() => setStatus('idle')}>
                   Enviar outra mensagem
                 </Button>
@@ -99,27 +98,6 @@ export function Contact() {
               </form>
             )}
           </Card>
-          <div className="flex flex-col gap-4">
-            {contact.offices.map((o, i) => (
-              <Card key={o.city} tone={i === 0 ? 'indigo' : 'steel'} className="p-7">
-                <h2 className="text-[20px] font-medium tracking-[-0.02em]">{o.city}</h2>
-                <address className="mt-2 text-[15px] not-italic leading-relaxed text-white/80">
-                  {o.lines.map((l) => (
-                    <span key={l} className="block">
-                      {l}
-                    </span>
-                  ))}
-                </address>
-              </Card>
-            ))}
-            <Card className="flex flex-col gap-1 p-7">
-              <h2 className="text-[15px] font-medium text-muted">Imprensa</h2>
-              <a href={`mailto:${brand.pressEmail}`} className="inline-flex min-h-10 items-center gap-2 self-start rounded-[8px] text-[17px] text-white underline-offset-4 hover:underline">
-                <Mail className="size-4" aria-hidden />
-                {brand.pressEmail}
-              </a>
-            </Card>
-          </div>
         </Container>
       </section>
     </>

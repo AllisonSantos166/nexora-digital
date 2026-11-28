@@ -4,12 +4,17 @@ import { cx } from '../lib/cx'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 /*
-  Violet light streaks behind the proof cards: a few hundred thin curves drawn
-  on a canvas that pinch together in the middle like light pulled through a
-  lens. They sway slowly while on screen; with reduced motion they are drawn
-  once and held still.
+  Violet light streaks behind the proof cards: thin curves drawn on a canvas
+  that pinch together in the middle like light pulled through a lens. They sway
+  slowly while on screen; with reduced motion they are drawn once and held
+  still. The gradients are cached per size, the frame rate is capped and the
+  loop stops when the band scrolls out of view — this is decoration, so it
+  stays cheap.
 */
 type Line = { offset: number; hue: number; light: number; alpha: number; width: number; phase: number; speed: number }
+
+const COUNT = 56
+const FRAME_MS = 33
 
 function makeLines(count: number, seed = 7): Line[] {
   let s = seed
@@ -40,19 +45,32 @@ export function Streaks({ className, intensity = 1 }: { className?: string; inte
     if (!el) return
     const ctx = el.getContext('2d')
     if (!ctx) return
-    const lines = makeLines(220)
+    const lines = makeLines(COUNT)
     let w = 0
     let h = 0
     let raf = 0
     let visible = true
+    let last = 0
+    let grads: CanvasGradient[] = []
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       w = el.clientWidth
       h = el.clientHeight
       el.width = Math.round(w * dpr)
       el.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // One gradient per line, reused every frame.
+      grads = lines.map((l) => {
+        const a = l.alpha * intensity
+        const g = ctx.createLinearGradient(0, 0, w, 0)
+        g.addColorStop(0, `hsla(${l.hue},95%,${l.light}%,0)`)
+        g.addColorStop(0.25, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
+        g.addColorStop(0.5, `hsla(${l.hue + 8},95%,${l.light + 15}%,${a})`)
+        g.addColorStop(0.75, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
+        g.addColorStop(1, `hsla(${l.hue},95%,${l.light}%,0)`)
+        return g
+      })
     }
 
     const draw = (t: number) => {
@@ -60,34 +78,29 @@ export function Streaks({ className, intensity = 1 }: { className?: string; inte
       ctx.globalCompositeOperation = 'lighter'
       const cx = w / 2
       const cy = h / 2
-      for (const l of lines) {
-        const grad = ctx.createLinearGradient(0, 0, w, 0)
-        const a = l.alpha * intensity
-        grad.addColorStop(0, `hsla(${l.hue},95%,${l.light}%,0)`)
-        grad.addColorStop(0.25, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
-        grad.addColorStop(0.5, `hsla(${l.hue + 8},95%,${l.light + 15}%,${a})`)
-        grad.addColorStop(0.75, `hsla(${l.hue},95%,${l.light}%,${a * 0.5})`)
-        grad.addColorStop(1, `hsla(${l.hue},95%,${l.light}%,0)`)
-        ctx.strokeStyle = grad
+      lines.forEach((l, i) => {
+        ctx.strokeStyle = grads[i]
         ctx.lineWidth = l.width
         ctx.beginPath()
         const sway = Math.sin(t * 0.0004 * l.speed + l.phase) * 0.06
-        for (let i = 0; i <= 48; i++) {
-          const x = (i / 48) * w
+        for (let k = 0; k <= 32; k++) {
+          const x = (k / 32) * w
           const d = Math.abs(x - cx) / cx
           const spread = 0.16 + 0.84 * Math.pow(d, 1.4)
           const y = cy + (l.offset + sway * d) * (h / 2) * spread
-          if (i === 0) ctx.moveTo(x, y)
+          if (k === 0) ctx.moveTo(x, y)
           else ctx.lineTo(x, y)
         }
         ctx.stroke()
-      }
+      })
       ctx.globalCompositeOperation = 'source-over'
     }
 
     const loop = (t: number) => {
-      if (visible) draw(t)
       raf = requestAnimationFrame(loop)
+      if (!visible || t - last < FRAME_MS) return
+      last = t
+      draw(t)
     }
 
     resize()

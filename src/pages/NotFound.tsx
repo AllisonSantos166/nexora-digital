@@ -8,7 +8,7 @@ export function NotFound() {
   return (
     <section aria-labelledby="nf-title" className="aurora-wash relative isolate overflow-hidden pb-24 pt-36 sm:pt-44">
       <Container size="md" className="flex flex-col items-center text-center">
-        <BrowserMockup variant="landing" label="" className="w-full max-w-[300px] animate-float opacity-80" />
+        <BrowserMockup variant="landing" label="" className="w-full max-w-[300px] opacity-80" />
         <p className="mt-8 text-[15px] font-medium text-violet-text">Erro 404</p>
         <h1 id="nf-title" className="display mt-3 text-[48px] sm:text-[64px]">
           {notFound.title}
@@ -19,10 +19,10 @@ export function NotFound() {
         </ButtonLink>
         <ul className="mt-14 w-full max-w-[520px] text-left">
           <li>
-            <LinkRow href="/servicos" title="Serviços" body="Do site institucional ao produto digital." />
+            <LinkRow href="/servicos" title="Serviços" body="Do conteúdo ao site no ar." />
           </li>
           <li>
-            <LinkRow href="/carreiras" title="Carreiras" body="Vagas abertas no estúdio." />
+            <LinkRow href="/solucoes" title="Soluções" body="Site institucional ou landing page." />
           </li>
           <li>
             <LinkRow href="/contato" title="Contato" body="Fale com a gente." />

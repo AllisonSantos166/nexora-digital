@@ -11,7 +11,6 @@ export function Mission() {
       <Container>
         <Reveal>
           <div className="depth relative isolate grid overflow-hidden rounded-panel bg-[radial-gradient(90%_120%_at_0%_100%,#c4a2ff_0%,#8b5cf6_28%,#4c1d95_58%,#1b0a33_100%)] p-7 sm:p-10 lg:min-h-[420px] lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
-            <div className="grain pointer-events-none absolute inset-0 -z-10" aria-hidden />
             <div
               className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(70%_70%_at_20%_80%,#000,transparent)]"
               aria-hidden

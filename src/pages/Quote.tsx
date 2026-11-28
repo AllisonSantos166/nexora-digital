@@ -12,13 +12,13 @@ import { Field, Input, Textarea } from '../components/Field'
 import { Streaks } from '../components/Streaks'
 import { Eyebrow } from '../components/Typography'
 import { quote } from '../content'
-import { useLocation } from '../lib/router'
+import { Link, useLocation } from '../lib/router'
 import { postJson, useStored } from '../lib/store'
 import { PROJECT_TYPES, hasErrors, validateQuoteStep1, validateQuoteStep2 } from '../lib/validate'
 import type { QuoteInput } from '../lib/validate'
 
 type Draft = QuoteInput
-const empty: Draft = { name: '', email: '', organisation: '', role: '', segment: '', fleetSize: '', timeline: '', notes: '' }
+const empty: Draft = { name: '', email: '', organisation: '', role: '', segment: '', timeline: '', notes: '' }
 type Receipt = { reference: string; name: string; email: string; segment: string; at: string }
 
 export function Quote() {
@@ -32,7 +32,7 @@ export function Quote() {
   const heading = useRef<HTMLHeadingElement>(null)
   const firstRender = useRef(true)
 
-  // ?segment=loja preselects the project type (links from the other pages).
+  // ?segment=institucional preselects the project type (links from the other pages).
   useEffect(() => {
     const seg = new URLSearchParams(search).get('segment')
     if (seg && PROJECT_TYPES.includes(seg as (typeof PROJECT_TYPES)[number]) && !draft.segment) setDraft((d) => ({ ...d, segment: seg }))
@@ -178,16 +178,6 @@ export function Quote() {
                   </form>
                 ) : step === 1 ? (
                   <form onSubmit={next} noValidate className="mt-6 flex flex-col gap-6">
-                    <div data-field="fleetSize">
-                      <ChoiceGroup
-                        legend="Investimento previsto"
-                        columns={2}
-                        options={quote.fleetSizes.map((f) => ({ id: f, label: f }))}
-                        value={draft.fleetSize}
-                        onChange={(v) => set('fleetSize', v)}
-                        error={errors.fleetSize}
-                      />
-                    </div>
                     <div data-field="timeline">
                       <ChoiceGroup
                         legend="Prazo desejado"
@@ -222,7 +212,6 @@ export function Quote() {
                           ['E-mail', draft.email, 0],
                           ['Empresa', [draft.organisation, draft.role].filter(Boolean).join(', '), 0],
                           ['Tipo de projeto', segmentLabel(draft.segment), 0],
-                          ['Investimento', draft.fleetSize, 1],
                           ['Prazo', draft.timeline, 1],
                           ['Observações', draft.notes || 'Nenhuma', 1],
                         ] as const
@@ -238,7 +227,13 @@ export function Quote() {
                         </div>
                       ))}
                     </dl>
-                    <p className="text-[13px] text-faint">Usamos esses dados apenas para responder ao seu contato. Seu rascunho fica neste dispositivo até o envio.</p>
+                    <p className="text-[13px] text-faint">
+                      Usamos esses dados apenas para responder ao seu contato. Seu rascunho fica neste dispositivo até o envio. Veja a{' '}
+                      <Link href="/privacidade" className="text-soft underline underline-offset-4 hover:text-white">
+                        política de privacidade
+                      </Link>
+                      .
+                    </p>
                     <div className="flex items-center justify-between gap-3">
                       <Button variant="ghost" onClick={() => setStep(1)}>
                         <ArrowLeft className="size-4" aria-hidden />

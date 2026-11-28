@@ -5,11 +5,10 @@ import { cx } from '../lib/cx'
   skeleton copy and cards. Variants stand in for the three kinds of project
   we ship — an institutional site, a shop and a web app.
 */
-export type PreviewVariant = 'institutional' | 'loja' | 'landing' | 'app'
+export type PreviewVariant = 'institutional' | 'landing' | 'app'
 
 const titles: Record<PreviewVariant, string> = {
   institutional: 'Prévia de um site institucional',
-  loja: 'Prévia de uma loja virtual',
   landing: 'Prévia de uma landing page',
   app: 'Prévia de uma aplicação web',
 }
@@ -53,19 +52,6 @@ function HeroBlock({ variant }: { variant: PreviewVariant }) {
 }
 
 function Body({ variant }: { variant: PreviewVariant }) {
-  if (variant === 'loja') {
-    return (
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="flex flex-col gap-1.5 rounded-[8px] bg-white/[0.06] p-2 ring-1 ring-inset ring-white/10">
-            <span className="block aspect-square rounded-[6px] bg-[linear-gradient(150deg,#3b1a63,#120a20)]" />
-            <Bar w="70%" h={5} />
-            <Bar w="45%" h={5} className="bg-violet-2/70" />
-          </span>
-        ))}
-      </div>
-    )
-  }
   if (variant === 'app') {
     return (
       <div className="mt-3 flex gap-2">

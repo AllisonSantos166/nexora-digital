@@ -37,7 +37,7 @@ export function Services() {
         body={services.body}
         aside={
           <div className="relative mx-auto max-w-[520px]">
-            <div className="absolute inset-[10%] -z-10 rounded-full bg-violet/30 blur-[80px]" aria-hidden />
+            <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/25 blur-2xl" aria-hidden />
             <BrowserMockup variant="institutional" className="shadow-card" />
           </div>
         }
@@ -67,7 +67,6 @@ export function Services() {
                 >
                   <span className={cx('round absolute size-11 rounded-full transition-colors', p.id === active ? 'bg-white/25' : 'bg-white/10 group-hover:bg-white/20')} />
                   <span className={cx('round relative size-3.5 rounded-full ring-2 ring-white transition-colors', p.id === active ? 'bg-violet-2' : 'bg-violet-3')} />
-                  {p.id === active ? <span className="round absolute size-11 animate-ping rounded-full ring-2 ring-violet-3/60" /> : null}
                 </button>
               ))}
             </Card>
@@ -126,23 +125,6 @@ export function Services() {
               </Reveal>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="specs-title" className="py-20 sm:py-24">
-        <Container size="xl">
-          <Card tone="stripes" className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:p-14">
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#241046] via-[#241046]/80 to-[#241046]/40" aria-hidden />
-            <SectionHeading id="specs-title" title={['O projeto', 'em números']} align="left" size="md" body="O que está incluso em um projeto padrão." className="[&_p]:text-white/80" />
-            <dl className="grid gap-x-8 sm:grid-cols-2">
-              {services.specs.map((s) => (
-                <div key={s.label} className="flex flex-col gap-1 border-t border-white/20 py-5">
-                  <dt className="text-[14px] text-white/80">{s.label}</dt>
-                  <dd className="text-[26px] font-medium tracking-[-0.03em]">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Card>
         </Container>
       </section>
 

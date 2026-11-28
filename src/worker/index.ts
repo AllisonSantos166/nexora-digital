@@ -1,7 +1,6 @@
 import { Hono } from 'hono'
 
-import { jobs } from '../content'
-import { hasErrors, validateApplication, validateContact, validateEmail, validateQuote } from '../lib/validate'
+import { hasErrors, validateContact, validateQuote } from '../lib/validate'
 
 // The Worker in front of the static site. Every form posts here and is
 // validated with the same rules the browser uses. Nothing is stored: wire each
@@ -36,22 +35,6 @@ app.post('/api/contact', async (c) => {
   if (!v) return c.json({ error: 'Envie um corpo JSON.' }, 400)
   const errors = validateContact(v)
   if (hasErrors(errors)) return c.json({ error: 'Confira os campos destacados.', errors }, 422)
-  return c.json({ ok: true })
-})
-
-app.post('/api/apply', async (c) => {
-  const v = await body<Record<string, string>>(c)
-  if (!v) return c.json({ error: 'Envie um corpo JSON.' }, 400)
-  const errors = validateApplication(v, jobs.map((j) => j.slug))
-  if (hasErrors(errors)) return c.json({ error: 'Confira os campos destacados.', errors }, 422)
-  return c.json({ ok: true })
-})
-
-app.post('/api/subscribe', async (c) => {
-  const v = await body<{ email: string }>(c)
-  if (!v) return c.json({ error: 'Envie um corpo JSON.' }, 400)
-  const err = validateEmail(v.email ?? '')
-  if (err) return c.json({ error: err, errors: { email: err } }, 422)
   return c.json({ ok: true })
 })
 

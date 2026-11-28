@@ -26,8 +26,8 @@ export function Nav() {
   return (
     <header
       className={cx(
-        'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300',
-        scrolled ? 'bg-[#050208]/75 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        scrolled ? 'bg-[#07030d]/95 shadow-[0_1px_0_rgb(255_255_255/0.08)]' : 'bg-transparent',
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
