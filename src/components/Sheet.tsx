@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -11,7 +10,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 /*
   A modal side sheet (the mobile nav). Traps Tab inside, closes on Esc or a
   backdrop click, locks page scroll, and hands focus back to whatever opened
-  it. Slides in from `side`.
+  it. Slides in from `side` with a CSS animation, so it costs no script.
 */
 export function Sheet({
   open,
@@ -69,46 +68,32 @@ export function Sheet({
     }
   }, [open])
 
+  if (!open) return null
+
   return (
-    <AnimatePresence>
-      {open && (
-        <div className="fixed inset-0 z-[60]">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
-            onClick={onClose}
-            aria-hidden
-          />
-          <motion.div
-            ref={panel}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            initial={{ x: side === 'right' ? '100%' : '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: side === 'right' ? '100%' : '-100%' }}
-            transition={{ type: 'spring', stiffness: 380, damping: 38 }}
-            className={cx(
-              'depth absolute inset-y-0 flex w-[min(400px,100%)] flex-col overflow-y-auto bg-surface p-4',
-              side === 'right' ? 'right-0' : 'left-0',
-              className,
-            )}
-          >
-            <div className="flex items-center justify-between pb-2 pl-2">
-              <h2 id={titleId} className="text-[14px] font-medium text-muted">
-                {title}
-              </h2>
-              <IconButton onClick={onClose} aria-label="Close">
-                <X className="size-5" aria-hidden />
-              </IconButton>
-            </div>
-            {children}
-          </motion.div>
+    <div className="fixed inset-0 z-[60]">
+      <div className="sheet-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={cx(
+          'depth absolute inset-y-0 flex w-[min(400px,100%)] flex-col overflow-y-auto bg-surface p-4',
+          side === 'right' ? 'sheet-panel-right right-0' : 'sheet-panel-left left-0',
+          className,
+        )}
+      >
+        <div className="flex items-center justify-between pb-2 pl-2">
+          <h2 id={titleId} className="text-[14px] font-medium text-muted">
+            {title}
+          </h2>
+          <IconButton onClick={onClose} aria-label="Close">
+            <X className="size-5" aria-hidden />
+          </IconButton>
         </div>
-      )}
-    </AnimatePresence>
+        {children}
+      </div>
+    </div>
   )
 }

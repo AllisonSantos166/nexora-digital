@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { ButtonLink, IconButton } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
-import { cta, nav } from '../content'
+import { brand, cta, nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
 
@@ -31,7 +31,7 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" aria-label="Nexora Digital" className="-m-2 inline-flex items-center rounded-[12px] p-2">
+        <Link href="/" aria-label={brand.name} className="-m-2 inline-flex items-center rounded-[12px] p-2">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">

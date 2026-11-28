@@ -8,10 +8,17 @@
 */
 
 export const brand = {
-  name: 'Nexora Digital',
-  short: 'NEXORA',
-  suffix: 'DIGITAL',
+  name: 'Inovavexa Studio',
+  short: 'INOVAVEXA',
+  suffix: 'STUDIO',
   tagline: 'Sites que apresentam a sua empresa.',
+}
+
+/* The only contact details on the site. `phone` is the WhatsApp number. */
+export const contactInfo = {
+  email: 'inovavexastudio.comercial@gmail.com',
+  phone: '+55 11 94760-2467',
+  whatsapp: 'https://wa.me/5511947602467',
 }
 
 /* Every image on the site goes through this one map. */
@@ -34,7 +41,7 @@ export const cta = { label: 'Pedir orçamento', href: '/orcamento' }
 export const hero = {
   eyebrow: 'Estúdio de criação de sites',
   title: ['Sites que apresentam', 'a sua empresa'],
-  body: 'Somos a Nexora Digital. Criamos sites institucionais e landing pages feitos sob medida: conteúdo claro, design próprio e código leve.',
+  body: 'Somos a Inovavexa Studio. Criamos sites institucionais e landing pages feitos sob medida: conteúdo claro, design próprio e código leve.',
   primary: { label: 'Pedir orçamento', href: '/orcamento' },
   secondary: { label: 'Ver serviços', href: '/servicos' },
 }
@@ -57,7 +64,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; href: 
 ]
 
 export const why = {
-  title: ['Por que', 'Nexora Digital?'],
+  title: ['Por que a', 'Inovavexa?'],
   cards: [
     {
       kind: 'team' as const,
@@ -123,7 +130,7 @@ export const footer = {
       ],
     },
   ],
-  legal: '© 2026 Nexora Digital. Todos os direitos reservados.',
+  legal: '© 2026 Inovavexa Studio. Todos os direitos reservados.',
 }
 
 /* ---------- Serviços ---------- */
@@ -213,7 +220,7 @@ export const solutions = {
 export const company = {
   eyebrow: 'Empresa',
   title: 'Um estúdio de criação de sites',
-  body: 'A Nexora Digital cria sites institucionais e landing pages para empresas que querem se apresentar bem na internet. Nasceu em 2026, em São Paulo, da ideia de dois amigos: uma empresa online, sem endereço fixo, que atende de onde estiver. Cada projeto é feito do conteúdo ao código.',
+  body: 'A Inovavexa Studio cria sites institucionais e landing pages para empresas que querem se apresentar bem na internet. Nasceu em 2026, em São Paulo, da ideia de dois amigos: uma empresa online, sem endereço fixo, que atende de onde estiver. Cada projeto é feito do conteúdo ao código.',
   values: [
     { title: 'Detalhe importa', body: 'Um espaçamento errado ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
     { title: 'Clareza antes de estilo', body: 'Se o visitante não entende o que você faz em cinco segundos, nenhum efeito visual resolve.' },
@@ -241,7 +248,7 @@ export const quote = {
 
 export const contact = {
   eyebrow: 'Contato',
-  title: 'Fale com a Nexora',
+  title: 'Fale com a Inovavexa',
   body: 'Orçamento, parceria ou uma dúvida rápida: conte o que precisa e respondemos em até dois dias úteis.',
   topics: [
     { id: 'orcamento', label: 'Orçamento' },
@@ -290,7 +297,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Quem tem acesso',
         paragraphs: [
-          'Apenas as pessoas da Nexora Digital que atendem o seu contato. O site roda em um serviço de hospedagem que processa as informações necessárias para mantê-lo no ar.',
+          'Apenas as pessoas da Inovavexa Studio que atendem o seu contato. O site roda em um serviço de hospedagem que processa as informações necessárias para mantê-lo no ar.',
         ],
       },
       {
@@ -302,7 +309,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Seus direitos',
         paragraphs: [
-          'Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação, acesso, correção, portabilidade ou exclusão dos seus dados, e revogar o consentimento que deu. Faça o pedido pelo formulário de contato e respondemos em até dois dias úteis.',
+          'Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação, acesso, correção, portabilidade ou exclusão dos seus dados, e revogar o consentimento que deu. Faça o pedido pelo e-mail inovavexastudio.comercial@gmail.com e respondemos em até dois dias úteis.',
         ],
       },
       {
@@ -321,7 +328,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Sobre este site',
         paragraphs: [
-          'Este é o site de apresentação da Nexora Digital. As informações aqui descrevem o que fazemos e não constituem uma oferta comercial fechada.',
+          'Este é o site de apresentação da Inovavexa Studio. As informações aqui descrevem o que fazemos e não constituem uma oferta comercial fechada.',
         ],
       },
       {
@@ -340,7 +347,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Código e propriedade',
         paragraphs: [
-          'O código do site é da Nexora Digital. O cliente recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se o cliente preferir ficar com o código, o repositório é transferido com um mês de suporte e a hospedagem passa a ser contratada por ele.',
+          'O código do site é da Inovavexa Studio. O cliente recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se o cliente preferir ficar com o código, o repositório é transferido com um mês de suporte e a hospedagem passa a ser contratada por ele.',
         ],
       },
       {
@@ -362,7 +369,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Lei aplicável',
         paragraphs: [
-          'Estes termos seguem a legislação brasileira. Dúvidas sobre eles podem ser enviadas pelo formulário de contato.',
+          'Estes termos seguem a legislação brasileira. Dúvidas sobre eles podem ser enviadas para inovavexastudio.comercial@gmail.com.',
         ],
       },
     ],

@@ -7,7 +7,7 @@ import { Streaks } from '../components/Streaks'
 import { SectionHeading } from '../components/Typography'
 import { why } from '../content'
 
-/** "Por que Nexora Digital?": three proof cards over a band of violet streaks. */
+/** "Por que a Inovavexa?": three proof cards over a band of violet streaks. */
 export function Why() {
   const [team, prototype, volume] = why.cards
   return (

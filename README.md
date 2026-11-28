@@ -1,6 +1,6 @@
-# Nexora Digital
+# Inovavexa Studio
 
-Site do estúdio de criação de sites Nexora Digital: preto e roxo, com o logo e
+Site do estúdio de criação de sites Inovavexa Studio: preto e roxo, com o logo e
 o fundo fornecidos pela marca. Sete telas mais 404 e um style guide. Todo o
 texto fica em `src/content.ts`; os formulários postam em rotas validadas do
 Worker.
@@ -13,7 +13,7 @@ valores reais.
 
 | Caminho | O que é |
 |---|---|
-| `/` | Hero, "Para quem construímos", "Por que Nexora Digital?", como um projeto acontece, convite final |
+| `/` | Hero, "Para quem construímos", "Por que a Inovavexa?", como um projeto acontece, convite final |
 | `/servicos` | Explorador de etapas (hotspots + abas com setas) e princípios de trabalho |
 | `/solucoes` | Os dois formatos: site institucional e landing page |
 | `/empresa` | Apresentação do estúdio, valores e linha do tempo do projeto |
@@ -39,7 +39,7 @@ bun run build      # dist/client (assets) + dist/fusion_energy/index.js (Worker)
 
 - `src/content.ts` guarda todo texto, link e a lista de posts.
 - `src/styles.css` tem os tokens (`@theme`); `src/lib/tokens.ts` espelha para o style guide.
-- O logo (recortado no símbolo) e o fundo ficam em `public/images/nexora-*.jpg` e são usados por `Logo.tsx`, `Hero.tsx` e pelo style guide.
+- O logo (recortado no símbolo) e o fundo ficam em `public/images/*.webp` (com `srcset` de 900w/1600w) e são usados por `Logo.tsx`, `Hero.tsx` e pelo style guide.
 - As prévias de site são desenhadas em código (`src/components/BrowserMockup.tsx`), assim como os feixes de luz (`Streaks.tsx`).
 
 ## Formulários
@@ -55,7 +55,7 @@ campo e 200 quando está tudo certo. Nada é armazenado no servidor.
 | `POST /api/subscribe` | Newsletter |
 | `GET /api/health` | `{ ok: true }` |
 
-Salvo em localStorage (chaves `nexora:*`, `src/lib/store.ts`): rascunho e
+Salvo em localStorage (chaves `inovavexa:*`, `src/lib/store.ts`): rascunho e
 comprovante do orçamento e o e-mail da newsletter.
 
 ## Acessibilidade, movimento e peso
@@ -69,3 +69,7 @@ Os feixes são desenhados em canvas com gradientes reaproveitados, no máximo 30
 quadros por segundo, e a animação para quando a faixa sai da tela. O cabeçalho
 usa fundo sólido em vez de `backdrop-filter`, e as páginas internas carregam sob
 demanda.
+
+Nenhuma biblioteca de animação é enviada ao navegador: as revelações usam um
+`IntersectionObserver` e transições CSS (`src/components/Reveal.tsx`), e a
+entrada do hero e o menu mobile são animações CSS em `src/styles.css`.

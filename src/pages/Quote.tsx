@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -103,9 +102,8 @@ export function Quote() {
         </div>
 
         <Card className="p-6 sm:p-9">
-          <AnimatePresence mode="wait" initial={false}>
             {receipt ? (
-              <motion.div key="done" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-start gap-4" role="status">
+              <div className="rise-in flex flex-col items-start gap-4" role="status">
                 <SuccessMark />
                 <h2 ref={heading} tabIndex={-1} className="text-[28px] font-medium tracking-[-0.02em] outline-none">
                   {quote.success.title}
@@ -132,9 +130,9 @@ export function Quote() {
                     Pedir outro orçamento
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             ) : (
-              <motion.div key={`step-${step}`} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.25 }}>
+              <div key={`step-${step}`} className="rise-in">
                 <Stepper steps={quote.steps} current={step} />
                 <h2 ref={heading} tabIndex={-1} className="mt-8 text-[24px] font-medium tracking-[-0.02em] outline-none">
                   {quote.steps[step]}
@@ -245,9 +243,8 @@ export function Quote() {
                     </div>
                   </form>
                 )}
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
         </Card>
       </Container>
     </section>

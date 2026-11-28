@@ -1,6 +1,6 @@
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
-import { brand, footer } from '../content'
+import { brand, contactInfo, footer } from '../content'
 import { Link } from '../lib/router'
 
 export function Footer() {
@@ -13,6 +13,26 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="max-w-[280px] text-[15px] text-muted">{footer.blurb}</p>
+            <ul className="flex flex-col gap-2 text-[15px]">
+              <li>
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  className="inline-flex min-h-10 items-center break-all text-muted transition-colors hover:text-white"
+                >
+                  {contactInfo.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contactInfo.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center text-muted transition-colors hover:text-white"
+                >
+                  {contactInfo.phone}
+                </a>
+              </li>
+            </ul>
           </div>
           {footer.columns.map((c) => (
             <nav key={c.title} aria-label={c.title}>

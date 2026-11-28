@@ -1,4 +1,3 @@
-import { motion as m } from 'motion/react'
 import { Menu, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
@@ -45,7 +44,7 @@ function Label({ children }: { children: ReactNode }) {
 function MotionDemo({ kind, run }: { kind: (typeof motion)[number]['kind']; run: number }) {
   if (kind === 'reveal')
     return (
-      <m.div key={run} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="h-10 w-24 rounded-[12px] bg-white" />
+      <div key={run} className="enter h-10 w-24 rounded-[12px] bg-white" />
     )
   if (kind === 'violet') return <LogoMark key={run} className="size-14 animate-violet shadow-glow-violet" />
   if (kind === 'float') return <BrowserMockup key={run} label="" className="w-40 animate-float" />
@@ -405,7 +404,7 @@ export function StyleGuide() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="flex flex-col gap-6">
               <Logo />
-              <SectionHeading title={['Por que', 'Nexora Digital?']} align="left" size="md" eyebrow="Section heading" body="Com um lede opcional." />
+              <SectionHeading title={['Por que a', 'Inovavexa?']} align="left" size="md" eyebrow="Section heading" body="Com um lede opcional." />
             </div>
             <div>
               <Label>Sheet (o menu mobile): foco preso, Esc, foco restaurado</Label>

@@ -9,7 +9,7 @@ import type { AnchorHTMLAttributes, MouseEvent } from 'react'
   links and reloads land on the right page.
 */
 
-const EVENT = 'nexora:navigate'
+const EVENT = 'inovavexa:navigate'
 
 export type Location = { path: string; hash: string; search: string }
 

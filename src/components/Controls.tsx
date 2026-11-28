@@ -1,4 +1,3 @@
-import { motion } from 'motion/react'
 import { AlertCircle, Bookmark, Check, CheckCircle2, ChevronRight, Info, SearchX } from 'lucide-react'
 import { useId } from 'react'
 import type { ReactNode } from 'react'
@@ -99,18 +98,16 @@ export function Notice({ tone = 'info', title, children, className }: { tone?: k
   const t = noticeTones[tone]
   const Icon = t.icon
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -4 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={cx('depth relative flex gap-3 rounded-[18px] px-4 py-3.5 text-[14px] leading-relaxed', t.cls, className)}
+      className={cx('depth rise-in relative flex gap-3 rounded-[18px] px-4 py-3.5 text-[14px] leading-relaxed', t.cls, className)}
     >
       <Icon className={cx('mt-[3px] size-4 shrink-0', t.iconCls)} aria-hidden />
       <div>
         {title ? <div className="font-medium text-white">{title}</div> : null}
         {children}
       </div>
-    </motion.div>
+    </div>
   )
 }
 

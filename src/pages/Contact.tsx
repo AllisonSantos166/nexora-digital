@@ -7,7 +7,7 @@ import { Container } from '../components/Container'
 import { ChoiceGroup, Notice, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
-import { contact } from '../content'
+import { contact, contactInfo } from '../content'
 import { useLocation } from '../lib/router'
 import { postJson } from '../lib/store'
 import { TOPICS, hasErrors, validateContact } from '../lib/validate'
@@ -59,6 +59,28 @@ export function Contact() {
       <PageHeader eyebrow={contact.eyebrow} title={contact.title} body={contact.body} />
       <section aria-label="Formulário de contato" className="pb-24">
         <Container size="md">
+          <ul className="mb-4 grid gap-3 sm:grid-cols-2">
+            <li>
+              <a
+                href={contactInfo.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="depth relative flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] bg-surface px-5 py-4 transition-colors hover:bg-surface-2"
+              >
+                <span className="text-[13px] text-faint">WhatsApp</span>
+                <span className="text-[16px] font-medium text-white">{contactInfo.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${contactInfo.email}`}
+                className="depth relative flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] bg-surface px-5 py-4 transition-colors hover:bg-surface-2"
+              >
+                <span className="text-[13px] text-faint">E-mail</span>
+                <span className="break-all text-[16px] font-medium text-white">{contactInfo.email}</span>
+              </a>
+            </li>
+          </ul>
           <Card className="p-6 sm:p-9">
             {status === 'sent' ? (
               <div className="flex flex-col items-start gap-4" role="status">
@@ -70,7 +92,7 @@ export function Contact() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-label="Fale com a Nexora">
+              <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-label="Fale com a Inovavexa">
                 {status === 'error' && serverError ? <Notice tone="error" title="Não conseguimos enviar">{serverError}</Notice> : null}
                 <div data-field="topic">
                   <ChoiceGroup legend="Assunto" columns={4} options={contact.topics.map((t) => ({ id: t.id, label: t.label }))} value={v.topic} onChange={(t) => set('topic', t)} error={errors.topic} />

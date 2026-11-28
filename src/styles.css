@@ -25,7 +25,7 @@
 }
 
 /*
-  Nexora Digital design tokens. A near-black site lit by violet: deep indigo
+  Inovavexa Studio design tokens. A near-black site lit by violet: deep indigo
   in the backgrounds, electric purple in the highlights. Text tokens are AA on
   black; the bright brand colours are for fills, glows and display type only.
 */
@@ -152,6 +152,81 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/*
+  Movement. These replace the `motion` runtime: the scroll reveal, the entrance
+  and the sheet are plain CSS animations, so nothing is parsed or executed to
+  play them, and prefers-reduced-motion (set in the base layer) turns them off.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 18px));
+  transition:
+    opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.7s var(--ease-out) var(--reveal-delay, 0s);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fade and rise, once, on load. */
+.enter {
+  animation: enter 0.7s var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+/* Rise only: the headline stays painted, so the largest paint is not delayed. */
+.enter-up {
+  animation: enter-up 0.8s var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+.enter-scale {
+  animation: enter-scale 1s var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0s);
+}
+
+/* A block that appears in place (tab panels, notices, errors). */
+.rise-in {
+  animation: rise-in 0.25s var(--ease-out) both;
+}
+.sheet-backdrop {
+  animation: fade-in 0.2s linear both;
+}
+.sheet-panel-right {
+  animation: sheet-in-right 0.34s var(--ease-out) both;
+}
+.sheet-panel-left {
+  animation: sheet-in-left 0.34s var(--ease-out) both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-up {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+@keyframes enter-scale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes sheet-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
 }
 
 /* A lit edge: inset 1px line plus a top highlight, drawn over children. */

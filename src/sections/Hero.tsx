@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import type { CSSProperties } from 'react'
 
 import { BrowserMockup } from '../components/BrowserMockup'
 import { ButtonLink } from '../components/Button'
@@ -6,7 +6,10 @@ import { Badge } from '../components/Controls'
 import { Container } from '../components/Container'
 import { hero, photos } from '../content'
 
-const ease = [0.22, 1, 0.36, 1] as const
+// The entrance is a one-shot CSS animation (see styles.css), so nothing is
+// parsed or executed to play it. The headline moves but never fades: fading it
+// in would push out the moment the browser can report the largest paint.
+const at = (seconds: number) => ({ '--enter-delay': `${seconds}s` }) as CSSProperties
 
 export function Hero() {
   return (
@@ -29,53 +32,32 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-violet-2/60 to-transparent" aria-hidden />
       <Container size="xl" className="grid min-h-[min(100svh,920px)] items-center gap-10 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:pb-10 lg:pt-24">
         <div className="flex flex-col items-start gap-7">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
+          <div className="enter" style={at(0)}>
             <Badge tone="violet">{hero.eyebrow}</Badge>
-          </motion.div>
-          <motion.h1
-            id="hero-title"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease }}
-            className="display text-balance text-[46px] sm:text-[64px] lg:text-[76px]"
-          >
+          </div>
+          <h1 id="hero-title" className="enter-up display text-balance text-[46px] sm:text-[64px] lg:text-[76px]" style={at(0.08)}>
             {hero.title.map((l) => (
               <span key={l} className="block">
                 {l}
               </span>
             ))}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.16, ease }}
-            className="max-w-[520px] text-pretty text-[18px] leading-[1.55] text-muted"
-          >
+          </h1>
+          <p className="enter max-w-[520px] text-pretty text-[18px] leading-[1.55] text-muted" style={at(0.16)}>
             {hero.body}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.24, ease }}
-            className="flex flex-wrap items-center gap-3"
-          >
+          </p>
+          <div className="enter flex flex-wrap items-center gap-3" style={at(0.24)}>
             <ButtonLink href={hero.primary.href} size="lg">
               {hero.primary.label}
             </ButtonLink>
             <ButtonLink href={hero.secondary.href} size="lg" variant="secondary">
               {hero.secondary.label}
             </ButtonLink>
-          </motion.div>
+          </div>
         </div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.1, ease }}
-          className="relative mx-auto w-full max-w-[560px]"
-        >
+        <div className="enter-scale relative mx-auto w-full max-w-[560px]" style={at(0.1)}>
           <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/30 blur-3xl" aria-hidden />
           <BrowserMockup className="shadow-card" />
-        </motion.div>
+        </div>
       </Container>
     </section>
   )

@@ -27,7 +27,7 @@ app.post('/api/orcamento', async (c) => {
   if (!v) return c.json({ error: 'Envie um corpo JSON.' }, 400)
   const errors = validateQuote(v)
   if (hasErrors(errors)) return c.json({ error: 'Confira os campos destacados.', errors }, 422)
-  return c.json({ ok: true, reference: `NX-${Date.now().toString(36).toUpperCase()}` })
+  return c.json({ ok: true, reference: `IVX-${Date.now().toString(36).toUpperCase()}` })
 })
 
 app.post('/api/contact', async (c) => {

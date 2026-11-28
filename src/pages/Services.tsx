@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 
@@ -96,13 +95,11 @@ export function Services() {
                 ))}
               </div>
               <div id="part-panel" role="tabpanel" aria-labelledby={`tab-${part.id}`} className="depth relative min-h-[180px] rounded-card bg-surface p-6">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={part.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
-                    <p className="text-[14px] font-medium text-violet-text">{part.spec}</p>
-                    <h3 className="mt-2 text-[22px] font-medium tracking-[-0.02em]">{part.name}</h3>
-                    <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-muted">{part.body}</p>
-                  </motion.div>
-                </AnimatePresence>
+                <div key={part.id} className="rise-in">
+                  <p className="text-[14px] font-medium text-violet-text">{part.spec}</p>
+                  <h3 className="mt-2 text-[22px] font-medium tracking-[-0.02em]">{part.name}</h3>
+                  <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-muted">{part.body}</p>
+                </div>
               </div>
             </div>
           </div>

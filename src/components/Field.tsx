@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { AlertCircle, Check, ChevronDown } from 'lucide-react'
 import { forwardRef, useId } from 'react'
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
@@ -53,22 +52,12 @@ export function Field({
           {hint}
         </p>
       ) : null}
-      <AnimatePresence initial={false}>
-        {error ? (
-          <motion.p
-            key="err"
-            id={errId}
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="flex items-center gap-1.5 text-[13px] text-danger"
-          >
-            <AlertCircle className="size-3.5 shrink-0" aria-hidden />
-            {error}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
+      {error ? (
+        <p key="err" id={errId} className="rise-in flex items-center gap-1.5 text-[13px] text-danger">
+          <AlertCircle className="size-3.5 shrink-0" aria-hidden />
+          {error}
+        </p>
+      ) : null}
     </div>
   )
 }
@@ -132,9 +121,14 @@ export function Checkbox({
             aria-describedby={error ? `${id}-err` : undefined}
             className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] bg-white/[0.06] ring-1 ring-white/20 transition-colors checked:bg-violet checked:ring-violet group-hover:ring-white/35 aria-[invalid=true]:ring-danger disabled:cursor-not-allowed"
           />
-          <motion.span initial={false} animate={{ scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }} transition={{ type: 'spring', stiffness: 500, damping: 26 }} className="pointer-events-none relative">
+          <span
+            className={cx(
+              'pointer-events-none relative transition-[transform,opacity] duration-150 ease-out',
+              checked ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
+            )}
+          >
             <Check className="size-3.5 text-white" strokeWidth={3} aria-hidden />
-          </motion.span>
+          </span>
         </span>
         <span className="leading-snug">{children}</span>
       </label>

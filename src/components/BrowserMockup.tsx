@@ -21,7 +21,7 @@ function HeroBlock({ variant }: { variant: PreviewVariant }) {
   return (
     <div className="relative overflow-hidden rounded-[12px] bg-[radial-gradient(120%_140%_at_10%_0%,#8b5cf6_0%,#4c1d95_45%,#180a2e_100%)] p-4">
       <div className="flex items-center justify-between">
-        <span className="text-[9px] font-semibold tracking-[0.18em] text-white/80">NEXORA</span>
+        <span className="text-[8px] font-semibold tracking-[0.14em] text-white/80">INOVAVEXA</span>
         <span className="flex gap-1.5">
           {[0, 1, 2].map((i) => (
             <span key={i} className="block h-1 w-4 rounded-full bg-white/30" />
