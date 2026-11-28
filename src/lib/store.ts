@@ -82,10 +82,16 @@ export async function postJson<T = { ok: true }>(
 ): Promise<{ ok: true; data: T } | { ok: false; error: string; errors?: Record<string, string> }> {
   try {
     const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+    // A static host answers unknown paths with the HTML shell; that is not a
+    // successful submission, so treat anything that is not JSON as a failure.
+    const type = res.headers.get('content-type') ?? ''
+    if (!type.includes('application/json')) {
+      return { ok: false, error: 'Não foi possível enviar agora. Tente novamente em instantes.' }
+    }
     const json = (await res.json().catch(() => ({}))) as { error?: string; errors?: Record<string, string> }
-    if (!res.ok) return { ok: false, error: json.error ?? 'Something went wrong. Try again.', errors: json.errors }
+    if (!res.ok) return { ok: false, error: json.error ?? 'Algo deu errado. Tente novamente.', errors: json.errors }
     return { ok: true, data: json as T }
   } catch {
-    return { ok: false, error: 'You appear to be offline. Check your connection and try again.' }
+    return { ok: false, error: 'Você parece estar sem conexão. Confira sua internet e tente novamente.' }
   }
 }
