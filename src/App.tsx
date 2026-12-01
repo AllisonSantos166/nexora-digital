@@ -1,9 +1,8 @@
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/react'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
 import { DotLens } from './components/DotLens'
+import { Insights } from './components/Insights'
 import { brand, seo } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { applyMeta } from './lib/seo'
@@ -111,8 +110,7 @@ export function App() {
       </main>
       <Footer />
       {/* Vercel's own counters: one shared script, no cookies, no banner. */}
-      <Analytics />
-      <SpeedInsights />
+      <Insights />
     </>
   )
 }
