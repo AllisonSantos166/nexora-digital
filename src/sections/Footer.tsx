@@ -1,7 +1,6 @@
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { contactInfo, footer } from '../content'
-import { VectorWordmark } from '../effects/VectorWordmark'
 import { Link } from '../lib/router'
 
 export function Footer() {
@@ -50,10 +49,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 border-t border-white/[0.08] pt-10">
-          <VectorWordmark text="INOVAVEXA" />
-        </div>
-        <p className="mt-6 text-[13px] text-faint">{footer.legal}</p>
+        <p className="mt-14 border-t border-white/[0.08] pt-6 text-[13px] text-faint">{footer.legal}</p>
       </Container>
     </footer>
   )

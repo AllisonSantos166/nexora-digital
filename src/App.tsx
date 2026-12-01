@@ -3,9 +3,6 @@ import type { ComponentType, ReactNode } from 'react'
 
 import { DotLens } from './components/DotLens'
 import { Insights } from './components/Insights'
-import { ClickRipple } from './effects/ClickRipple'
-import { CometOrbitAtom } from './effects/CometOrbitAtom'
-import { CursorRingField } from './effects/CursorRingField'
 import { brand, seo } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { applyMeta } from './lib/seo'
@@ -107,11 +104,9 @@ export function App() {
         Ir para o conteúdo
       </a>
       <DotLens className="opacity-80" />
-      <CursorRingField />
-      <ClickRipple />
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="flex min-h-screen items-center justify-center"><CometOrbitAtom size={44} /></div>}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
       </main>
       <Footer />
       {/* Vercel's own counters: one shared script, no cookies, no banner. */}
