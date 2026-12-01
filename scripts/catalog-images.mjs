@@ -13,33 +13,26 @@ const source = process.argv[2] ?? '/tmp/drive'
 const out = join(process.cwd(), 'public/images/catalog')
 
 /*
-  The six website artworks carry a printed title band across the top ("04.
-  Inovexa Business" plus its tagline). The cards already print that name, so
-  `trimBand` cuts the band off and leaves the laptop photo alone.
+  Every artwork is used whole: the printed title ("04. Inovexa Business") is
+  part of the catalog piece, and "Inovexa" is the product line the studio
+  sells, so nothing is cut away from the top.
 */
-/* The third value is the share of the artwork's height to cut from the top. */
 const jobs = [
-  ['00.jpg', '01-start', 0.24],
-  ['01.jpg', '02-essential', 0.24],
-  ['02.jpg', '03-plus', 0.24],
-  ['03.jpg', '04-business', 0.3], // taller band: it also carries the "Mais recomendado" pill
-  ['04.jpg', '05-pro', 0.25],
-  ['05.jpg', '06-prime', 0.24],
-  ['11.jpg', '07-mousepad', 0],
-  ['06.jpg', '08-deskpad', 0],
-  ['12.jpg', '09-polo', 0],
-  ['24.jpg', '10-uniforme', 0],
+  ['00.jpg', '01-start'],
+  ['01.jpg', '02-essential'],
+  ['02.jpg', '03-plus'],
+  ['03.jpg', '04-business'],
+  ['04.jpg', '05-pro'],
+  ['05.jpg', '06-prime'],
+  ['11.jpg', '07-mousepad'],
+  ['06.jpg', '08-deskpad'],
+  ['12.jpg', '09-polo'],
+  ['24.jpg', '10-uniforme'],
 ]
 
 await mkdir(out, { recursive: true })
 
-for (const [file, name, trim] of jobs) {
-  let image = sharp(join(source, file))
-  if (trim > 0) {
-    const { width, height } = await image.metadata()
-    const top = Math.round(height * trim)
-    image = image.extract({ left: 0, top, width, height: height - top })
-  }
-  const info = await image.resize(600, 600, { fit: 'cover', position: 'centre' }).webp({ quality: 74, effort: 5 }).toFile(join(out, `${name}.webp`))
+for (const [file, name] of jobs) {
+  const info = await sharp(join(source, file)).resize(600, 600, { fit: 'cover', position: 'centre' }).webp({ quality: 74, effort: 5 }).toFile(join(out, `${name}.webp`))
   console.log(`${name}.webp  ${Math.round(info.size / 1024)} KB`)
 }

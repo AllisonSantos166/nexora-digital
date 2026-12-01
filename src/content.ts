@@ -23,7 +23,7 @@ export const contactInfo = {
 
 /* Every image on the site goes through this one map. */
 export const photos = {
-  logo: '/images/inovavexa-logo-320.webp',
+  logo: '/images/inovavexa-mark.webp',
   background: '/images/inovavexa-bg-1600.webp',
   // The same art at phone width, so small screens do not fetch the full file.
   backgroundSmall: '/images/inovavexa-bg-900.webp',
@@ -221,9 +221,10 @@ export const solutions = {
 
   The studio's own catalog: six website categories and four personalized kits.
   Names, descriptions, codes, quantities and prices come from the catalog art
-  and the WhatsApp price screenshots — nothing here is estimated. Every item is
-  a kit or a closed package; there is no shop, just a list that becomes a
-  WhatsApp message.
+  and the WhatsApp price screenshots — nothing here is estimated. "Inovexa" is
+  the product line printed on the artwork; the store is Inovavexa Studio. Every
+  item is a kit or a closed package; there is no shop, just a list that becomes
+  a WhatsApp message.
 */
 
 export type CatalogItem = {
@@ -237,7 +238,6 @@ export type CatalogItem = {
   photoAlt: string
   /** Closed quantity and size of the kit, when the item is a physical kit. */
   unit?: string
-  highlight?: boolean
 }
 
 export const catalog = {
@@ -290,7 +290,7 @@ export const catalog = {
       body: 'O primeiro passo para sua presença digital. Ideal para quem deseja começar a construir sua presença na internet com um site profissional, moderno e acessível.',
       price: 789.9,
       photo: '/images/catalog/01-start.webp',
-      photoAlt: 'Notebook aberto mostrando um site claro com o menu Home, Sobre, Serviços e Contato.',
+      photoAlt: 'Arte “01. Inovexa Start”: notebook aberto mostrando um site claro com o menu Home, Sobre, Serviços e Contato.',
     },
     {
       code: 'INV-WEB-002',
@@ -300,7 +300,7 @@ export const catalog = {
       body: 'O essencial para destacar seu negócio. Uma solução para empresas e profissionais que buscam apresentar seus serviços com mais profissionalismo, clareza e credibilidade.',
       price: 1169.9,
       photo: '/images/catalog/02-essential.webp',
-      photoAlt: 'Notebook mostrando um site institucional com foto de prédio e os pilares Confiança, Inovação e Resultados.',
+      photoAlt: 'Arte “02. Inovexa Essential”: notebook mostrando um site institucional com os pilares Confiança, Inovação e Resultados.',
     },
     {
       code: 'INV-WEB-003',
@@ -310,7 +310,7 @@ export const catalog = {
       body: 'Mais possibilidades para sua presença digital. Para quem deseja elevar a apresentação da marca com uma experiência digital mais completa e personalizada.',
       price: 1547.9,
       photo: '/images/catalog/03-plus.webp',
-      photoAlt: 'Notebook mostrando um site escuro com uma fita roxa abstrata e o título “Ideias que inspiram”.',
+      photoAlt: 'Arte “03. Inovexa Plus”: notebook mostrando um site escuro com uma fita roxa abstrata e o título “Ideias que inspiram”.',
     },
     {
       code: 'INV-WEB-004',
@@ -320,8 +320,7 @@ export const catalog = {
       body: 'O equilíbrio ideal entre qualidade e investimento. Para empresas que desejam fortalecer imagem profissional, transmitir confiança e conquistar oportunidades pela internet.',
       price: 1632.9,
       photo: '/images/catalog/04-business.webp',
-      photoAlt: 'Notebook mostrando um site empresarial verde-escuro com prédio iluminado e o título “Sua empresa mais forte no digital”.',
-      highlight: true,
+      photoAlt: 'Arte do catálogo com a faixa “04. Inovexa Business” e um notebook mostrando um site empresarial verde-escuro.',
     },
     {
       code: 'INV-WEB-005',
@@ -331,7 +330,7 @@ export const catalog = {
       body: 'Mais sofisticação para ir além. Para negócios que buscam presença digital diferenciada, maior personalização e atenção aos detalhes.',
       price: 1926.9,
       photo: '/images/catalog/05-pro.webp',
-      photoAlt: 'Notebook mostrando um site preto com ondas douradas e o título “Inovação em cada detalhe”.',
+      photoAlt: 'Arte “05. Inovexa Pro”: notebook mostrando um site preto com ondas douradas e o título “Inovação em cada detalhe”.',
     },
     {
       code: 'INV-WEB-006',
@@ -341,7 +340,7 @@ export const catalog = {
       body: 'O mais alto nível da experiência Inovexa. Para empresas que procuram presença digital sofisticada, exclusiva e acabamento superior.',
       price: 2478.9,
       photo: '/images/catalog/06-prime.webp',
-      photoAlt: 'Notebook mostrando um site escuro com foto de montanha ao amanhecer e o título “O ápice da presença digital”.',
+      photoAlt: 'Arte “06. Inovexa Prime”: notebook mostrando um site escuro com uma montanha ao amanhecer e o título “O ápice da presença digital”.',
     },
     {
       code: 'INV-MOU-007',

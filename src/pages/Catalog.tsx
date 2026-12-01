@@ -44,12 +44,6 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
           decoding="async"
           className="size-full object-cover"
         />
-        {item.highlight ? (
-          <span className="absolute left-3 top-3 rounded-full bg-violet-1 px-3 py-1 text-[12px] font-medium text-white shadow-[0_8px_20px_-10px_rgb(124_58_237/0.9)]">
-            Mais recomendado
-          </span>
-        ) : null}
-        <span className="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium tracking-[0.04em] text-white/75">{item.code}</span>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -57,6 +51,7 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
           <h3 className="text-[19px] font-medium tracking-[-0.01em] text-white">{item.name}</h3>
           <p className="shrink-0 text-[17px] font-medium text-white">{brl(item.price)}</p>
         </div>
+        <p className="text-[12px] tracking-[0.04em] text-faint tabular-nums">{item.code}</p>
         <p className="text-[14px] text-violet-text">{item.tagline}</p>
         {item.unit ? <p className="text-[13px] text-faint">{item.unit}</p> : null}
         <p className="text-pretty text-[15px] leading-[1.5] text-muted">{item.body}</p>
