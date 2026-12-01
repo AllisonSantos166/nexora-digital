@@ -13,6 +13,7 @@ import { Nav } from './sections/Nav'
 const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ slug?: string }>>>, name: K) =>
   lazy(() => load().then((m) => ({ default: m[name] })))
 const Services = page(() => import('./pages/Services'), 'Services')
+const Catalog = page(() => import('./pages/Catalog'), 'Catalog')
 const Solutions = page(() => import('./pages/Solutions'), 'Solutions')
 const Company = page(() => import('./pages/Company'), 'Company')
 const Quote = page(() => import('./pages/Quote'), 'Quote')
@@ -32,6 +33,7 @@ type Route = { path: string; title: string | ((p: Params) => string | null); ren
 const routes: Route[] = [
   { path: '/', title: brand.name, render: () => <Home /> },
   { path: '/servicos', title: 'Serviços', render: () => <Services /> },
+  { path: '/catalogo', title: 'Catálogo', render: () => <Catalog /> },
   { path: '/solucoes', title: 'Soluções', render: () => <Solutions /> },
   { path: '/empresa', title: 'Empresa', render: () => <Company /> },
   { path: '/orcamento', title: 'Orçamento', render: () => <Quote /> },

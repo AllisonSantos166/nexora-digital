@@ -32,6 +32,7 @@ export type PhotoKey = keyof typeof photos
 
 export const nav = [
   { label: 'Serviços', href: '/servicos' },
+  { label: 'Catálogo', href: '/catalogo' },
   { label: 'Soluções', href: '/solucoes' },
   { label: 'Empresa', href: '/empresa' },
 ]
@@ -116,6 +117,7 @@ export const footer = {
       title: 'Serviços',
       links: [
         { label: 'Serviços', href: '/servicos' },
+        { label: 'Catálogo', href: '/catalogo' },
         { label: 'Soluções', href: '/solucoes' },
         { label: 'Orçamento', href: '/orcamento' },
         { label: 'Style guide', href: '/styleguide' },
@@ -215,6 +217,179 @@ export const solutions = {
   },
 }
 
+/* ---------- Catálogo ----------
+
+  The studio's own catalog: six website categories and four personalized kits.
+  Names, descriptions, codes, quantities and prices come from the catalog art
+  and the WhatsApp price screenshots — nothing here is estimated. Every item is
+  a kit or a closed package; there is no shop, just a list that becomes a
+  WhatsApp message.
+*/
+
+export type CatalogItem = {
+  code: string
+  name: string
+  kind: 'site' | 'kit'
+  tagline: string
+  body: string
+  price: number
+  photo: string
+  photoAlt: string
+  /** Closed quantity and size of the kit, when the item is a physical kit. */
+  unit?: string
+  highlight?: boolean
+}
+
+export const catalog = {
+  eyebrow: 'Catálogo',
+  title: 'Sites e kits, com preço à vista',
+  body: 'Seis categorias de site e quatro kits personalizados. Monte a sua lista nesta página e envie tudo pelo WhatsApp: aqui não existe loja, carrinho nem pagamento.',
+  groups: [
+    {
+      id: 'sites',
+      title: 'Categorias de site',
+      body: 'Seis categorias, do site mais direto ao projeto mais completo. Cada uma descreve o tipo de presença digital que ela resolve.',
+    },
+    {
+      id: 'kits',
+      title: 'Kits de brindes e uniformes',
+      body: 'Quatro kits para levar a sua marca para o dia a dia da equipe, com arte personalizada e quantidade fechada por kit.',
+    },
+  ],
+  notes: [
+    {
+      title: 'Cada item é um kit fechado',
+      body: 'A quantidade de peças está indicada em cada cartão: 5 ou 8 unidades, conforme o kit. O tamanho também vai junto.',
+    },
+    {
+      title: 'Arte 100% personalizada',
+      body: 'A arte de cada kit é feita com a sua logo e as suas cores. Você aprova a prévia antes de qualquer produção.',
+    },
+    {
+      title: 'Valores do catálogo',
+      body: 'Os preços abaixo são os do catálogo. Escopo, quantidade e prazo são confirmados no atendimento, direto no WhatsApp.',
+    },
+  ],
+  table: {
+    title: 'Tabela de preços',
+    body: 'Todos os itens do catálogo, com código e valor. Toque em um item para colocá-lo na lista.',
+  },
+  list: {
+    title: 'Sua lista',
+    empty: 'Toque em “Adicionar à lista” nos itens que te interessam. A lista fica neste dispositivo e vira uma mensagem no WhatsApp.',
+    total: 'Total de referência',
+    note: 'A lista abre no WhatsApp já escrita, com os itens e os valores. Nada é enviado sem você confirmar.',
+  },
+  whatsappIntro: 'Olá, Inovavexa Studio! Vim pelo catálogo do site e quero um orçamento.',
+  items: [
+    {
+      code: 'INV-WEB-001',
+      name: 'Start',
+      kind: 'site' as const,
+      tagline: 'Minimalista e acessível.',
+      body: 'O primeiro passo para sua presença digital. Ideal para quem deseja começar a construir sua presença na internet com um site profissional, moderno e acessível.',
+      price: 789.9,
+      photo: '/images/catalog/01-start.webp',
+      photoAlt: 'Notebook aberto mostrando um site claro com o menu Home, Sobre, Serviços e Contato.',
+    },
+    {
+      code: 'INV-WEB-002',
+      name: 'Essential',
+      kind: 'site' as const,
+      tagline: 'Profissional e organizado.',
+      body: 'O essencial para destacar seu negócio. Uma solução para empresas e profissionais que buscam apresentar seus serviços com mais profissionalismo, clareza e credibilidade.',
+      price: 1169.9,
+      photo: '/images/catalog/02-essential.webp',
+      photoAlt: 'Notebook mostrando um site institucional com foto de prédio e os pilares Confiança, Inovação e Resultados.',
+    },
+    {
+      code: 'INV-WEB-003',
+      name: 'Plus',
+      kind: 'site' as const,
+      tagline: 'Criativo e diferenciado.',
+      body: 'Mais possibilidades para sua presença digital. Para quem deseja elevar a apresentação da marca com uma experiência digital mais completa e personalizada.',
+      price: 1547.9,
+      photo: '/images/catalog/03-plus.webp',
+      photoAlt: 'Notebook mostrando um site escuro com uma fita roxa abstrata e o título “Ideias que inspiram”.',
+    },
+    {
+      code: 'INV-WEB-004',
+      name: 'Business',
+      kind: 'site' as const,
+      tagline: 'Elegante e confiável.',
+      body: 'O equilíbrio ideal entre qualidade e investimento. Para empresas que desejam fortalecer imagem profissional, transmitir confiança e conquistar oportunidades pela internet.',
+      price: 1632.9,
+      photo: '/images/catalog/04-business.webp',
+      photoAlt: 'Notebook mostrando um site empresarial verde-escuro com prédio iluminado e o título “Sua empresa mais forte no digital”.',
+      highlight: true,
+    },
+    {
+      code: 'INV-WEB-005',
+      name: 'Pro',
+      kind: 'site' as const,
+      tagline: 'Sofisticado e ousado.',
+      body: 'Mais sofisticação para ir além. Para negócios que buscam presença digital diferenciada, maior personalização e atenção aos detalhes.',
+      price: 1926.9,
+      photo: '/images/catalog/05-pro.webp',
+      photoAlt: 'Notebook mostrando um site preto com ondas douradas e o título “Inovação em cada detalhe”.',
+    },
+    {
+      code: 'INV-WEB-006',
+      name: 'Prime',
+      kind: 'site' as const,
+      tagline: 'Exclusivo e refinado.',
+      body: 'O mais alto nível da experiência Inovexa. Para empresas que procuram presença digital sofisticada, exclusiva e acabamento superior.',
+      price: 2478.9,
+      photo: '/images/catalog/06-prime.webp',
+      photoAlt: 'Notebook mostrando um site escuro com foto de montanha ao amanhecer e o título “O ápice da presença digital”.',
+    },
+    {
+      code: 'INV-MOU-007',
+      name: 'Mousepad',
+      kind: 'kit' as const,
+      tagline: 'Sua marca presente em cada detalhe.',
+      body: 'Mousepads personalizados com a arte escolhida pelo cliente, ideais para empresas que desejam levar sua identidade visual para mesas de trabalho, escritórios e ambientes corporativos.',
+      price: 382.9,
+      photo: '/images/catalog/07-mousepad.webp',
+      photoAlt: 'Mousepad roxo e preto com a logo da Inovexa Studio ao lado de um mouse.',
+      unit: 'Kit com 8 unidades · 21 × 18 cm',
+    },
+    {
+      code: 'INV-MOU-008',
+      name: 'Deskpad',
+      kind: 'kit' as const,
+      tagline: 'Mais espaço para sua marca se destacar.',
+      body: 'Deskpads personalizados com a arte escolhida pelo cliente, oferecendo uma área ampla para destacar a identidade visual da empresa e transformar o ambiente de trabalho.',
+      price: 468.9,
+      photo: '/images/catalog/08-deskpad.webp',
+      photoAlt: 'Deskpad grande roxo e preto com a logo da Inovexa Studio, sob teclado e mouse.',
+      unit: 'Kit com 8 unidades · 90 × 40 cm',
+    },
+    {
+      code: 'INV-POL-009',
+      name: 'Polo',
+      kind: 'kit' as const,
+      tagline: 'Profissionalismo e identidade em um só uniforme.',
+      body: 'Conjunto de 5 camisas polo personalizadas para equipes administrativas que desejam transmitir profissionalismo e fortalecer a identidade visual da empresa. Uma apresentação alinhada à sua marca em todos os detalhes.',
+      price: 456.9,
+      photo: '/images/catalog/09-polo.webp',
+      photoAlt: 'Camisa polo preta com a logo da Inovexa Studio bordada no peito.',
+      unit: 'Kit com 5 peças',
+    },
+    {
+      code: 'INV-UNI-010',
+      name: 'Uniforme operacional',
+      kind: 'kit' as const,
+      tagline: 'Equipe uniformizada, marca fortalecida.',
+      body: 'Conjunto de 5 uniformes personalizados (camiseta Dry-Fit + boné) para equipes operacionais que precisam de praticidade e identidade visual no dia a dia. Uma solução para manter sua equipe identificada e sua marca presente em cada atividade.',
+      price: 468.9,
+      photo: '/images/catalog/10-uniforme.webp',
+      photoAlt: 'Camiseta preta Dry-Fit e boné preto com a logo da Inovexa Studio.',
+      unit: 'Kit com 5 conjuntos · camiseta Dry-Fit + boné',
+    },
+  ] as CatalogItem[],
+}
+
 /* ---------- Empresa ---------- */
 
 export const company = {
@@ -295,7 +470,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'O que fica no seu navegador',
         paragraphs: [
-          'Durante o pedido de orçamento, o rascunho das suas respostas e o comprovante do envio ficam salvos no armazenamento local do seu navegador, para você não perder o que escreveu. Esses dados ficam no seu dispositivo e não são enviados a ninguém até você concluir o envio.',
+          'Durante o pedido de orçamento, o rascunho das suas respostas e o comprovante do envio ficam salvos no armazenamento local do seu navegador, para você não perder o que escreveu. O mesmo vale para os itens que você marca no catálogo. Esses dados ficam no seu dispositivo e não são enviados a ninguém até você concluir o envio.',
           'Para apagar, basta limpar os dados do site nas configurações do navegador.',
         ],
       },
@@ -399,7 +574,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Armazenamento local',
         paragraphs: [
-          'Usamos o armazenamento local do navegador apenas para guardar o rascunho do pedido de orçamento e o comprovante do envio, para que você não perca o que escreveu se fechar a página. Esses dados ficam no seu dispositivo e não são compartilhados.',
+          'Usamos o armazenamento local do navegador apenas para guardar o rascunho do pedido de orçamento, o comprovante do envio e a lista de itens marcados no catálogo, para que você não perca o que escolheu se fechar a página. Esses dados ficam no seu dispositivo e não são compartilhados.'
         ],
       },
       {
