@@ -5,7 +5,7 @@ import { ButtonLink, IconButton } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
 import { VenomButton } from '../components/VenomButton'
-import { brand, cta, nav } from '../content'
+import { cta, nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
 

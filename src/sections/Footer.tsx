@@ -1,6 +1,6 @@
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
-import { brand, contactInfo, footer } from '../content'
+import { contactInfo, footer } from '../content'
 import { VectorWordmark } from '../effects/VectorWordmark'
 import { Link } from '../lib/router'
 
