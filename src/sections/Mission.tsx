@@ -3,6 +3,7 @@ import { LinkRow } from '../components/Controls'
 import { LogoMark } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { mission } from '../content'
+import { PlexusNetwork } from '../effects/PlexusNetwork'
 
 /** "Vamos construir o seu próximo site?": the violet panel with three ways in. */
 export function Mission() {
@@ -15,6 +16,9 @@ export function Mission() {
               className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(70%_70%_at_20%_80%,#000,transparent)]"
               aria-hidden
             />
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden>
+              <PlexusNetwork count={40} />
+            </div>
             <div className="flex flex-col">
               <h2 id="mission-title" className="display text-[44px] sm:text-[56px]">
                 {mission.title.map((l) => (
