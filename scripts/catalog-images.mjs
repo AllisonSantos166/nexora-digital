@@ -18,16 +18,16 @@ const out = join(process.cwd(), 'public/images/catalog')
   sells, so nothing is cut away from the top.
 */
 const jobs = [
-  ['00.jpg', '01-start'],
-  ['01.jpg', '02-essential'],
-  ['02.jpg', '03-plus'],
-  ['03.jpg', '04-business'],
-  ['04.jpg', '05-pro'],
-  ['05.jpg', '06-prime'],
-  ['11.jpg', '07-mousepad'],
-  ['06.jpg', '08-deskpad'],
-  ['12.jpg', '09-polo'],
-  ['24.jpg', '10-uniforme'],
+  ['00.jpg', 'inovexa-01-start'],
+  ['01.jpg', 'inovexa-02-essential'],
+  ['02.jpg', 'inovexa-03-plus'],
+  ['03.jpg', 'inovexa-04-business'],
+  ['04.jpg', 'inovexa-05-pro'],
+  ['05.jpg', 'inovexa-06-prime'],
+  ['11.jpg', 'inovexa-07-mousepad'],
+  ['06.jpg', 'inovexa-08-deskpad'],
+  ['12.jpg', 'inovexa-09-polo'],
+  ['24.jpg', 'inovexa-10-uniforme'],
 ]
 
 await mkdir(out, { recursive: true })

@@ -56,7 +56,9 @@ export function Nav() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href={cta.href} size="sm" className="hidden sm:inline-flex">
+          {/* `max-sm:hidden` instead of `hidden`: the button's own `inline-flex`
+              would win the cascade against a plain `hidden`. */}
+          <ButtonLink href={cta.href} size="sm" className="max-sm:hidden">
             {cta.label}
           </ButtonLink>
           <IconButton onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} className="lg:hidden">

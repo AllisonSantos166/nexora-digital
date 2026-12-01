@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { Button, buttonClass } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
+import { MorphText } from '../components/MorphText'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { catalog } from '../content'
@@ -115,7 +116,7 @@ export function Catalog() {
             <Container size="xl" className="flex flex-col gap-7">
               <div className="flex flex-col gap-2 border-t border-white/10 pt-8">
                 <h2 id={`${group.id}-title`} className="display text-[30px] sm:text-[40px]">
-                  {group.title}
+                  <MorphText text={group.title} />
                 </h2>
                 <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{group.body}</p>
               </div>
@@ -135,7 +136,7 @@ export function Catalog() {
         <Container size="xl" className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <h2 id="prices-title" className="display text-[30px] sm:text-[40px]">
-              {catalog.table.title}
+              <MorphText text={catalog.table.title} />
             </h2>
             <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalog.table.body}</p>
           </div>

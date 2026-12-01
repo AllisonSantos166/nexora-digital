@@ -234,8 +234,13 @@
   rises into place with a short stagger. No timers and no library — the words
   are keyed by their text, so a new one simply plays the animation.
 */
+/*
+  `inline-block` is what lets each word animate its own transform, but it also
+  swallows the space at the end of its content, so the gap is set as a margin.
+*/
 .morph-word {
   display: inline-block;
+  margin-inline-end: 0.24em;
   animation: morph-in 0.45s var(--ease-out) both;
   animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 26ms);
 }
