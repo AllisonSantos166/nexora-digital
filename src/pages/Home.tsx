@@ -1,4 +1,5 @@
 import { Audiences } from '../sections/Audiences'
+import { Faq } from '../sections/Faq'
 import { Hero } from '../sections/Hero'
 import { Milestones } from '../sections/Milestones'
 import { Mission } from '../sections/Mission'
@@ -11,6 +12,7 @@ export function Home() {
       <Audiences />
       <Why />
       <Milestones />
+      <Faq />
       <Mission />
     </>
   )

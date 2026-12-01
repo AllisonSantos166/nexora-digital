@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -108,6 +110,9 @@ export function App() {
         <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
       </main>
       <Footer />
+      {/* Vercel's own counters: one shared script, no cookies, no banner. */}
+      <Analytics />
+      <SpeedInsights />
     </>
   )
 }

@@ -120,6 +120,53 @@ export const mission = {
   ],
 }
 
+/* ---------- FAQ ----------
+
+  As perguntas que costumam vir antes do orçamento, respondidas só com o que o
+  site já afirma: o preço do catálogo, o prazo do cronograma, o plano mensal e
+  a aprovação antes do código. Nada de prazo, número ou condição inventada.
+*/
+
+export const faq = {
+  eyebrow: 'Dúvidas',
+  title: 'Perguntas que vêm antes do orçamento',
+  body: 'Se a sua não estiver aqui, chame no WhatsApp: respondemos direto, sem formulário no meio.',
+  items: [
+    {
+      q: 'Quanto custa um site?',
+      a: 'Cada item do catálogo já tem o preço à vista: são seis categorias de site e quatro kits. O valor do catálogo é o ponto de partida — escopo, quantidade e prazo são confirmados no atendimento, pelo WhatsApp, antes de qualquer cobrança.',
+    },
+    {
+      q: 'Qual é o prazo de entrega?',
+      a: 'A base do site fica pronta em cerca de uma semana; o site completo, em duas. O prazo final varia conforme o tamanho do projeto e fica combinado na proposta, antes de começar.',
+    },
+    {
+      q: 'O que eu preciso enviar para começar?',
+      a: 'O essencial é o que a empresa faz, para quem e o que o site precisa resolver. Logo, cores, fotos e textos ajudam bastante, mas não são obrigatórios: a estrutura e o texto de cada página são escritos junto com você.',
+    },
+    {
+      q: 'Tenho uma referência ou um template que gosto. Vocês copiam?',
+      a: 'Usamos como ponto de partida, não como cópia. O site é montado no nosso código e ajustado ao seu conteúdo, com a sua identidade — a referência serve para acertar o rumo, não para definir o resultado.',
+    },
+    {
+      q: 'Quando eu vejo o site pronto?',
+      a: 'Antes de existir código: o desenho de cada página é apresentado e ajustado com você. Só depois da sua aprovação o site vira código e vai para o ar. Você acompanha cada etapa do projeto, do briefing à publicação.',
+    },
+    {
+      q: 'O valor é único ou tem mensalidade?',
+      a: 'O site tem o valor à vista do catálogo. Para mantê-lo no ar existe o plano mensal, que já inclui hospedagem, domínio e manutenção com pequenos ajustes. Quem prefere ficar com o código recebe o repositório completo e um mês de suporte — nesse caso, hospedagem e domínio passam a ser por sua conta.',
+    },
+    {
+      q: 'Vou conseguir editar o site depois?',
+      a: 'Sim. Ajustes de texto, foto e contato entram no plano mensal e podem ser pedidos direto no WhatsApp. Mudanças de estrutura, como páginas ou seções novas, entram como um novo escopo, com valor combinado antes.',
+    },
+    {
+      q: 'Em quanto tempo vocês respondem?',
+      a: 'Os pedidos de orçamento chegam pelo WhatsApp e os próximos passos são respondidos em até dois dias úteis. Dúvida simples costuma ser respondida na mesma conversa.',
+    },
+  ],
+}
+
 export const footer = {
   blurb: 'Estúdio de criação de sites institucionais e landing pages.',
   columns: [

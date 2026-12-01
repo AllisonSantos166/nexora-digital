@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { ButtonLink, IconButton } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
+import { VenomButton } from '../components/VenomButton'
 import { brand, cta, nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
@@ -57,10 +58,11 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-2">
           {/* `max-sm:hidden` instead of `hidden`: the button's own `inline-flex`
-              would win the cascade against a plain `hidden`. */}
-          <ButtonLink href={cta.href} size="sm" className="max-sm:hidden">
+              would win the cascade against a plain `hidden`. The pill keeps its
+              violet surface on touch screens; only the goo is desktop-only. */}
+          <VenomButton href={cta.href} size="sm" tone="violet" className="max-sm:hidden">
             {cta.label}
-          </ButtonLink>
+          </VenomButton>
           <IconButton onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open} className="lg:hidden">
             <Menu className="size-5" aria-hidden />
           </IconButton>

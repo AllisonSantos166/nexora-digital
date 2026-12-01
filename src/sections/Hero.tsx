@@ -47,7 +47,9 @@ export function Hero() {
             {hero.body}
           </p>
           <div className="enter flex flex-wrap items-center gap-3" style={at(0.24)}>
-            <VenomButton href={hero.primary.href}>{hero.primary.label}</VenomButton>
+            <VenomButton href={hero.primary.href} tone="violet">
+              {hero.primary.label}
+            </VenomButton>
             <ButtonLink href={hero.secondary.href} size="lg" variant="secondary">
               {hero.secondary.label}
             </ButtonLink>

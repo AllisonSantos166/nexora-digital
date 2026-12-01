@@ -186,29 +186,77 @@ function useFinePointer() {
   return fine
 }
 
-export function VenomButton({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+/*
+  Two surfaces for the same pill: `black` is the lacquered onyx of the hero,
+  `violet` is the studio's own solid purple. The goo takes its colour from the
+  same table, so the strands match whichever pill they grow out of.
+*/
+export type VenomTone = 'black' | 'violet'
+type Pill = { surface: string; label: string; goo: [number, number, number]; shine: [number, number, number]; rim: number; glint: number }
+
+const TONES: Record<VenomTone, Pill> = {
+  black: {
+    surface:
+      'bg-[linear-gradient(180deg,#1d1726_0%,#0a0710_46%,#010002_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1.5px_0_rgb(255_255_255/0.14),0_18px_34px_-16px_rgb(0_0_0/0.95),0_0_0_1px_rgb(168_85_247/0.4),0_0_30px_-10px_rgb(139_92_246/0.75)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1.5px_0_rgb(255_255_255/0.16),0_22px_40px_-16px_rgb(0_0_0/0.95),0_0_0_1px_rgb(196_162_255/0.7),0_0_44px_-8px_rgb(139_92_246/0.9)]',
+    label: '0 1px 0 rgb(0 0 0 / 0.75), 0 -0.5px 0 rgb(255 255 255 / 0.25)',
+    goo: [0.008, 0.008, 0.01],
+    shine: [0.9, 0.91, 0.95],
+    rim: 0.95,
+    glint: 1,
+  },
+  violet: {
+    surface:
+      'bg-[linear-gradient(180deg,#a678ff_0%,#8b5cf6_38%,#7c3aed_72%,#5b21b6_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.4),inset_0_-1.5px_0_rgb(45_10_90/0.55),0_14px_32px_-14px_rgb(124_58_237/0.95),0_0_0_1px_rgb(196_162_255/0.45),0_0_34px_-10px_rgb(139_92_246/0.85)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.5),inset_0_-1.5px_0_rgb(45_10_90/0.5),0_18px_38px_-14px_rgb(124_58_237/1),0_0_0_1px_rgb(216_180_254/0.7),0_0_48px_-8px_rgb(139_92_246/0.95)]',
+    label: '0 1px 0 rgb(38 8 74 / 0.55)',
+    goo: [0.42, 0.19, 0.83],
+    shine: [0.88, 0.76, 1],
+    rim: 0.92,
+    glint: 0.85,
+  },
+}
+
+const SIZES = {
+  sm: 'h-10 px-4 text-[14px]',
+  md: 'h-11 px-5 text-[15px]',
+  lg: 'h-[52px] px-7 text-[16px]',
+} as const
+
+export function VenomButton({
+  href,
+  children,
+  className,
+  tone = 'black',
+  size = 'lg',
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+  tone?: VenomTone
+  size?: keyof typeof SIZES
+}) {
   const fine = useFinePointer()
   const reduce = useReducedMotion()
   const host = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
   const live = fine && !reduce && !failed
+  const skin = TONES[tone]
 
   return (
     // z-20: the goo reaches over whatever sits next to the button instead of
     // showing through the translucent card of the next action.
     <div ref={host} className="relative z-20 inline-flex">
-      {live ? <Goo host={host} onFail={() => setFailed(true)} /> : null}
+      {live ? <Goo host={host} tone={tone} onFail={() => setFailed(true)} /> : null}
       <Link
         href={href}
         className={cx(
-          'relative z-10 inline-flex h-[52px] select-none items-center justify-center rounded-control px-7 text-[16px] font-semibold text-white',
-          'bg-[linear-gradient(180deg,#1d1726_0%,#0a0710_46%,#010002_100%)]',
-          'shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-1.5px_0_rgb(255_255_255/0.14),0_18px_34px_-16px_rgb(0_0_0/0.95),0_0_0_1px_rgb(168_85_247/0.4),0_0_30px_-10px_rgb(139_92_246/0.75)]',
-          'transition-[box-shadow] duration-300 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-1.5px_0_rgb(255_255_255/0.16),0_22px_40px_-16px_rgb(0_0_0/0.95),0_0_0_1px_rgb(196_162_255/0.7),0_0_44px_-8px_rgb(139_92_246/0.9)]',
+          'relative z-10 inline-flex select-none items-center justify-center rounded-control font-semibold text-white',
+          SIZES[size],
+          skin.surface,
+          'transition-[box-shadow] duration-300',
           'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-text',
           className,
         )}
-        style={{ textShadow: '0 1px 0 rgb(0 0 0 / 0.75), 0 -0.5px 0 rgb(255 255 255 / 0.25)' }}
+        style={{ textShadow: skin.label }}
       >
         {children}
       </Link>
@@ -217,8 +265,9 @@ export function VenomButton({ href, children, className }: { href: string; child
 }
 
 /** The WebGL goo. Mounted only where the animated button is wanted. */
-function Goo({ host, onFail }: { host: RefObject<HTMLDivElement | null>; onFail: () => void }) {
+function Goo({ host, onFail, tone }: { host: RefObject<HTMLDivElement | null>; onFail: () => void; tone: VenomTone }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const skin = TONES[tone]
   const [dead, setDead] = useState(false)
   const fail = useRef(onFail)
   fail.current = onFail
@@ -599,11 +648,11 @@ function Goo({ host, onFail }: { host: RefObject<HTMLDivElement | null>; onFail:
       gl.uniform4f(U.mound, me.x - me.nx * 6, me.y - me.ny * 6, me.x + moundDir.x * mlen, me.y + moundDir.y * mlen)
       gl.uniform2f(U.moundR, mr, mr * 0.45)
       gl.uniform1f(U.lean, lean)
-      gl.uniform3f(U.base, 0.008, 0.008, 0.01)
-      gl.uniform3f(U.shine, 0.9, 0.91, 0.95)
-      gl.uniform1f(U.rim, 0.95)
-      gl.uniform1f(U.glint, 1)
-      gl.uniform1f(U.shadow, 0.2)
+      gl.uniform3f(U.base, ...skin.goo)
+      gl.uniform3f(U.shine, ...skin.shine)
+      gl.uniform1f(U.rim, skin.rim)
+      gl.uniform1f(U.glint, skin.glint)
+      gl.uniform1f(U.shadow, tone === 'violet' ? 0.26 : 0.2)
       // only shade the box around the goo (plus room for its shadow)
       const pad = 34
       const x0 = Math.max(0, minX - pad)
