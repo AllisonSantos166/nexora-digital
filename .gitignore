@@ -8,3 +8,4 @@ dist
 *.log
 /freebuff-sites-build/
 /artifacts/
+.originkit
