@@ -1,11 +1,11 @@
 import { brand, photos } from '../content'
 import { cx } from '../lib/cx'
 
-/** The Inovavexa symbol, cropped from the supplied logo artwork. */
+/** The Inovavexa symbol: a square crop of the supplied artwork. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <span className={cx('relative block size-10 shrink-0 overflow-hidden rounded-[10px] bg-black', className)} aria-hidden>
-      <img src={photos.logo} alt="" width={320} height={320} className="absolute left-[-62%] top-[-15%] w-[224%] max-w-none select-none" />
+      <img src={photos.logo} alt="" width={320} height={320} decoding="async" className="h-full w-full select-none object-cover" />
     </span>
   )
 }

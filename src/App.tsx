@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
+import { DotLens } from './components/DotLens'
 import { brand } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { Home } from './pages/Home'
@@ -95,6 +96,7 @@ export function App() {
       >
         Ir para o conteúdo
       </a>
+      <DotLens className="opacity-80" />
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">
         <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>

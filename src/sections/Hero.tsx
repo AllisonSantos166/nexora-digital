@@ -4,6 +4,7 @@ import { BrowserMockup } from '../components/BrowserMockup'
 import { ButtonLink } from '../components/Button'
 import { Badge } from '../components/Controls'
 import { Container } from '../components/Container'
+import { VenomButton } from '../components/VenomButton'
 import { hero, photos } from '../content'
 
 // The entrance is a one-shot CSS animation (see styles.css), so nothing is
@@ -46,9 +47,7 @@ export function Hero() {
             {hero.body}
           </p>
           <div className="enter flex flex-wrap items-center gap-3" style={at(0.24)}>
-            <ButtonLink href={hero.primary.href} size="lg">
-              {hero.primary.label}
-            </ButtonLink>
+            <VenomButton href={hero.primary.href}>{hero.primary.label}</VenomButton>
             <ButtonLink href={hero.secondary.href} size="lg" variant="secondary">
               {hero.secondary.label}
             </ButtonLink>

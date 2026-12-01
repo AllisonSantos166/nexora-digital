@@ -1,26 +1,28 @@
+import { Mail, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { Button } from '../components/Button'
+import { Button, buttonClass } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
-import { ChoiceGroup, Notice, SuccessMark } from '../components/Controls'
+import { ChoiceGroup, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
 import { contact, contactInfo } from '../content'
 import { useLocation } from '../lib/router'
-import { postJson } from '../lib/store'
+import { useStored } from '../lib/store'
 import { TOPICS, hasErrors, validateContact } from '../lib/validate'
 import type { ContactInput } from '../lib/validate'
+import { mailtoUrl, openWhatsApp, whatsappUrl } from '../lib/whatsapp'
 
 const empty: ContactInput = { name: '', email: '', topic: '', message: '' }
+type Sent = { message: string; mail: string }
 
 export function Contact() {
   const { search } = useLocation()
   const [v, setV] = useState<ContactInput>(empty)
   const [errors, setErrors] = useState<Partial<Record<keyof ContactInput, string>>>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  const [serverError, setServerError] = useState<string>()
+  const [sent, setSent] = useStored<Sent | null>('contact-sent', null)
 
   // ?topic=parceria preselects the topic.
   useEffect(() => {
@@ -33,7 +35,7 @@ export function Contact() {
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }))
   }
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault()
     const errs = validateContact(v)
     setErrors(errs)
@@ -42,16 +44,18 @@ export function Contact() {
       document.querySelector<HTMLElement>(`[data-field="${first}"] input, [data-field="${first}"] textarea`)?.focus()
       return
     }
-    setStatus('sending')
-    const res = await postJson('/api/contact', v)
-    if (res.ok) {
-      setStatus('sent')
-      setV(empty)
-    } else {
-      setStatus('error')
-      setServerError(res.error)
-      if (res.errors) setErrors(res.errors)
-    }
+    const topic = contact.topics.find((t) => t.id === v.topic)?.label ?? 'Contato'
+    const text = [
+      `Olá, Inovavexa Studio! Assunto: ${topic}`,
+      '',
+      `Nome: ${v.name}`,
+      `E-mail: ${v.email}`,
+      '',
+      v.message,
+    ].join('\n')
+    openWhatsApp(text)
+    setSent({ message: text, mail: mailtoUrl(`${topic} — ${v.name}`, text) })
+    setV(empty)
   }
 
   return (
@@ -82,18 +86,27 @@ export function Contact() {
             </li>
           </ul>
           <Card className="p-6 sm:p-9">
-            {status === 'sent' ? (
+            {sent ? (
               <div className="flex flex-col items-start gap-4" role="status">
                 <SuccessMark />
-                <h2 className="text-[26px] font-medium tracking-[-0.02em]">Mensagem enviada</h2>
-                <p className="text-[16px] text-muted">Obrigado. Vamos responder pelo e-mail que você informou.</p>
-                <Button variant="secondary" onClick={() => setStatus('idle')}>
-                  Enviar outra mensagem
+                <h2 className="text-[26px] font-medium tracking-[-0.02em]">{contact.success.title}</h2>
+                <p className="text-[16px] text-muted">{contact.success.body}</p>
+                <div className="flex flex-wrap gap-2">
+                  <a href={whatsappUrl(sent.message)} target="_blank" rel="noreferrer" className={buttonClass('primary', 'md')}>
+                    <MessageCircle className="size-4" aria-hidden />
+                    Abrir o WhatsApp
+                  </a>
+                  <a href={sent.mail} className={buttonClass('secondary', 'md')}>
+                    <Mail className="size-4" aria-hidden />
+                    Enviar por e-mail
+                  </a>
+                </div>
+                <Button variant="ghost" onClick={() => setSent(null)}>
+                  Escrever outra mensagem
                 </Button>
               </div>
             ) : (
               <form onSubmit={submit} noValidate className="flex flex-col gap-5" aria-label="Fale com a Inovavexa">
-                {status === 'error' && serverError ? <Notice tone="error" title="Não conseguimos enviar">{serverError}</Notice> : null}
                 <div data-field="topic">
                   <ChoiceGroup legend="Assunto" columns={4} options={contact.topics.map((t) => ({ id: t.id, label: t.label }))} value={v.topic} onChange={(t) => set('topic', t)} error={errors.topic} />
                 </div>
@@ -114,9 +127,17 @@ export function Contact() {
                     {(p) => <Textarea {...p} value={v.message} onChange={(e) => set('message', e.target.value)} />}
                   </Field>
                 </div>
-                <Button type="submit" size="lg" loading={status === 'sending'} className="self-start">
-                  {status === 'sending' ? 'Enviando' : 'Enviar mensagem'}
-                </Button>
+                <p className="text-[13px] text-faint">A mensagem abre no seu WhatsApp já escrita. Nada é enviado sem você confirmar.</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button type="submit" size="lg">
+                    <MessageCircle className="size-4" aria-hidden />
+                    Enviar pelo WhatsApp
+                  </Button>
+                  <a href={mailtoUrl('Contato pelo site', `${v.name} · ${v.email}\n\n${v.message}`)} className={buttonClass('secondary', 'lg')}>
+                    <Mail className="size-4" aria-hidden />
+                    Prefiro e-mail
+                  </a>
+                </div>
               </form>
             )}
           </Card>

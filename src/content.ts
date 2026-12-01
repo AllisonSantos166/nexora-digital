@@ -23,10 +23,10 @@ export const contactInfo = {
 
 /* Every image on the site goes through this one map. */
 export const photos = {
-  logo: '/images/nexora-logo-320.webp',
-  background: '/images/nexora-bg-1600.webp',
+  logo: '/images/inovavexa-logo-320.webp',
+  background: '/images/inovavexa-bg-1600.webp',
   // The same art at phone width, so small screens do not fetch the full file.
-  backgroundSmall: '/images/nexora-bg-900.webp',
+  backgroundSmall: '/images/inovavexa-bg-900.webp',
 }
 export type PhotoKey = keyof typeof photos
 
@@ -241,8 +241,8 @@ export const quote = {
   ],
   timelines: ['Para o quanto antes', 'Em até 1 mês', 'Em 2 a 3 meses', 'Ainda pesquisando'],
   success: {
-    title: 'Briefing recebido',
-    body: 'Obrigado! Vamos analisar e responder com os próximos passos.',
+    title: 'Briefing pronto',
+    body: 'Abrimos o WhatsApp com o resumo do seu pedido. Se a janela não abriu, use o botão abaixo: o texto já vai preenchido.',
   },
 }
 
@@ -256,6 +256,10 @@ export const contact = {
     { id: 'imprensa', label: 'Imprensa' },
     { id: 'outro', label: 'Outro' },
   ],
+  success: {
+    title: 'Mensagem pronta',
+    body: 'Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, use o botão abaixo.',
+  },
 }
 
 /* ---------- Páginas legais ---------- */
@@ -276,7 +280,8 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Quais dados coletamos',
         paragraphs: [
-          'Coletamos apenas o que você digita nos formulários do site: nome, e-mail, empresa ou projeto, cargo e o conteúdo da mensagem. Se você informar um telefone ou WhatsApp, ele também é guardado para o atendimento.',
+          'Coletamos apenas o que você preenche nos formulários do site: nome, e-mail, empresa ou projeto, cargo e o conteúdo da mensagem. Se você informar um telefone ou WhatsApp, ele também é usado para o atendimento.',
+          'Os formulários não enviam nada para um servidor nosso. Ao concluir, o resumo é montado e aberto no seu WhatsApp (ou no seu aplicativo de e-mail) para você conferir e enviar. O envio só acontece quando você confirma no aplicativo.',
           'Não pedimos CPF, dados de pagamento ou qualquer informação sensível. O site não cria cadastro nem login.',
         ],
       },

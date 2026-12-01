@@ -6,6 +6,7 @@ import { ButtonLink } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
 import { PageHeader } from '../components/PageHeader'
+import { MorphText } from '../components/MorphText'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/Typography'
 import { services } from '../content'
@@ -95,10 +96,10 @@ export function Services() {
                 ))}
               </div>
               <div id="part-panel" role="tabpanel" aria-labelledby={`tab-${part.id}`} className="depth relative min-h-[180px] rounded-card bg-surface p-6">
-                <div key={part.id} className="rise-in">
-                  <p className="text-[14px] font-medium text-violet-text">{part.spec}</p>
-                  <h3 className="mt-2 text-[22px] font-medium tracking-[-0.02em]">{part.name}</h3>
-                  <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-muted">{part.body}</p>
+                <div>
+                  <MorphText as="p" text={part.spec} className="text-[14px] font-medium text-violet-text" />
+                  <MorphText as="h3" text={part.name} delay={40} className="mt-2 text-[22px] font-medium tracking-[-0.02em]" />
+                  <MorphText as="p" text={part.body} delay={90} className="mt-2 text-pretty text-[16px] leading-[1.55] text-muted" />
                 </div>
               </div>
             </div>
