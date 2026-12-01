@@ -5,3 +5,8 @@ Allow: /
 Allow: /privacidade
 Allow: /termos
 Allow: /cookies
+
+# O style guide é uma página interna de referência.
+Disallow: /styleguide
+
+Sitemap: https://nexora-digital-topaz.vercel.app/sitemap.xml

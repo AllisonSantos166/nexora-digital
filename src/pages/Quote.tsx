@@ -10,7 +10,7 @@ import { ChoiceGroup, Stepper, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { Streaks } from '../components/Streaks'
 import { Eyebrow } from '../components/Typography'
-import { quote } from '../content'
+import { catalog, quote } from '../content'
 import { Link, useLocation } from '../lib/router'
 import { useStored } from '../lib/store'
 import { PROJECT_TYPES, hasErrors, validateQuote, validateQuoteStep1, validateQuoteStep2 } from '../lib/validate'
@@ -35,6 +35,21 @@ export function Quote() {
     const seg = new URLSearchParams(search).get('segment')
     if (seg && PROJECT_TYPES.includes(seg as (typeof PROJECT_TYPES)[number]) && !draft.segment) setDraft((d) => ({ ...d, segment: seg }))
   }, [search, draft.segment, setDraft])
+
+  // ?itens=INV-WEB-001,INV-MOU-007 comes from the catalog and fills the notes.
+  useEffect(() => {
+    const raw = new URLSearchParams(search).get('itens')
+    if (!raw) return
+    const codes = raw.split(',').map((code) => code.trim().toUpperCase())
+    const names = catalog.items.filter((item) => codes.includes(item.code)).map((item) => `${item.name} (${item.code})`)
+    if (!names.length) return
+    setDraft((d) => {
+      const notes = d.notes ?? ''
+      return notes.includes(names[0])
+        ? d
+        : { ...d, notes: [notes.trim(), `Itens do catálogo: ${names.join(', ')}.`].filter(Boolean).join('\n\n') }
+    })
+  }, [search, setDraft])
 
   // Move focus to the step heading when the step changes.
   useEffect(() => {

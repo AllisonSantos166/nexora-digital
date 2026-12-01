@@ -1,5 +1,5 @@
-import { Check, MessageCircle, Plus, X } from 'lucide-react'
-import { useMemo } from 'react'
+import { Check, Link2, MessageCircle, Plus, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button, buttonClass } from '../components/Button'
 import { Card } from '../components/Card'
@@ -7,9 +7,10 @@ import { Container } from '../components/Container'
 import { MorphText } from '../components/MorphText'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
-import { catalog } from '../content'
+import { catalog, cta } from '../content'
 import type { CatalogItem } from '../content'
 import { cx } from '../lib/cx'
+import { Link } from '../lib/router'
 import { useStored } from '../lib/store'
 import { whatsappUrl } from '../lib/whatsapp'
 
@@ -17,19 +18,51 @@ import { whatsappUrl } from '../lib/whatsapp'
   The catalog is text and photos only: no shop, no cart, no payment. A visitor
   marks the items they want, the list is kept in this device and the button
   hands the whole thing to WhatsApp, already written.
+
+  The marked items also travel in the address (`?itens=INV-WEB-001,…`), so a
+  list can be copied into a message, reopened later or sent to the budget form.
 */
 
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
+const itemLine = (item: CatalogItem) =>
+  `• ${item.name} (${item.code})${item.unit ? ` — ${item.unit}` : ''} — ${brl(item.price)}`
+
 function message(items: CatalogItem[]) {
   const total = items.reduce((sum, item) => sum + item.price, 0)
-  return [
-    catalog.whatsappIntro,
-    '',
-    ...items.map((item) => `• ${item.name} (${item.code})${item.unit ? ` — ${item.unit}` : ''} — ${brl(item.price)}`),
-    '',
-    `${catalog.list.total}: ${brl(total)}`,
-  ].join('\n')
+  return [catalog.whatsappIntro, '', ...items.map(itemLine), '', `${catalog.list.total}: ${brl(total)}`].join('\n')
+}
+
+/** One item on its own: the shortcut for "I only want to ask about this". */
+function itemMessage(item: CatalogItem) {
+  return [catalog.item.intro, '', itemLine(item)].join('\n')
+}
+
+/** Reads the shared list out of the address, dropping codes that do not exist. */
+function codesFrom(search: string, items: CatalogItem[]) {
+  const raw = new URLSearchParams(search).get('itens')
+  if (raw === null) return null
+  return raw
+    .split(',')
+    .map((code) => code.trim().toUpperCase())
+    .filter((code) => items.some((item) => item.code === code))
+}
+
+function Toggle({ item, on, onClick }: { item: CatalogItem; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      aria-label={`${on ? 'Remover' : 'Adicionar'} ${item.name} da lista`}
+      className={cx(
+        'inline-flex size-9 shrink-0 items-center justify-center rounded-[12px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-violet-text',
+        on ? 'bg-violet-1 text-white' : 'bg-white/[0.07] text-soft hover:bg-white/[0.14] hover:text-white',
+      )}
+    >
+      {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}
+    </button>
+  )
 }
 
 function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onToggle: () => void }) {
@@ -68,6 +101,15 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
           {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}
           {on ? 'Na lista' : 'Adicionar à lista'}
         </button>
+        <a
+          href={whatsappUrl(itemMessage(item))}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-[8px] text-[13px] text-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
+        >
+          <MessageCircle className="size-3.5" aria-hidden />
+          {catalog.item.cta}
+        </a>
       </div>
     </Card>
   )
@@ -75,10 +117,54 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
 
 export function Catalog() {
   const [picked, setPicked] = useStored<string[]>('catalog-list', [])
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  const skipFirstWrite = useRef(new URLSearchParams(window.location.search).has('itens'))
   const items = catalog.items
   const selected = useMemo(() => items.filter((item) => picked.includes(item.code)), [items, picked])
   const total = selected.reduce((sum, item) => sum + item.price, 0)
   const toggle = (code: string) => setPicked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
+
+  // A shared link opens with the list it carries. Read once, from the address
+  // the page was opened with: the effect below rewrites that address on every
+  // change, so reacting to the search would have the two undoing each other.
+  useEffect(() => {
+    const codes = codesFrom(window.location.search, items)
+    if (!codes) return
+    setPicked((prev) => (prev.join(',') === codes.join(',') ? prev : codes))
+  }, [items, setPicked])
+
+  // The address always reflects the list, so it can be copied or bookmarked.
+  // The first run leaves an address that arrived with `?itens=` alone: the list
+  // read above is applied a moment later, and both writing and reading would
+  // otherwise undo each other.
+  useEffect(() => {
+    if (skipFirstWrite.current) {
+      skipFirstWrite.current = false
+      return
+    }
+    const url = new URL(window.location.href)
+    if (picked.length) url.searchParams.set('itens', picked.join(','))
+    else url.searchParams.delete('itens')
+    if (url.search !== window.location.search) {
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+    }
+  }, [picked])
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      // No clipboard permission: the address bar already holds the list.
+    }
+  }
+
+  const quoteHref = picked.length ? `/orcamento?itens=${picked.join(',')}` : cta.href
 
   return (
     <>
@@ -98,15 +184,20 @@ export function Catalog() {
           </div>
         }
       >
-        <a
-          href={whatsappUrl('Olá, Inovavexa Studio! Vi o catálogo no site e quero tirar uma dúvida.')}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonClass('secondary', 'md', 'mt-1')}
-        >
-          <MessageCircle className="size-4" aria-hidden />
-          Falar no WhatsApp
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={whatsappUrl('Olá, Inovavexa Studio! Vi o catálogo no site e quero tirar uma dúvida.')}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonClass('secondary', 'md')}
+          >
+            <MessageCircle className="size-4" aria-hidden />
+            Falar no WhatsApp
+          </a>
+          <Link href={quoteHref} className={buttonClass('ghost', 'md')}>
+            {picked.length ? catalog.list.quote : cta.label}
+          </Link>
+        </div>
       </PageHeader>
 
       {catalog.groups.map((group) => {
@@ -140,52 +231,57 @@ export function Catalog() {
             </h2>
             <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalog.table.body}</p>
           </div>
-          <div className="overflow-x-auto rounded-card border border-white/10 bg-surface">
-            <table className="w-full min-w-[560px] border-collapse text-left">
-              <caption className="sr-only">{catalog.table.title}</caption>
-              <thead>
-                <tr className="bg-white/[0.04] text-[12px] uppercase tracking-[0.06em] text-faint">
-                  <th scope="col" className="px-5 py-3 font-medium">Item</th>
-                  <th scope="col" className="px-5 py-3 font-medium">Código</th>
-                  <th scope="col" className="px-5 py-3 font-medium">Quantidade</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Valor</th>
-                  <th scope="col" className="px-5 py-3" />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.08] text-[15px]">
-                {items.map((item) => {
-                  const on = picked.includes(item.code)
-                  return (
+          <div className="rounded-card border border-white/10 bg-surface">
+            {/* Phones get rows instead of a table that would scroll sideways. */}
+            <ul aria-label={catalog.table.title} className="divide-y divide-white/[0.08] sm:hidden">
+              {items.map((item) => (
+                <li key={item.code} className="flex items-center gap-3 px-4 py-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[15px] text-white">{item.name}</p>
+                    <p className="text-[12px] tracking-[0.04em] text-faint tabular-nums">{item.code}</p>
+                    {item.unit ? <p className="text-[13px] text-muted">{item.unit}</p> : null}
+                  </div>
+                  <p className="shrink-0 text-[15px] tabular-nums text-white">{brl(item.price)}</p>
+                  <Toggle item={item} on={picked.includes(item.code)} onClick={() => toggle(item.code)} />
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto sm:block">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <caption className="sr-only">{catalog.table.title}</caption>
+                <thead>
+                  <tr className="bg-white/[0.04] text-[12px] uppercase tracking-[0.06em] text-faint">
+                    <th scope="col" className="px-5 py-3 font-medium">Item</th>
+                    <th scope="col" className="px-5 py-3 font-medium">Código</th>
+                    <th scope="col" className="px-5 py-3 font-medium">Quantidade</th>
+                    <th scope="col" className="px-5 py-3 text-right font-medium">Valor</th>
+                    <th scope="col" className="px-5 py-3" />
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.08] text-[15px]">
+                  {items.map((item) => (
                     <tr key={item.code} className="align-middle">
                       <td className="px-5 py-3.5 text-white">{item.name}</td>
                       <td className="px-5 py-3.5 tabular-nums text-faint">{item.code}</td>
                       <td className="px-5 py-3.5 text-muted">{item.unit ?? '—'}</td>
                       <td className="px-5 py-3.5 text-right tabular-nums text-white">{brl(item.price)}</td>
                       <td className="px-3 py-2 text-right">
-                        <button
-                          type="button"
-                          onClick={() => toggle(item.code)}
-                          aria-pressed={on}
-                          aria-label={`${on ? 'Remover' : 'Adicionar'} ${item.name} da lista`}
-                          className={cx(
-                            'inline-flex size-9 items-center justify-center rounded-[12px] transition-colors',
-                            on ? 'bg-violet-1 text-white' : 'bg-white/[0.07] text-soft hover:bg-white/[0.14] hover:text-white',
-                          )}
-                        >
-                          {on ? <Check className="size-4" aria-hidden /> : <Plus className="size-4" aria-hidden />}
-                        </button>
+                        <Toggle item={item} on={picked.includes(item.code)} onClick={() => toggle(item.code)} />
                       </td>
                     </tr>
-                  )
-                })}
-              </tbody>
-            </table>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-          <p className="text-[13px] text-faint">{catalog.list.note}</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-[13px] text-faint">{catalog.list.note}</p>
+            <p className="text-[13px] text-faint">{catalog.list.share}</p>
+          </div>
         </Container>
       </section>
 
-      <div aria-hidden className={selected.length ? 'h-40' : 'h-0'} />
+      <div aria-hidden className={selected.length ? 'h-[calc(10rem+env(safe-area-inset-bottom))]' : 'h-0'} />
 
       <div
         className={cx(
@@ -196,7 +292,10 @@ export function Catalog() {
         aria-label={catalog.list.title}
         aria-live="polite"
       >
-        <Container size="xl" className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <Container
+          size="xl"
+          className="flex flex-col gap-3 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between"
+        >
           <div className="min-w-0">
             <p className="text-[15px] text-white">
               {selected.length} {selected.length === 1 ? 'item na lista' : 'itens na lista'}
@@ -206,11 +305,24 @@ export function Catalog() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" onClick={() => setPicked([])} aria-label="Limpar a lista">
+            <Button variant="ghost" onClick={() => setPicked([])} aria-label="Limpar a lista" className="max-sm:px-3.5">
               <X className="size-4" aria-hidden />
-              Limpar
+              <span className="max-sm:sr-only">Limpar</span>
             </Button>
-            <a href={whatsappUrl(message(selected))} target="_blank" rel="noreferrer" className={buttonClass('primary', 'lg')}>
+            {/* Abaixo de 360 px a barra não cabe com os três botões; o endereço já leva a lista. */}
+            <Button variant="ghost" onClick={copyLink} aria-label="Copiar o link com a lista" className="max-sm:px-3.5 max-[359px]:hidden">
+              <Link2 className="size-4" aria-hidden />
+              <span className="max-sm:sr-only">{copied ? 'Link copiado' : 'Copiar link'}</span>
+            </Button>
+            <span aria-live="polite" className="sr-only">
+              {copied ? 'Link copiado' : ''}
+            </span>
+            <a
+              href={whatsappUrl(message(selected))}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass('primary', 'md', 'max-sm:px-4 max-sm:text-[14px] sm:h-[52px] sm:px-7 sm:text-[16px]')}
+            >
               <MessageCircle className="size-4" aria-hidden />
               Enviar no WhatsApp
             </a>

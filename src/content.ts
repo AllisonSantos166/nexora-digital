@@ -30,6 +30,23 @@ export const photos = {
 }
 export type PhotoKey = keyof typeof photos
 
+/*
+  The description each page shows in search results and in link previews. The
+  origin and the share image live in `src/lib/seo.ts`.
+*/
+export const seo: Record<string, string> = {
+  '/': 'Inovavexa Studio é um estúdio de criação de sites institucionais e landing pages. Conteúdo, design e código feitos sob medida para apresentar a sua empresa.',
+  '/servicos': 'Do conteúdo ao site no ar: estrutura, design e desenvolvimento em código próprio, com cada tela aprovada antes de virar site.',
+  '/catalogo': 'Seis categorias de site e quatro kits personalizados, com preço à vista. Monte a sua lista e envie tudo pelo WhatsApp.',
+  '/solucoes': 'Site institucional ou landing page: dois formatos de presença digital, com conteúdo, design e código próprios.',
+  '/empresa': 'Um estúdio de criação de sites institucionais e landing pages, feito do conteúdo ao código.',
+  '/orcamento': 'Conte o que você precisa em três passos e receba os próximos passos pelo WhatsApp, em até dois dias úteis.',
+  '/contato': 'Orçamento, parceria ou uma dúvida: fale com a Inovavexa Studio pelo WhatsApp ou por e-mail.',
+  '/privacidade': 'Como a Inovavexa Studio trata os dados que você envia pelos formulários do site.',
+  '/termos': 'As condições de uso do site da Inovavexa Studio e do pedido de orçamento.',
+  '/cookies': 'O site da Inovavexa Studio não usa cookies de rastreamento. Veja o que fica no seu navegador.',
+}
+
 export const nav = [
   { label: 'Serviços', href: '/servicos' },
   { label: 'Catálogo', href: '/catalogo' },
@@ -279,6 +296,12 @@ export const catalog = {
     empty: 'Toque em “Adicionar à lista” nos itens que te interessam. A lista fica neste dispositivo e vira uma mensagem no WhatsApp.',
     total: 'Total de referência',
     note: 'A lista abre no WhatsApp já escrita, com os itens e os valores. Nada é enviado sem você confirmar.',
+    share: 'O endereço desta página guarda os itens marcados: copie o link para reabrir ou enviar a mesma lista.',
+    quote: 'Pedir orçamento com esta lista',
+  },
+  item: {
+    cta: 'Falar deste item',
+    intro: 'Olá, Inovavexa Studio! Vi o catálogo do site e quero saber mais sobre este item:',
   },
   whatsappIntro: 'Olá, Inovavexa Studio! Vim pelo catálogo do site e quero um orçamento.',
   items: [

@@ -2,8 +2,9 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
 import { DotLens } from './components/DotLens'
-import { brand } from './content'
+import { brand, seo } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
+import { applyMeta } from './lib/seo'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Footer } from './sections/Footer'
@@ -62,10 +63,13 @@ export function App() {
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
   const title = hit ? hit.title : 'Página não encontrada'
+  const description = (hit && seo[hit.route.path]) ?? seo['/']
+  // The 404 and the style guide stay out of search results.
+  const noindex = !hit || hit.route.path === '/styleguide'
 
   useEffect(() => {
-    document.title = title === brand.name ? `${brand.name}: criação de sites` : `${title} | ${brand.name}`
-  }, [title])
+    applyMeta({ title, description, path, noindex })
+  }, [title, description, path, noindex])
 
   // On navigation: jump to the hash target (after the page renders) or the
   // top, and move focus to <main> so screen readers announce the new page.

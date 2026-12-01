@@ -1,12 +1,12 @@
 # Inovavexa Studio
 
 Site do estúdio de criação de sites Inovavexa Studio: preto e roxo, com o logo e
-o fundo fornecidos pela marca. Sete telas mais 404 e um style guide. Todo o
-texto fica em `src/content.ts`; os formulários postam em rotas validadas do
-Worker.
+o fundo fornecidos pela marca. Todo o texto fica em `src/content.ts`; o catálogo
+é uma lista que vira mensagem no WhatsApp.
 
-Não há número, preço, prazo, cliente, depoimento, endereço ou pessoa no site:
-esses dados entram em `src/content.ts` somente quando a empresa fornecer os
+Não há número, preço, prazo, cliente, depoimento, endereço ou pessoa inventados
+no site: preços e quantidades do catálogo vêm das artes e das tabelas da própria
+loja, e o resto entra em `src/content.ts` somente quando a empresa fornecer os
 valores reais.
 
 ## Páginas (`src/pages`, rotas em `src/App.tsx`)
@@ -15,16 +15,38 @@ valores reais.
 |---|---|
 | `/` | Hero, "Para quem construímos", "Por que a Inovavexa?", como um projeto acontece, convite final |
 | `/servicos` | Explorador de etapas (hotspots + abas com setas) e princípios de trabalho |
+| `/catalogo` | Seis categorias de site e quatro kits, arte, preço, tabela e lista que vira mensagem no WhatsApp |
 | `/solucoes` | Os dois formatos: site institucional e landing page |
 | `/empresa` | Apresentação do estúdio, valores e linha do tempo do projeto |
-| `/blog`, `/blog/:slug` | Posts com filtro de categoria e newsletter; artigo com copiar link |
-| `/orcamento` | Briefing em três passos (quem, projeto, revisão) com `?segment=` e comprovante salvo |
+| `/orcamento` | Briefing em três passos (quem, projeto, revisão) com `?segment=` e `?itens=` |
 | `/contato` | Assunto, nome, e-mail e mensagem (`?topic=` preseleciona) |
-| `/styleguide` | Style guide vivo |
+| `/styleguide` | Style guide vivo (fora do índice e do sitemap) |
 | qualquer outra | 404 |
 
-O blog nasce vazio (`posts` em `src/content.ts`) e mostra um estado vazio até
-existir texto real para publicar.
+## Catálogo
+
+Cada item é um kit ou pacote fechado, com código, quantidade e preço. Não existe
+loja, carrinho nem pagamento: o visitante marca os itens, a lista fica em
+`localStorage` (chave `inovavexa:catalog-list`) e o botão abre o WhatsApp com a
+lista já escrita, uma linha por item e o total de referência. Cada cartão tem
+também um atalho para falar só daquele item.
+
+Os itens marcados vão no endereço (`/catalogo?itens=INV-WEB-001,INV-MOU-007`):
+o link reabre a mesma lista, pode ser copiado pelo botão da barra fixa e o
+`/orcamento?itens=…` usa a lista para preencher as observações do briefing.
+
+## Busca e compartilhamento
+
+- `index.html` traz `description`, canônica, Open Graph, Twitter card e o JSON-LD
+  da organização, com a imagem `public/images/og-inovavexa.jpg` (1200×630).
+- Na navegação, `src/lib/seo.ts` reescreve título, descrição, canônica e as tags
+  sociais de cada rota com as descrições de `seo` em `src/content.ts`. O 404 e o
+  style guide saem com `noindex`.
+- `public/sitemap.xml` lista as páginas públicas e `public/robots.txt` aponta
+  para ele.
+- A origem pública (`https://nexora-digital-topaz.vercel.app`) aparece em
+  `src/lib/seo.ts`, `index.html`, `robots.txt` e `sitemap.xml`. Ao mudar para um
+  domínio próprio, troque nos quatro.
 
 ## Rodar
 
@@ -32,38 +54,49 @@ existir texto real para publicar.
 bun install
 bun run dev        # http://localhost:5303 (Vite + o Worker no workerd)
 bun run typecheck
-bun run build      # dist/client (assets) + dist/fusion_energy/index.js (Worker)
+bun run build      # dist/client (assets) + o Worker em dist/
 ```
+
+Os scripts em `scripts/` são executados com `node`:
+
+| Script | Para quê |
+|---|---|
+| `postbuild.mjs` | Remove do build arquivos ocultos e source maps |
+| `catalog-images.mjs` | Gera as artes do catálogo em `public/images/catalog` |
+| `brand-logo.mjs` | Recorta o símbolo do logo a partir da arte original |
+| `social-assets.mjs` | Gera a imagem de compartilhamento e os ícones (`favicon-32.png`, `apple-touch-icon.png`) |
 
 ## Editar
 
-- `src/content.ts` guarda todo texto, link e a lista de posts.
+- `src/content.ts` guarda todo texto, link, preço e descrição de rota.
 - `src/styles.css` tem os tokens (`@theme`); `src/lib/tokens.ts` espelha para o style guide.
-- O logo (recortado no símbolo) e o fundo ficam em `public/images/*.webp` (com `srcset` de 900w/1600w) e são usados por `Logo.tsx`, `Hero.tsx` e pelo style guide.
+- O logo, o fundo e as artes ficam em `public/images/*`.
 - As prévias de site são desenhadas em código (`src/components/BrowserMockup.tsx`), assim como os feixes de luz (`Streaks.tsx`).
 
 ## Formulários
 
-O Worker (`src/worker/index.ts`) valida com as mesmas regras do navegador
-(`src/lib/validate.ts`) e responde 400 para corpo inválido, 422 com erros por
-campo e 200 quando está tudo certo. Nada é armazenado no servidor.
+O briefing e o contato não enviam nada para um servidor: eles montam o texto e
+abrem o WhatsApp (ou o e-mail) do visitante, que confirma o envio no aplicativo.
+O Worker (`src/worker/index.ts`) expõe as rotas abaixo, validadas com as mesmas
+regras do navegador (`src/lib/validate.ts`), prontas para um dia receberem um
+destino (CRM, caixa de entrada ou uma tabela D1). Nada é armazenado no servidor.
 
 | Rota | Formulário |
 |---|---|
 | `POST /api/orcamento` | Orçamento |
 | `POST /api/contact` | Contato |
-| `POST /api/subscribe` | Newsletter |
 | `GET /api/health` | `{ ok: true }` |
 
 Salvo em localStorage (chaves `inovavexa:*`, `src/lib/store.ts`): rascunho e
-comprovante do orçamento e o e-mail da newsletter.
+comprovante do orçamento, comprovante do contato e a lista do catálogo.
 
 ## Acessibilidade, movimento e peso
 
 Skip link, foco movido para `<main>` na navegação, anéis de foco visíveis, menu
 mobile com foco preso (Esc fecha, foco retorna) e erros ligados aos campos por
-`aria-describedby`. Com `prefers-reduced-motion`, os feixes param e as
-revelações apenas fazem fade.
+`aria-describedby`. A tabela de preços vira uma lista de linhas no celular, e a
+barra da lista respeita a área segura do aparelho. Com `prefers-reduced-motion`,
+os feixes param e as revelações apenas fazem fade.
 
 Os feixes são desenhados em canvas com gradientes reaproveitados, no máximo 30
 quadros por segundo, e a animação para quando a faixa sai da tela. O cabeçalho
