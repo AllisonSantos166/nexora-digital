@@ -9,7 +9,7 @@ export function Footer() {
       <Container size="xl">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_0.6fr]">
           <div className="flex flex-col gap-4">
-            <Link href="/" aria-label={brand.name} className="-m-2 self-start rounded-[12px] p-2">
+            <Link href="/" className="-m-2 self-start rounded-[12px] p-2">
               <Logo />
             </Link>
             <p className="max-w-[280px] text-[15px] text-muted">{footer.blurb}</p>
