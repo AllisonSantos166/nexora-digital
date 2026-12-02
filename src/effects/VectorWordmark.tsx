@@ -810,8 +810,10 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
                 background,
                 // Floor before the spread, so an explicit size on the instance
                 // still wins and Fit Content can't collapse the root to 0x0.
-                minWidth: 1200,
-                minHeight: 800,
+                // Deliberately small: this is a wordmark, and the old 1200x800
+                // floor forced every instance to be a 1200px black plate.
+                minWidth: 240,
+                minHeight: 72,
                 width: "100%",
                 height: "100%",
                 ...style,

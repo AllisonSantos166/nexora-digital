@@ -6,7 +6,7 @@ import { Link } from '../lib/router'
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#050208] pb-10 pt-16">
+    <footer className="relative z-10 border-t border-white/[0.08] bg-[#050208] pb-10 pt-16">
       <Container size="xl">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.6fr_0.6fr]">
           <div className="flex flex-col gap-4">
@@ -50,10 +50,36 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 border-t border-white/[0.08] pt-10">
-          <VectorWordmark text="INOVAVEXA" />
+        {/*
+          The wordmark is a quiet signature, not a banner: a small, blended
+          canvas in the footer's own violet, with its edges masked into the
+          page. No black plate, no readout labels.
+        */}
+        <div className="mt-14 flex flex-col gap-6 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          <div className="w-full max-w-[380px] sm:max-w-[420px]">
+            <VectorWordmark
+              text="INOVAVEXA"
+              background="transparent"
+              textColor="#c9a9ff"
+              shade="#4c1d95"
+              accent="rgba(139,92,246,0.22)"
+              reach={220}
+              handles={{ labels: false, size: 64, spread: 46 }}
+              style={{
+                width: '100%',
+                height: 124,
+                opacity: 0.62,
+                maskImage:
+                  'linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%)',
+              }}
+            />
+          </div>
+          <p className="max-w-[420px] text-[13px] leading-relaxed text-faint sm:text-right">
+            {footer.legal}
+          </p>
         </div>
-        <p className="mt-6 text-[13px] text-faint">{footer.legal}</p>
       </Container>
     </footer>
   )

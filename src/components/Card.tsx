@@ -43,6 +43,7 @@ export function Card({
         'depth relative isolate overflow-hidden rounded-card',
         tones[tone],
         interactive && 'transition-transform duration-300 ease-out hover:-translate-y-1',
+        !interactive && 'select-text',
         className,
       )}
     >

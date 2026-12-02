@@ -105,9 +105,19 @@ export function App() {
         Ir para o conteúdo
       </a>
       <DotLens className="opacity-80" />
-      <CursorRingField style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }} />
+      {/*
+        The ring field is decoration: it sits at z-index 0, and `main` and the
+        footer are lifted above it, so the rings can never paint over a card,
+        a window or a line of text.
+      */}
+      <CursorRingField
+        style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
+        colors={['#9d55ff', '#7c3aed', '#c4a2ff']}
+        density={150}
+        spread={260}
+      />
       <Nav />
-      <main id="main" ref={main} tabIndex={-1} className="outline-none">
+      <main id="main" ref={main} tabIndex={-1} className="relative z-10 outline-none">
         <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
       </main>
       <Footer />
