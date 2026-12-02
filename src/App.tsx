@@ -113,8 +113,8 @@ export function App() {
       <CursorRingField
         style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
         colors={['#7c3aed', '#5b21b6', '#6d28d9']}
-        density={240}
-        spread={36}
+        density={150}
+        spread={260}
       />
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="relative z-10 outline-none">
