@@ -112,7 +112,7 @@ export function App() {
       */}
       <CursorRingField
         style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
-        colors={['#9d55ff', '#7c3aed', '#c4a2ff']}
+        colors={['#7c3aed', '#5b21b6', '#6d28d9']}
         density={150}
         spread={260}
       />

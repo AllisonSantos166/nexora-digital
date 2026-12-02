@@ -55,7 +55,7 @@ export interface CursorRingFieldProps {
 }
 
 const MAX_DPR = 1.5
-const DEFAULT_COLORS = ["#9d55ff", "#6d28d9", "#c4a2ff"]
+const DEFAULT_COLORS = ["#7c3aed", "#5b21b6", "#6d28d9"]
 const FALLBACK: RGB = [157, 85, 255]
 
 /** Hex or rgb()/hsl()-free colours; anything else falls back to violet. */
@@ -97,11 +97,11 @@ function makeRingSprite(color: RGB, band = 0.68, size = 256): HTMLCanvasElement 
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half)
   grad.addColorStop(0, tint(0))
   grad.addColorStop(band - 0.26, tint(0))
-  grad.addColorStop(band - 0.14, tint(0.1))
-  grad.addColorStop(band - 0.04, tint(0.55))
-  grad.addColorStop(band, tint(0.72))
-  grad.addColorStop(band + 0.1, tint(0.28))
-  grad.addColorStop(band + 0.24, tint(0.05))
+  grad.addColorStop(band - 0.14, tint(0.06))
+  grad.addColorStop(band - 0.04, tint(0.32))
+  grad.addColorStop(band, tint(0.45))
+  grad.addColorStop(band + 0.1, tint(0.18))
+  grad.addColorStop(band + 0.24, tint(0.03))
   grad.addColorStop(1, tint(0))
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, size, size)
@@ -138,14 +138,14 @@ export default function CursorRingField({
     const live = fine && !reduce
 
     const gap = Math.max(160, Math.round(spread ?? Math.max(200, density * 1.6)))
-    const fieldSize = Math.round(gap * 1.45)
-    const cursorSize = Math.round(Math.max(260, gap * 1.5))
+    const fieldSize = Math.round(gap * 1.1)
+    const cursorSize = Math.round(Math.max(200, gap * 1.2))
 
     const sprites = colors
       .map((c) => makeRingSprite(toRgb(c)))
       .filter((s): s is HTMLCanvasElement => s !== null)
     if (sprites.length === 0) return
-    const cursorSprite = makeRingSprite(toRgb(colors[colors.length - 1]), 0.6, 320)
+    const cursorSprite = makeRingSprite(toRgb(colors[colors.length - 1]), 0.6, 256)
     if (!cursorSprite) return
 
     let w = 1
@@ -173,14 +173,14 @@ export default function CursorRingField({
             lit = t * t
           }
         }
-        const scale = ring.scale * (1 + 0.55 * lit)
+        const scale = ring.scale * (1 + 0.35 * lit)
         const size = fieldSize * scale
-        ctx.globalAlpha = Math.min(1, ring.alpha * (1 + 1.35 * lit) * opacity)
+        ctx.globalAlpha = Math.min(1, ring.alpha * (1 + 0.85 * lit) * opacity)
         const sprite = sprites[ring.sprite]
         ctx.drawImage(sprite, ring.x - size / 2, ring.y - size / 2, size, size)
       }
       if (shown) {
-        ctx.globalAlpha = 0.62 * opacity
+        ctx.globalAlpha = 0.42 * opacity
         ctx.drawImage(
           cursorSprite,
           eased.x - cursorSize / 2,
@@ -233,7 +233,7 @@ export default function CursorRingField({
             x: i * gap + (n1 - 0.5) * gap * 0.5,
             y: j * gap + (n2 - 0.5) * gap * 0.5,
             sprite: Math.floor(n1 * sprites.length) % sprites.length,
-            alpha: 0.16 + n2 * 0.2,
+            alpha: 0.1 + n2 * 0.14,
             scale: 0.78 + n1 * 0.44,
           })
         }
