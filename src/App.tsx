@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
-import { DotLens } from './components/DotLens'
 import { Insights } from './components/Insights'
-import CursorRingField from './effects/CursorRingField'
+import InfiniteTendrils from './effects/InfiniteTendrils'
 import { brand, seo } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { applyMeta } from './lib/seo'
@@ -104,17 +103,17 @@ export function App() {
       >
         Ir para o conteúdo
       </a>
-      <DotLens className="opacity-80" />
       {/*
-        The ring field is decoration: it sits at z-index 0, and `main` and the
-        footer are lifted above it, so the rings can never paint over a card,
-        a window or a line of text.
+        The background is decoration: it sits at z-index 0, and `main` and the
+        footer are lifted above it, so the filaments can never paint over a
+        card, a window or a line of text.
       */}
-      <CursorRingField
+      <InfiniteTendrils
         style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
-        colors={['#7c3aed', '#5b21b6', '#6d28d9']}
-        density={150}
-        spread={260}
+        colors={['#f472b6', '#a855f7']}
+        density={880}
+        speed={24}
+        trail={60}
       />
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="relative z-10 outline-none">

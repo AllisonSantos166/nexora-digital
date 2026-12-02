@@ -231,7 +231,7 @@ export function Catalog() {
             </h2>
             <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalog.table.body}</p>
           </div>
-          <div className="rounded-card border border-white/10 bg-surface">
+          <div className="rounded-card border border-white/15 bg-surface">
             {/* Phones get rows instead of a table that would scroll sideways. */}
             <ul aria-label={catalog.table.title} className="divide-y divide-white/[0.08] sm:hidden">
               {items.map((item) => (

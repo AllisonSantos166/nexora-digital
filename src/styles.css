@@ -270,9 +270,15 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
+    /*
+      The rim is what separates a window from the page, so it has to survive
+      the background: at 12% it disappeared into the near-black, which read as
+      the outer windows losing their borders. 22% holds the edge everywhere
+      without turning into a highlight.
+    */
     box-shadow:
-      inset 0 0 0 1px var(--depth-edge, rgb(255 255 255 / 0.12)),
-      inset 0 1px 0 var(--depth-highlight, rgb(255 255 255 / 0.18));
+      inset 0 0 0 1px var(--depth-edge, rgb(255 255 255 / 0.22)),
+      inset 0 1px 0 var(--depth-highlight, rgb(255 255 255 / 0.3));
   }
 }
 

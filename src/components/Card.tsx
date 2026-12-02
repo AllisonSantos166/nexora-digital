@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
+import { InkCurrent } from './InkCurrent'
 
 /*
   Surfaces. Every card is a lit squircle; `tone` picks its light:
@@ -27,6 +28,7 @@ export function Card({
   className,
   as: As = 'div',
   interactive = false,
+  ink = true,
   id,
 }: {
   id?: string
@@ -35,6 +37,8 @@ export function Card({
   className?: string
   as?: 'div' | 'article' | 'li' | 'section'
   interactive?: boolean
+  /** The pointer ink. Only the dark surfaces carry it; vivid fills do not need it. */
+  ink?: boolean
 }) {
   return (
     <As
@@ -47,6 +51,7 @@ export function Card({
         className,
       )}
     >
+      {ink && (tone === 'plain' || tone === 'steel') ? <InkCurrent /> : null}
       {children}
     </As>
   )
