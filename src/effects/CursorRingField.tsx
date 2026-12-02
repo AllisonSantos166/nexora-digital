@@ -111,9 +111,9 @@ export default function CursorRingField({
       window.matchMedia("(hover: hover) and (pointer: fine)").matches
     const live = fine && !reduce
 
-    const gap = Math.max(48, Math.round(spread ?? 64))
-    const fieldSize = Math.round(gap * 0.58)
-    const cursorSize = Math.round(Math.max(110, gap * 1.05))
+    const gap = Math.max(24, Math.round(spread ?? 36))
+    const fieldSize = Math.round(gap * 1.15)
+    const cursorSize = Math.round(Math.max(90, gap * 1.2))
 
     const sprites = colors
       .map((c) => makeRingSprite(toRgb(c)))
@@ -220,7 +220,7 @@ export default function CursorRingField({
           const n2 = noise(i + 37, j + 71)
           const n3 = noise(i + 91, j + 13)
           // Varied sizes: a mix of small and larger rings for depth.
-          const scale = 0.42 + n1 * 0.95
+          const scale = 0.75 + n1 * 1.15
           rings.push({
             bx: i * gap + (n1 - 0.5) * gap * 0.55,
             by: j * gap + (n2 - 0.5) * gap * 0.55,
@@ -231,15 +231,15 @@ export default function CursorRingField({
             scale,
           })
           // Extra smaller ring on some cells for a denser, layered feel.
-          if (n3 > 0.58) {
+          if (n3 > 0.32) {
             rings.push({
               bx: i * gap + (n2 - 0.5) * gap * 0.35 + gap * 0.25,
               by: j * gap + (n1 - 0.5) * gap * 0.35 - gap * 0.18,
               x: i * gap + (n2 - 0.5) * gap * 0.35 + gap * 0.25,
               y: j * gap + (n1 - 0.5) * gap * 0.35 - gap * 0.18,
               sprite: Math.floor(n1 * sprites.length) % sprites.length,
-              alpha: 0.06 + n3 * 0.09,
-              scale: 0.28 + n2 * 0.4,
+              alpha: 0.07 + n3 * 0.1,
+              scale: 0.55 + n2 * 0.75,
             })
           }
         }
