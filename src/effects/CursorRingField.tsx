@@ -111,7 +111,19 @@ function makeRingSprite(color: RGB, band = 0.68, size = 256): HTMLCanvasElement 
 const fract = (x: number) => x - Math.floor(x)
 const noise = (x: number, y: number) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453)
 
-type FieldRing = { x: number; y: number; sprite: number; alpha: number; scale: number }
+type FieldRing = {
+  x: number
+  y: number
+  sprite: number
+  alpha: number
+  scale: number
+  /** Drift offset, in seconds, so no two rings move together. */
+  phase: number
+  /** How far the ring wanders from its cell, in css px. */
+  drift: number
+  /** Radians per second of the drift. */
+  speed: number
+}
 
 export default function CursorRingField({
   colors = DEFAULT_COLORS,
@@ -159,25 +171,30 @@ export default function CursorRingField({
     let shown = false
     let raf = 0
 
-    const draw = () => {
+    const draw = (time = 0) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
       const reach = gap * 2.1
       for (const ring of rings) {
+        // The field drifts on its own, so the background is alive with the
+        // pointer nowhere near it — and on a phone, which has no pointer.
+        const x = ring.x + Math.cos(time * ring.speed + ring.phase) * ring.drift
+        const y = ring.y + Math.sin(time * ring.speed * 0.8 + ring.phase * 1.7) * ring.drift
         // The field answers the pointer, but only the ring near it.
         let lit = 0
         if (shown) {
-          const d = Math.hypot(ring.x - eased.x, ring.y - eased.y)
+          const d = Math.hypot(x - eased.x, y - eased.y)
           if (d < reach) {
             const t = 1 - d / reach
             lit = t * t
           }
         }
-        const scale = ring.scale * (1 + 0.35 * lit)
+        const breathe = 0.86 + 0.14 * Math.sin(time * ring.speed * 1.35 + ring.phase)
+        const scale = ring.scale * (1 + 0.35 * lit) * breathe
         const size = fieldSize * scale
-        ctx.globalAlpha = Math.min(1, ring.alpha * (1 + 0.85 * lit) * opacity)
+        ctx.globalAlpha = Math.min(1, ring.alpha * (1 + 0.85 * lit) * breathe * opacity)
         const sprite = sprites[ring.sprite]
-        ctx.drawImage(sprite, ring.x - size / 2, ring.y - size / 2, size, size)
+        ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size)
       }
       if (shown) {
         ctx.globalAlpha = 0.42 * opacity
@@ -192,25 +209,44 @@ export default function CursorRingField({
       ctx.globalAlpha = 1
     }
 
-    const tick = () => {
-      raf = 0
+    // One loop for the drift and the pointer easing. It is capped at ~30 fps:
+    // the motion is slow, so the page keeps its frames for scrolling.
+    const motion = !reduce
+    let last = 0
+    let start = 0
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      if (now - last < 33) return
+      last = now
       const dx = target.x - eased.x
       const dy = target.y - eased.y
-      const done = Math.abs(dx) < 0.4 && Math.abs(dy) < 0.4
-      if (done) {
-        eased.x = target.x
-        eased.y = target.y
-      } else {
+      if (Math.abs(dx) >= 0.4 || Math.abs(dy) >= 0.4) {
         eased.x += dx * 0.18
         eased.y += dy * 0.18
+      } else {
+        eased.x = target.x
+        eased.y = target.y
       }
-      draw()
-      // Keep easing while it is still moving; stop the loop once it settles.
-      if (!done) raf = requestAnimationFrame(tick)
+      draw((now - start) / 1000)
     }
 
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(tick)
+    const play = () => {
+      if (raf || !motion) return
+      start = performance.now()
+      last = 0
+      raf = requestAnimationFrame(frame)
+    }
+
+    const pause = () => {
+      if (raf) cancelAnimationFrame(raf)
+      raf = 0
+    }
+
+    // Hidden tabs paint nothing; the drift picks up again when it comes back.
+    const onVisibility = () => {
+      if (document.hidden) pause()
+      else play()
     }
 
     const build = () => {
@@ -233,8 +269,12 @@ export default function CursorRingField({
             x: i * gap + (n1 - 0.5) * gap * 0.5,
             y: j * gap + (n2 - 0.5) * gap * 0.5,
             sprite: Math.floor(n1 * sprites.length) % sprites.length,
-            alpha: 0.1 + n2 * 0.14,
+            // Bright enough to read as texture on a black page, still quiet.
+            alpha: 0.22 + n2 * 0.2,
             scale: 0.78 + n1 * 0.44,
+            phase: n1 * Math.PI * 2,
+            drift: 6 + n2 * 10,
+            speed: 0.12 + n1 * 0.18,
           })
         }
       }
@@ -252,15 +292,15 @@ export default function CursorRingField({
         eased.x = target.x
         eased.y = target.y
       }
-      schedule()
     }
 
     const onLeave = () => {
       shown = false
-      draw()
     }
 
     build()
+    play()
+    document.addEventListener('visibilitychange', onVisibility)
 
     const ro = new ResizeObserver(build)
     ro.observe(el)
@@ -272,9 +312,9 @@ export default function CursorRingField({
     }
 
     return () => {
-      if (raf) cancelAnimationFrame(raf)
-      raf = 0
+      pause()
       ro.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener("pointermove", onMove)
       window.removeEventListener("pointerleave", onLeave)
       window.removeEventListener("blur", onLeave)

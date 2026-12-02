@@ -249,7 +249,7 @@ export function VenomButton({
       <Link
         href={href}
         className={cx(
-          'relative z-10 inline-flex select-none items-center justify-center rounded-control font-semibold text-white',
+          'relative z-10 inline-flex select-none items-center justify-center rounded-control font-semibold text-white sheen',
           SIZES[size],
           skin.surface,
           'transition-[box-shadow] duration-300',
@@ -258,7 +258,7 @@ export function VenomButton({
         )}
         style={{ textShadow: skin.label }}
       >
-        {children}
+        <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
       </Link>
     </div>
   )
