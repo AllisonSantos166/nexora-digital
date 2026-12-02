@@ -63,7 +63,7 @@ export function Contact() {
       <PageHeader eyebrow={contact.eyebrow} title={contact.title} body={contact.body} />
       <section aria-label="Formulário de contato" className="pb-24">
         <Container size="md">
-          <ul className="mb-4 grid gap-3 sm:grid-cols-2">
+          <ul className="mb-3 grid gap-3 sm:grid-cols-3">
             <li>
               <a
                 href={contactInfo.whatsapp}
@@ -77,14 +77,24 @@ export function Contact() {
             </li>
             <li>
               <a
+                href={`mailto:${contactInfo.supportEmail}`}
+                className="depth relative flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] bg-surface px-5 py-4 transition-colors hover:bg-surface-2"
+              >
+                <span className="text-[13px] text-faint">{contact.support.title}</span>
+                <span className="break-all text-[15px] font-medium text-white">{contactInfo.supportEmail}</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href={`mailto:${contactInfo.email}`}
                 className="depth relative flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] bg-surface px-5 py-4 transition-colors hover:bg-surface-2"
               >
-                <span className="text-[13px] text-faint">E-mail</span>
-                <span className="break-all text-[16px] font-medium text-white">{contactInfo.email}</span>
+                <span className="text-[13px] text-faint">{contact.sales.title}</span>
+                <span className="break-all text-[15px] font-medium text-white">{contactInfo.email}</span>
               </a>
             </li>
           </ul>
+          <p className="mb-6 text-[13px] text-faint">{contact.response}</p>
           <Card className="p-6 sm:p-9">
             {sent ? (
               <div className="flex flex-col items-start gap-4" role="status">

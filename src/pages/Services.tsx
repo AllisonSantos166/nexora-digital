@@ -107,6 +107,25 @@ export function Services() {
         </Container>
       </section>
 
+      <section aria-labelledby="scope-title" className="py-20 sm:py-24">
+        <Container size="xl">
+          <Reveal>
+            <SectionHeading id="scope-title" title={services.scope.title} body={services.scope.body} size="md" />
+          </Reveal>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            {services.scope.items.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 0.06}>
+                <Card className="h-full p-7">
+                  <span className="text-[14px] font-medium tabular-nums text-faint">0{i + 1}</span>
+                  <h3 className="mt-6 text-[20px] font-medium tracking-[-0.02em]">{item.title}</h3>
+                  <p className="mt-2 text-pretty text-[16px] leading-[1.55] text-muted">{item.body}</p>
+                </Card>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       <section aria-labelledby="principles-title" className="py-20 sm:py-24">
         <Container size="xl">
           <Reveal>

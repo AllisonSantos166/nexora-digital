@@ -17,10 +17,20 @@ export function Footer() {
             <ul className="flex flex-col gap-2 text-[15px]">
               <li>
                 <a
-                  href={`mailto:${contactInfo.email}`}
+                  href={`mailto:${contactInfo.supportEmail}`}
                   className="inline-flex min-h-10 items-center break-all text-muted transition-colors hover:text-white"
+                  title="Suporte e assuntos gerais"
                 >
-                  {contactInfo.email}
+                  {contactInfo.supportEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  className="inline-flex min-h-10 items-center break-all text-[13px] text-faint transition-colors hover:text-white"
+                  title="Comercial: propostas e fechamento"
+                >
+                  Comercial: {contactInfo.email}
                 </a>
               </li>
               <li>

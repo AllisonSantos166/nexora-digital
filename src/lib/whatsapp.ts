@@ -10,8 +10,9 @@ export function whatsappUrl(message: string) {
   return `${contactInfo.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
-export function mailtoUrl(subject: string, message: string) {
-  return `mailto:${contactInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
+/* Support is the default inbox; sales only gets what is closing a proposal. */
+export function mailtoUrl(subject: string, message: string, to: string = contactInfo.supportEmail) {
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
 }
 
 /** Opens the WhatsApp link in a new tab. Called from a click, so it is allowed. */

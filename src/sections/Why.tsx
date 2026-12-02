@@ -30,7 +30,7 @@ export function Why() {
                 <div className="relative mt-auto flex flex-col items-center gap-5 pb-10">
                   <LogoMark className="size-24 rounded-[24px] shadow-glow-violet" />
                   <p className="px-8 text-center text-[13px] leading-relaxed text-white/75">
-                    Sites institucionais e landing pages, cada um feito do zero.
+                    Sites institucionais, landing pages e catálogos digitais, cada um feito do zero.
                   </p>
                 </div>
               </Card>

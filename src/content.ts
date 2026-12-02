@@ -11,14 +11,21 @@ export const brand = {
   name: 'Inovavexa Studio',
   short: 'INOVAVEXA',
   suffix: 'STUDIO',
-  tagline: 'Sites que apresentam a sua empresa.',
+  tagline: 'Sites e soluções para a sua empresa.',
 }
 
-/* The only contact details on the site. `phone` is the WhatsApp number. */
+/*
+  The only contact details on the site. `phone` is the WhatsApp number.
+  `email` is sales only: proposals and closing. Everything else (support,
+  questions, invoices) goes to `supportEmail`.
+*/
 export const contactInfo = {
   email: 'inovavexastudio.comercial@gmail.com',
+  supportEmail: 'inovavexastudio.suporte@gmail.com',
   phone: '+55 11 94760-2467',
   whatsapp: 'https://wa.me/5511947602467',
+  responseWhatsapp: 'até 1 dia útil',
+  responseEmail: 'até 2 dias úteis',
 }
 
 /* Every image on the site goes through this one map. */
@@ -35,13 +42,13 @@ export type PhotoKey = keyof typeof photos
   origin and the share image live in `src/lib/seo.ts`.
 */
 export const seo: Record<string, string> = {
-  '/': 'Inovavexa Studio é um estúdio de criação de sites institucionais e landing pages. Conteúdo, design e código feitos sob medida para apresentar a sua empresa.',
+  '/': 'Inovavexa Studio é uma empresa de sites e soluções digitais: sites institucionais, landing pages e catálogos digitais, com conteúdo, identidade e materiais personalizados.',
   '/servicos': 'Do conteúdo ao site no ar: estrutura, design e desenvolvimento em código próprio, com cada tela aprovada antes de virar site.',
   '/catalogo': 'Seis categorias de site e quatro kits personalizados, com preço à vista. Monte a sua lista e envie tudo pelo WhatsApp.',
-  '/solucoes': 'Site institucional ou landing page: dois formatos de presença digital, com conteúdo, design e código próprios.',
-  '/empresa': 'Um estúdio de criação de sites institucionais e landing pages, feito do conteúdo ao código.',
-  '/orcamento': 'Conte o que você precisa em três passos e receba os próximos passos pelo WhatsApp, em até dois dias úteis.',
-  '/contato': 'Orçamento, parceria ou uma dúvida: fale com a Inovavexa Studio pelo WhatsApp ou por e-mail.',
+  '/solucoes': 'Site institucional, landing page ou catálogo digital: três formatos de presença digital, com conteúdo, design e código próprios.',
+  '/empresa': 'Uma empresa que resolve a presença digital do seu negócio, com foco em sites: conteúdo, identidade e materiais personalizados.',
+  '/orcamento': 'Conte o que você precisa em três passos e receba os próximos passos pelo WhatsApp em até um dia útil, ou por e-mail em até dois dias úteis.',
+  '/contato': 'Orçamento, suporte, parceria ou uma dúvida: fale com a Inovavexa Studio pelo WhatsApp ou por e-mail.',
   '/privacidade': 'Como a Inovavexa Studio trata os dados que você envia pelos formulários do site.',
   '/termos': 'As condições de uso do site da Inovavexa Studio e do pedido de orçamento.',
   '/cookies': 'O site da Inovavexa Studio não usa cookies de rastreamento. Veja o que fica no seu navegador.',
@@ -57,14 +64,14 @@ export const nav = [
 export const cta = { label: 'Pedir orçamento', href: '/orcamento' }
 
 export const hero = {
-  eyebrow: 'Estúdio de criação de sites',
+  eyebrow: 'Sites e soluções para empresas',
   title: ['Sites que apresentam', 'a sua empresa'],
-  body: 'Somos a Inovavexa Studio. Criamos sites institucionais e landing pages feitos sob medida: conteúdo claro, design próprio e código leve.',
+  body: 'Somos a Inovavexa Studio. Fazemos o site da sua empresa e cuidamos do que vem junto: conteúdo, identidade e materiais personalizados. O foco é o site; o resto a gente resolve com você.',
   primary: { label: 'Pedir orçamento', href: '/orcamento' },
   secondary: { label: 'Ver serviços', href: '/servicos' },
 }
 
-export type Segment = 'institucional' | 'landing'
+export type Segment = 'institucional' | 'landing' | 'catalogo'
 
 export const audiences: Array<{ id: Segment; title: string; body: string; href: string }> = [
   {
@@ -78,6 +85,12 @@ export const audiences: Array<{ id: Segment; title: string; body: string; href: 
     title: 'Campanhas e lançamentos',
     body: 'Uma página só, com um objetivo só: apresentar uma oferta ou um lançamento e receber contatos.',
     href: '/orcamento?segment=landing',
+  },
+  {
+    id: 'catalogo',
+    title: 'Catálogos, cardápios e vitrines',
+    body: 'Uma página para mostrar o que você vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
+    href: '/orcamento?segment=catalogo',
   },
 ]
 
@@ -106,9 +119,12 @@ export type Milestone = { title: string; body: string; current?: boolean }
 
 export const milestones: Milestone[] = [
   { title: 'Briefing', body: 'Conversa de diagnóstico: objetivos, público, concorrência e o que o site precisa resolver.' },
-  { title: 'Arquitetura', body: 'Mapa do site, jornada do visitante e conteúdo definidos antes de qualquer tela.' },
-  { title: 'Protótipo', body: 'O desenho das páginas é apresentado para você aprovar cada tela antes do código.', current: true },
-  { title: 'Desenvolvimento', body: 'O site vira código: responsivo, acessível e com o conteúdo revisado.' },
+  { title: 'Conteúdo e estrutura', body: 'Mapa do site, jornada do visitante e texto de cada página definidos antes de qualquer tela.' },
+  { title: 'Protótipo', body: 'O desenho das páginas é apresentado para você aprovar cada tela antes do código.' },
+  {
+    title: 'Desenvolvimento e testes',
+    body: 'O site vira código e passa por cerca de uma semana de testes: celular, computador, links, formulários e velocidade.',
+  },
   { title: 'Publicação', body: 'Site no ar no seu domínio, com os últimos ajustes combinados.' },
 ]
 
@@ -138,7 +154,7 @@ export const faq = {
     },
     {
       q: 'Qual é o prazo de entrega?',
-      a: 'A base do site fica pronta em cerca de uma semana; o site completo, em duas. O prazo final varia conforme o tamanho do projeto e fica combinado na proposta, antes de começar.',
+      a: 'A primeira versão fica pronta em poucos dias. Cerca de uma semana é reservada para os testes do site: abrimos no celular e no computador, conferimos links, formulários, textos e velocidade, e ajustamos o que aparecer. O prazo final varia conforme o tamanho do projeto e fica combinado na proposta, antes de começar.',
     },
     {
       q: 'O que eu preciso enviar para começar?',
@@ -154,7 +170,11 @@ export const faq = {
     },
     {
       q: 'O valor é único ou tem mensalidade?',
-      a: 'O site tem o valor à vista do catálogo. Para mantê-lo no ar existe o plano mensal, que já inclui hospedagem, domínio e manutenção com pequenos ajustes. Quem prefere ficar com o código recebe o repositório completo e um mês de suporte — nesse caso, hospedagem e domínio passam a ser por sua conta.',
+      a: 'O site tem um valor único, pago à vista. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio: ele inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor é do serviço contínuo, definido na proposta conforme o tamanho do site e o suporte combinado — não é só o repasse de hospedagem e domínio. Quem prefere ficar com o código recebe o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
+    },
+    {
+      q: 'As mudanças depois da entrega têm garantia?',
+      a: 'Sim. Correções e ajustes do que foi entregue ficam cobertos por 30 dias a partir da publicação do site. Depois desse prazo, pequenos ajustes continuam no plano mensal e mudanças maiores viram um orçamento de manutenção, sempre combinado antes de começar.',
     },
     {
       q: 'Vou conseguir editar o site depois?',
@@ -162,13 +182,13 @@ export const faq = {
     },
     {
       q: 'Em quanto tempo vocês respondem?',
-      a: 'Os pedidos de orçamento chegam pelo WhatsApp e os próximos passos são respondidos em até dois dias úteis. Dúvida simples costuma ser respondida na mesma conversa.',
+      a: 'No WhatsApp, em até um dia útil. Por e-mail, em até dois dias úteis. Pedidos de orçamento podem levar um pouco mais quando exigem uma proposta detalhada, mas você recebe uma resposta com o próximo passo em qualquer um dos canais.',
     },
   ],
 }
 
 export const footer = {
-  blurb: 'Estúdio de criação de sites institucionais e landing pages.',
+  blurb: 'Sites, conteúdo e materiais para a sua empresa. O foco é o site.',
   columns: [
     {
       title: 'Empresa',
@@ -204,7 +224,7 @@ export const footer = {
 export const services = {
   eyebrow: 'Serviços',
   title: 'Do conteúdo ao site no ar',
-  body: 'Cada projeto começa pelo que o site precisa resolver. Definimos o conteúdo, desenhamos a experiência e construímos o site em código próprio — sem sobra e sem peso desnecessário.',
+  body: 'Cada projeto começa pelo que o site precisa resolver. Definimos o conteúdo, desenhamos a experiência e construímos o site em código próprio — sem sobra e sem peso desnecessário. E como a sua empresa não é só o site, resolvemos o que vem junto: identidade, materiais e presença digital.',
   parts: [
     {
       id: 'estrategia',
@@ -239,6 +259,24 @@ export const services = {
       y: 84,
     },
   ],
+  scope: {
+    title: 'Tudo para a sua empresa, começando pelo site',
+    body: 'Não somos só um estúdio de sites. Somos a empresa que organiza a sua presença: o site é o centro, porque é ele que apresenta e vende, e o resto entra para sustentá-lo.',
+    items: [
+      {
+        title: 'Site e presença digital',
+        body: 'Site institucional, landing page ou catálogo digital. Conteúdo, design e código próprios, com o site no ar e funcionando.',
+      },
+      {
+        title: 'Conteúdo e identidade',
+        body: 'Textos, direção visual e a aplicação da sua logo no site, nos materiais e nas peças — sem criação de marca.',
+      },
+      {
+        title: 'Materiais personalizados',
+        body: 'Brindes, uniformes e peças com a sua marca, dos kits do catálogo ao que a equipe precisa no dia a dia.',
+      },
+    ],
+  },
   principles: [
     { title: 'Sem caixa-preta', body: 'Você acompanha o projeto de perto, aprova cada tela antes de ela existir em código e tem acesso ao repositório no GitHub para conferir o que está pronto.' },
     { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para o visitante entender o que você faz e entrar em contato.' },
@@ -250,8 +288,8 @@ export const services = {
 
 export const solutions = {
   eyebrow: 'Soluções',
-  title: 'Site institucional ou landing page',
-  body: 'Dois formatos, o mesmo cuidado com conteúdo, design e código próprio.',
+  title: 'Três formatos de site',
+  body: 'Site institucional, landing page ou catálogo digital — o mesmo cuidado com conteúdo, design e código próprio.',
   segments: [
     {
       id: 'institucional' as Segment,
@@ -265,28 +303,48 @@ export const solutions = {
       body: 'Uma página com um objetivo só: apresentar um lançamento, uma campanha ou uma oferta e levar o visitante a agir.',
       points: ['Uma página, foco total', 'Formulário de contato integrado', 'Pronta para receber tráfego pago'],
     },
+    {
+      id: 'catalogo' as Segment,
+      title: 'Catálogos digitais',
+      body: 'Uma página para mostrar o que você vende: cardápio, catálogo de produtos, serviços ou portfólio, com o pedido indo direto para o WhatsApp.',
+      points: ['Itens com foto, descrição e preço', 'Pedido ou lista enviada pelo WhatsApp', 'Fácil de atualizar quando o catálogo muda'],
+    },
   ],
+  applications: {
+    eyebrow: 'Na prática',
+    title: 'O que o site resolve no dia a dia',
+    body: 'Site não é só vitrine. Ele organiza o que você vende, responde as dúvidas de sempre e leva o cliente para a conversa certa.',
+    items: [
+      { title: 'Cardápio digital', body: 'Menu sempre atualizado, com QR code na mesa e o pedido caindo direto no WhatsApp.' },
+      { title: 'Catálogo de produtos', body: 'Fotos, descrições e preços dos itens que você vende, sem depender de enviar foto por foto.' },
+      { title: 'Portfólio e vitrine', body: 'Trabalhos, serviços e resultados organizados para o cliente ver antes de falar com você.' },
+      { title: 'Pedido pelo WhatsApp', body: 'O cliente escolhe o que quer e a mensagem já chega escrita, com itens e valores.' },
+      { title: 'Atualização de preços', body: 'Texto, foto e preço atualizados sem refazer o site — pelo plano mensal.' },
+      { title: 'Presença no Google', body: 'Endereço, horário, telefone e serviços certos para quem procura a sua empresa.' },
+    ],
+  },
   plan: {
     title: 'Como funciona a entrega',
-    body: 'O site sai com um plano mensal que já inclui hospedagem, domínio e manutenção. Você não precisa contratar nada por fora.',
+    body: 'O site é um valor único. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio, que inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. Não é repasse de custo: é o serviço de manter o site funcionando e atualizado.',
     points: [
       'Hospedagem e domínio por nossa conta',
-      'Manutenção e pequenos ajustes incluídos no plano',
-      'Textos e identidade visual feitos com você, nada sem a sua autorização',
+      'Manutenção, pequenos ajustes e suporte incluídos',
+      '30 dias de garantia nos ajustes do que foi entregue',
+      'Depois da garantia, mudanças maiores viram orçamento de manutenção',
     ],
   },
   code: {
     title: 'O código e o repositório',
-    body: 'O site é construído em HTML, CSS e JavaScript, com código nosso. Você recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se preferir ficar com o código, entregamos o repositório completo e um mês de suporte; nesse caso, hospedagem e domínio passam a ser por sua conta.',
+    body: 'O site é construído em HTML, CSS e JavaScript, com código nosso. Você recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se preferir ficar com o código, entregamos o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
   },
 }
 
 /* ---------- Catálogo ----------
 
   The studio's own catalog: six website categories and four personalized kits.
-  Names, descriptions, codes, quantities and prices come from the catalog art
-  and the WhatsApp price screenshots — nothing here is estimated. "Inovexa" is
-  the product line printed on the artwork; the store is Inovavexa Studio. Every
+  Names, descriptions, codes, quantities and prices come from   the catalog art
+  and the WhatsApp price screenshots — nothing here is estimated. Inovavexa is
+  the company; Inovexa is the product name printed on the artwork. Every
   item is a kit or a closed package; there is no shop, just a list that becomes
   a WhatsApp message.
 */
@@ -332,6 +390,10 @@ export const catalog = {
     {
       title: 'Valores do catálogo',
       body: 'Os preços abaixo são os do catálogo. Escopo, quantidade e prazo são confirmados no atendimento, direto no WhatsApp.',
+    },
+    {
+      title: 'Sobre os nomes',
+      body: 'Inovavexa é o nome da empresa: o site, o atendimento e os projetos. Inovexa é o nome do produto, a linha que aparece nos kits e nas categorias do catálogo.',
     },
   ],
   table: {
@@ -464,7 +526,7 @@ export const catalog = {
 export const company = {
   eyebrow: 'Empresa',
   title: 'Um estúdio de criação de sites',
-  body: 'A Inovavexa Studio cria sites institucionais e landing pages para empresas que querem se apresentar bem na internet. Nasceu em 2026, em São Paulo, da ideia de dois amigos: uma empresa online, sem endereço fixo, que atende de onde estiver. Cada projeto é feito do conteúdo ao código.',
+  body: 'A Inovavexa Studio nasceu em 2026, em São Paulo, da ideia de dois amigos: uma empresa online, sem endereço fixo, que atende de onde estiver. Não somos só um estúdio de sites. Somos a empresa que resolve a presença digital do seu negócio — site, conteúdo, identidade e materiais personalizados — com o site no centro de tudo. Cada projeto é feito do conteúdo ao código.',
   values: [
     { title: 'Detalhe importa', body: 'Um espaçamento errado ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
     { title: 'Clareza antes de estilo', body: 'Se o visitante não entende o que você faz em cinco segundos, nenhum efeito visual resolve.' },
@@ -477,11 +539,12 @@ export const company = {
 export const quote = {
   eyebrow: 'Orçamento',
   title: 'Vamos tirar seu site do papel',
-  body: 'Conte em três passos o que você precisa. Respondemos em até dois dias úteis com os próximos passos.',
+  body: 'Conte em três passos o que você precisa. Respondemos em até um dia útil no WhatsApp ou dois dias úteis por e-mail.',
   steps: ['Sobre você', 'Seu projeto', 'Revisão'],
   segments: [
     { id: 'institucional', label: 'Site institucional', hint: 'Empresa, clínica, escritório' },
     { id: 'landing', label: 'Landing page', hint: 'Campanha ou lançamento' },
+    { id: 'catalogo', label: 'Catálogo digital', hint: 'Cardápio, produtos, portfólio' },
   ],
   timelines: ['Para o quanto antes', 'Em até 1 mês', 'Em 2 a 3 meses', 'Ainda pesquisando'],
   success: {
@@ -493,7 +556,16 @@ export const quote = {
 export const contact = {
   eyebrow: 'Contato',
   title: 'Fale com a Inovavexa',
-  body: 'Orçamento, parceria ou uma dúvida rápida: conte o que precisa e respondemos em até dois dias úteis.',
+  body: 'Orçamento, suporte, parceria ou uma dúvida: conte o que precisa. Respondemos em até um dia útil no WhatsApp e em até dois dias úteis por e-mail.',
+  support: {
+    title: 'Suporte e assuntos gerais',
+    body: 'Para dúvidas, ajustes e qualquer assunto que não seja fechar uma proposta.',
+  },
+  sales: {
+    title: 'Comercial',
+    body: 'Só para propostas e fechamento de projeto, com o time de vendas.',
+  },
+  response: 'WhatsApp: até 1 dia útil · E-mail: até 2 dias úteis',
   topics: [
     { id: 'orcamento', label: 'Orçamento' },
     { id: 'parceria', label: 'Parceria' },
@@ -502,7 +574,7 @@ export const contact = {
   ],
   success: {
     title: 'Mensagem pronta',
-    body: 'Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, use o botão abaixo.',
+    body: 'Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, use o botão abaixo ou envie o mesmo texto por e-mail.',
   },
 }
 
@@ -558,7 +630,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Seus direitos',
         paragraphs: [
-          'Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação, acesso, correção, portabilidade ou exclusão dos seus dados, e revogar o consentimento que deu. Faça o pedido pelo e-mail inovavexastudio.comercial@gmail.com e respondemos em até dois dias úteis.',
+          'Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir confirmação, acesso, correção, portabilidade ou exclusão dos seus dados, e revogar o consentimento que deu. Faça o pedido pelo e-mail inovavexastudio.suporte@gmail.com e respondemos em até dois dias úteis.',
         ],
       },
       {
@@ -590,13 +662,20 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Serviços e plano mensal',
         paragraphs: [
-          'Os sites são entregues com um plano mensal que inclui hospedagem, domínio e manutenção. Textos e identidade visual são produzidos de acordo com o que o cliente precisar e autorizar, nada é publicado sem a aprovação dele.',
+          'O site tem um valor único, pago à vista. A manutenção é feita por um plano mensal pago à Inovavexa Studio, que inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor do plano é definido na proposta conforme o tamanho do site e o suporte combinado.',
+          'Textos e identidade visual são produzidos de acordo com o que o cliente precisar e autorizar. Nada é publicado sem a aprovação dele.',
+        ],
+      },
+      {
+        title: 'Garantia e manutenção',
+        paragraphs: [
+          'Correções e ajustes do que foi entregue ficam cobertos por 30 dias a partir da publicação. Depois desse prazo, pequenos ajustes seguem incluídos no plano mensal e mudanças de escopo, como páginas ou seções novas, viram um orçamento de manutenção aprovado antes de começar.',
         ],
       },
       {
         title: 'Código e propriedade',
         paragraphs: [
-          'O código do site é da Inovavexa Studio. O cliente recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se o cliente preferir ficar com o código, o repositório é transferido com um mês de suporte e a hospedagem passa a ser contratada por ele.',
+          'O código do site é da Inovavexa Studio. O cliente recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se o cliente preferir ficar com o código, o repositório é transferido com 30 dias de garantia e a hospedagem passa a ser contratada por ele.',
         ],
       },
       {
@@ -618,7 +697,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Lei aplicável',
         paragraphs: [
-          'Estes termos seguem a legislação brasileira. Dúvidas sobre eles podem ser enviadas para inovavexastudio.comercial@gmail.com.',
+          'Estes termos seguem a legislação brasileira. Dúvidas sobre eles podem ser enviadas para inovavexastudio.suporte@gmail.com.',
         ],
       },
     ],

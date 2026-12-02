@@ -10,7 +10,7 @@ import { ChoiceGroup, Stepper, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { Streaks } from '../components/Streaks'
 import { Eyebrow } from '../components/Typography'
-import { catalog, quote } from '../content'
+import { catalog, contactInfo, quote } from '../content'
 import { Link, useLocation } from '../lib/router'
 import { useStored } from '../lib/store'
 import { PROJECT_TYPES, hasErrors, validateQuote, validateQuoteStep1, validateQuoteStep2 } from '../lib/validate'
@@ -112,7 +112,7 @@ export function Quote() {
   }
 
   const link = receipt?.message ? whatsappUrl(receipt.message) : ''
-  const mail = receipt?.message ? mailtoUrl(`Orçamento — ${receipt.name}`, receipt.message) : ''
+  const mail = receipt?.message ? mailtoUrl(`Orçamento — ${receipt.name}`, receipt.message, contactInfo.email) : ''
 
   return (
     <section aria-labelledby="quote-title" className="relative isolate overflow-hidden pb-24 pt-28 sm:pt-36">
@@ -271,7 +271,7 @@ export function Quote() {
                       Voltar
                     </Button>
                     <div className="flex flex-wrap items-center gap-2">
-                      <a href={mailtoUrl(`Orçamento — ${draft.organisation || draft.name}`, message(draft))} className={buttonClass('secondary', 'lg')}>
+                      <a href={mailtoUrl(`Orçamento — ${draft.organisation || draft.name}`, message(draft), contactInfo.email)} className={buttonClass('secondary', 'lg')}>
                         <Mail className="size-4" aria-hidden />
                         Prefiro e-mail
                       </a>

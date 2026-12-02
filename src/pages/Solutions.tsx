@@ -4,11 +4,19 @@ import { Card } from '../components/Card'
 import { Container } from '../components/Container'
 import { CheckList } from '../components/Controls'
 import { PageHeader } from '../components/PageHeader'
+import { SectionHeading } from '../components/Typography'
 import { Reveal } from '../components/Reveal'
 import { solutions } from '../content'
 import { cx } from '../lib/cx'
 import { Mission } from '../sections/Mission'
 import type { PreviewVariant } from '../components/BrowserMockup'
+import type { Segment } from '../content'
+
+const preview: Record<Segment, PreviewVariant> = {
+  institucional: 'institutional',
+  landing: 'landing',
+  catalogo: 'app',
+}
 
 export function Solutions() {
   return (
@@ -40,7 +48,7 @@ export function Solutions() {
                 </div>
                 <div className="relative flex items-center justify-center rounded-[24px] bg-[#0d0718] p-5 ring-1 ring-inset ring-white/10 sm:p-8">
                   <div className="absolute inset-[22%] -z-0 rounded-full bg-violet/20 blur-xl" aria-hidden />
-                  <BrowserMockup variant={s.id as PreviewVariant} className="relative w-full max-w-[360px]" />
+                  <BrowserMockup variant={preview[s.id]} className="relative w-full max-w-[360px]" />
                 </div>
               </Card>
             </Reveal>
@@ -48,7 +56,32 @@ export function Solutions() {
         </Container>
       </section>
 
-      <section aria-label="Como funciona a entrega" className="pb-16">
+      <section aria-labelledby="applications-title" className="py-6 sm:py-10">
+        <Container size="xl">
+          <Reveal>
+            <SectionHeading
+              id="applications-title"
+              eyebrow={solutions.applications.eyebrow}
+              title={solutions.applications.title}
+              body={solutions.applications.body}
+              size="md"
+            />
+          </Reveal>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.applications.items.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 0.04}>
+                <Card className="h-full p-6">
+                  <span className="text-[13px] font-medium tabular-nums text-faint">0{i + 1}</span>
+                  <h3 className="mt-4 text-[19px] font-medium tracking-[-0.02em]">{item.title}</h3>
+                  <p className="mt-2 text-pretty text-[15px] leading-[1.55] text-muted">{item.body}</p>
+                </Card>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-label="Como funciona a entrega" className="pb-16 pt-10">
         <Container size="xl" className="grid gap-4 lg:grid-cols-2">
           <Card className="p-7 sm:p-9">
             <h2 className="text-[24px] font-medium tracking-[-0.02em]">{solutions.plan.title}</h2>

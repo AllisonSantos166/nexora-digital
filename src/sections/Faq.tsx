@@ -8,7 +8,7 @@ import { faq } from '../content'
 /*
   The FAQ is native <details>, so it opens without a line of JavaScript, works
   with find-in-page and screen readers, and costs nothing in the bundle. The
-  structured data is the same eight answers, so Google can show them too.
+  structured data repeats the same answers, so Google can show them too.
 */
 const schema = {
   '@context': 'https://schema.org',

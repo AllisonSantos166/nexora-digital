@@ -2,7 +2,7 @@
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-export const PROJECT_TYPES = ['institucional', 'landing'] as const
+export const PROJECT_TYPES = ['institucional', 'landing', 'catalogo'] as const
 export const TOPICS = ['orcamento', 'parceria', 'imprensa', 'outro'] as const
 
 type Errors<T> = Partial<Record<keyof T, string>>
