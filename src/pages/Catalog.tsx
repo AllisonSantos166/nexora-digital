@@ -3,12 +3,24 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button, buttonClass, TextLink } from '../components/Button'
 import { Card } from '../components/Card'
+import { ChoiceGroup } from '../components/Controls'
 import { Container } from '../components/Container'
 import { MorphText } from '../components/MorphText'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
-import { catalog, catalogDetail, catalogPlans, cta } from '../content'
+import { Eyebrow } from '../components/Typography'
+import {
+  catalog,
+  catalogCompare,
+  catalogCompareTable,
+  catalogDetail,
+  catalogIntent,
+  catalogPlans,
+  cta,
+  planFinder,
+} from '../content'
 import type { CatalogItem } from '../content'
+import { counts } from '../lib/analytics'
 import { cx } from '../lib/cx'
 import { Link } from '../lib/router'
 import { useStored } from '../lib/store'
@@ -28,9 +40,19 @@ const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency'
 const itemLine = (item: CatalogItem) =>
   `• ${item.name} (${item.code})${item.unit ? ` — ${item.unit}` : ''} — ${brl(item.price)}`
 
+/** A list that carries a site and a kit is a combined proposal. */
+const bothKinds = (items: CatalogItem[]) => new Set(items.map((item) => item.kind)).size === 2
+
 function message(items: CatalogItem[]) {
   const total = items.reduce((sum, item) => sum + item.price, 0)
-  return [catalog.whatsappIntro, '', ...items.map(itemLine), '', `${catalog.list.total}: ${brl(total)}`].join('\n')
+  return [
+    catalog.whatsappIntro,
+    '',
+    ...items.map(itemLine),
+    '',
+    `${catalog.list.total}: ${brl(total)}`,
+    ...(bothKinds(items) ? ['', catalog.list.combo] : []),
+  ].join('\n')
 }
 
 /** One item on its own: the shortcut for "I only want to ask about this". */
@@ -119,6 +141,7 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
           href={whatsappUrl(itemMessage(item))}
           target="_blank"
           rel="noreferrer"
+          onClick={() => counts('whatsapp', { origem: 'item', item: item.code })}
           className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-[8px] text-[13px] text-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
         >
           <MessageCircle className="size-3.5" aria-hidden />
@@ -134,12 +157,102 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
   )
 }
 
+/*
+  Three questions, one suggestion. The steps of the answers add up to a level
+  between 3 and 9, and each level points at one of the six plans — the
+  first two share the Start, because the entry plan is the same answer.
+*/
+const suggested = ['INV-WEB-001', 'INV-WEB-001', 'INV-WEB-002', 'INV-WEB-003', 'INV-WEB-004', 'INV-WEB-005', 'INV-WEB-006']
+
+function PlanFinder() {
+  const [answers, setAnswers] = useState<Array<number | null>>([null, null, null])
+  const done = answers.every((answer) => answer !== null)
+  const level = answers.reduce<number>((sum, answer) => sum + (answer ?? 1), 0)
+  const code = done ? suggested[level - 3] : null
+  const plan = code ? catalog.items.find((item) => item.code === code) : undefined
+
+  useEffect(() => {
+    if (code) counts('recomendador', { plano: code })
+  }, [code])
+
+  return (
+    <section aria-labelledby="finder-title" className="pb-16">
+      <Container size="xl" className="grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <div className="flex flex-col gap-2">
+          <h2 id="finder-title" className="display text-[30px] sm:text-[40px]">
+            <MorphText text={planFinder.title} />
+          </h2>
+          <p className="max-w-[520px] text-pretty text-[16px] leading-[1.55] text-muted">{planFinder.body}</p>
+          <div className="mt-3 flex flex-col gap-5">
+            {planFinder.questions.map((question, q) => (
+              <ChoiceGroup
+                key={question.q}
+                legend={question.q}
+                options={question.options.map((option, o) => ({ id: String(o + 1), label: option.label }))}
+                value={answers[q] === null ? '' : String(answers[q])}
+                onChange={(value) =>
+                  setAnswers((prev) => prev.map((answer, i) => (i === q ? Number(value) : answer)))
+                }
+              />
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 lg:sticky lg:top-24">
+          {plan ? (
+            <Card className="flex flex-col gap-3 p-6">
+              <Eyebrow>{planFinder.resultTitle}</Eyebrow>
+              <p className="text-[24px] font-medium tracking-[-0.02em] text-white">
+                {plan.name} · <span className="tabular-nums">{brl(plan.price)}</span>
+              </p>
+              <p className="text-[14px] text-violet-text">{plan.tagline}</p>
+              <p className="text-pretty text-[14px] leading-[1.5] text-muted">
+                {catalogPlans[plan.code]?.summary ?? plan.body}
+              </p>
+              <p className="text-[13px] leading-[1.5] text-faint">{planFinder.resultBody}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <Link href={`/catalogo/${plan.code}`} className={buttonClass('primary', 'md')}>
+                  {planFinder.open}
+                </Link>
+                <a
+                  href={whatsappUrl(itemMessage(plan))}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => counts('whatsapp', { origem: 'recomendador', item: plan.code })}
+                  className={buttonClass('secondary', 'md')}
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  {planFinder.whatsapp}
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAnswers([null, null, null])}
+                className="inline-flex min-h-9 items-center self-start rounded-[8px] text-[13px] text-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
+              >
+                {planFinder.reset}
+              </button>
+            </Card>
+          ) : (
+            <div className="rounded-card border border-white/15 bg-surface p-6">
+              <p className="text-[13px] uppercase tracking-[0.08em] text-faint">{planFinder.eyebrow}</p>
+              <p className="mt-2 text-[15px] leading-[1.55] text-muted">
+                Responda as três perguntas ao lado para ver o plano sugerido e o preço do catálogo.
+              </p>
+            </div>
+          )}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
 export function Catalog() {
   const [picked, setPicked] = useStored<string[]>('catalog-list', [])
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const skipFirstWrite = useRef(new URLSearchParams(window.location.search).has('itens'))
   const items = catalog.items
+  const sites = useMemo(() => items.filter((item) => item.kind === 'site'), [items])
   const selected = useMemo(() => items.filter((item) => picked.includes(item.code)), [items, picked])
   const total = selected.reduce((sum, item) => sum + item.price, 0)
   const toggle = (code: string) => setPicked((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
@@ -218,6 +331,37 @@ export function Catalog() {
           </Link>
         </div>
       </PageHeader>
+
+      <section aria-labelledby="intent-title" className="pb-14">
+        <Container size="xl" className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <h2 id="intent-title" className="display text-[30px] sm:text-[40px]">
+              <MorphText text={catalogIntent.title} />
+            </h2>
+            <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalogIntent.body}</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {catalogIntent.rows.map((row) => {
+              const plan = items.find((item) => item.code === row.code)
+              return (
+                <li key={row.code} className="flex">
+                  <Link
+                    href={`/catalogo/${row.code}`}
+                    className="flex w-full flex-col gap-1 rounded-card border border-white/15 bg-surface p-5 transition-colors hover:border-white/25 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
+                  >
+                    <span className="text-[16px] font-medium text-white">{row.need}</span>
+                    <span className="text-pretty text-[14px] leading-[1.45] text-muted">{row.note}</span>
+                    <span className="mt-2 flex items-center justify-between gap-3 text-[13px] text-faint">
+                      <span className="tabular-nums">{row.code}</span>
+                      {plan ? <span className="tabular-nums text-soft">{brl(plan.price)}</span> : null}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </Container>
+      </section>
 
       {catalog.groups.map((group) => {
         const groupItems = items.filter((item) => item.kind === (group.id === 'sites' ? 'site' : 'kit'))
@@ -300,11 +444,62 @@ export function Catalog() {
         </Container>
       </section>
 
+      <PlanFinder />
+
+      <section aria-labelledby="compare-title" className="pb-16">
+        <Container size="xl" className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <h2 id="compare-title" className="display text-[30px] sm:text-[40px]">
+              <MorphText text={catalogCompareTable.title} />
+            </h2>
+            <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalogCompareTable.body}</p>
+            <p className="text-[13px] text-faint sm:hidden">{catalogCompareTable.scroll}</p>
+          </div>
+          <div className="overflow-x-auto rounded-card border border-white/15 bg-surface">
+            <table className="w-full min-w-[760px] border-collapse text-left">
+              <caption className="sr-only">{catalogCompareTable.title}</caption>
+              <thead>
+                <tr className="bg-white/[0.04] text-[12px] uppercase tracking-[0.06em] text-faint">
+                  <th scope="col" className="px-5 py-3 font-medium">
+                    Recurso
+                  </th>
+                  {sites.map((site) => (
+                    <th key={site.code} scope="col" className="px-4 py-3 font-medium">
+                      <Link
+                        href={`/catalogo/${site.code}`}
+                        className="inline-flex min-h-6 items-center rounded-[6px] text-faint transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
+                      >
+                        {site.name}
+                      </Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.08] text-[14px]">
+                {catalogCompare.features.map((feature) => (
+                  <tr key={feature.name}>
+                    <th scope="row" className="px-5 py-3.5 text-left font-normal text-soft">
+                      {feature.name}
+                    </th>
+                    {sites.map((site, i) => (
+                      <td key={site.code} className="px-4 py-3.5 text-muted">
+                        {feature.values[i] ?? '—'}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[13px] leading-relaxed text-faint">{catalogDetail.compareNote}</p>
+        </Container>
+      </section>
+
       <div aria-hidden className={selected.length ? 'h-[calc(10rem+env(safe-area-inset-bottom))]' : 'h-0'} />
 
       <div
         className={cx(
-          'fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0512]/95 backdrop-blur-md transition-transform duration-300',
+          'no-print fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0512]/95 backdrop-blur-md transition-transform duration-300',
           selected.length ? 'translate-y-0' : 'pointer-events-none translate-y-full',
         )}
         role="region"
@@ -340,6 +535,13 @@ export function Catalog() {
               href={whatsappUrl(message(selected))}
               target="_blank"
               rel="noreferrer"
+              onClick={() =>
+                counts('whatsapp', {
+                  origem: 'lista',
+                  itens: selected.length,
+                  combinado: bothKinds(selected),
+                })
+              }
               className={buttonClass('primary', 'md', 'max-sm:px-4 max-sm:text-[14px] sm:h-[52px] sm:px-7 sm:text-[16px]')}
             >
               <MessageCircle className="size-4" aria-hidden />

@@ -405,6 +405,7 @@ export const catalog = {
     title: 'Sua lista',
     empty: 'Toque em “Adicionar à lista” nos itens que te interessam. A lista fica neste dispositivo e vira uma mensagem no WhatsApp.',
     total: 'Total de referência',
+    combo: 'Quero orçar o site e o kit juntos, em uma proposta só.',
     note: 'A lista abre no WhatsApp já escrita, com os itens e os valores. Nada é enviado sem você confirmar.',
     share: 'O endereço desta página guarda os itens marcados: copie o link para reabrir ou enviar a mesma lista.',
     quote: 'Pedir orçamento com esta lista',
@@ -690,8 +691,149 @@ export const catalogDetail = {
   compareScroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
   compareNote:
     'Este comparativo descreve o escopo combinado para cada plano. Nenhum recurso é dado como aprovado antes do orçamento: funcionalidade, quantidade e prazo são confirmados no atendimento.',
+  faqTitle: 'Perguntas deste plano',
+  excludesTitle: 'O que não está incluído',
+  excludes: [
+    'Hospedagem, domínio, manutenção e suporte: ficam no plano mensal, fora do valor do site.',
+    'Ajustes depois dos 30 dias de garantia: no plano mensal, ou em um orçamento de manutenção quando a mudança for de estrutura.',
+    'Páginas ou seções que não estão no escopo deste plano: entram como um novo escopo, combinado antes.',
+    'Criação de marca, produção de fotos e campanhas de anúncios: não fazem parte do plano.',
+  ],
+  validity:
+    'Os valores desta página são os do catálogo, à vista. Escopo e valor são confirmados por escrito no atendimento, antes de qualquer cobrança.',
+  print: 'Imprimir esta proposta',
   notFoundTitle: 'Plano não encontrado',
   notFoundBody: 'Este código não está no catálogo. Veja os seis sites e os quatro kits na página do catálogo.',
+}
+
+/* ---------- Catálogo: por intenção, comparativo e recomendador ----------
+
+  Three ways to choose without reading ten cards: what the site has to
+  solve, the six plans side by side, and a short set of questions. All of
+  them only point to the plans that already exist and their catalog prices
+  — nothing is promised beyond the scope on each plan's page.
+*/
+
+export const catalogIntent = {
+  title: 'Comece pelo que o site precisa resolver',
+  body: 'Cada plano responde a uma necessidade diferente. Se ainda estiver em dúvida, o recomendador abaixo indica por onde começar.',
+  rows: [
+    { need: 'Começar a ter um site, com o essencial', note: 'Uma página, com apresentação, serviços e contato.', code: 'INV-WEB-001' },
+    { need: 'Apresentar a empresa em mais páginas', note: 'Sobre, serviços e contato separados.', code: 'INV-WEB-002' },
+    { need: 'Mostrar portfólio e receber contato por formulário', note: 'Galeria, formulário e SEO inicial.', code: 'INV-WEB-003' },
+    { need: 'Passar confiança e vender melhor', note: 'Depoimentos, formulários personalizados e acabamento.', code: 'INV-WEB-004' },
+    { need: 'Ter um projeto visual mais elaborado', note: 'Seções exclusivas, catálogo visual e animações avançadas.', code: 'INV-WEB-005' },
+    { need: 'Ter o topo da linha, com tudo personalizado', note: 'Projeto visual próprio, catálogo avançado e acabamento superior.', code: 'INV-WEB-006' },
+  ],
+}
+
+export const catalogCompareTable = {
+  title: 'Comparar os seis planos',
+  body: 'O que muda de um plano para o outro, recurso por recurso. Toque no nome do plano para abrir a página dele.',
+  scroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
+}
+
+export const planFinder = {
+  eyebrow: 'Qual plano é o meu?',
+  title: 'Três perguntas para chegar ao plano',
+  body: 'Responda o que o site precisa resolver. A sugestão é o ponto de partida da conversa, não um orçamento fechado.',
+  questions: [
+    {
+      q: 'O que o site precisa fazer?',
+      options: [
+        { label: 'Só existir: apresentar a empresa e o contato', step: 1 },
+        { label: 'Mostrar portfólio, produtos ou um catálogo', step: 2 },
+        { label: 'Vender e atender com mais recursos', step: 3 },
+      ],
+    },
+    {
+      q: 'Quantas páginas o site precisa?',
+      options: [
+        { label: 'Uma página só', step: 1 },
+        { label: 'Algumas seções ou páginas', step: 2 },
+        { label: 'Uma estrutura completa, com página para cada serviço', step: 3 },
+      ],
+    },
+    {
+      q: 'Quanta personalização visual?',
+      options: [
+        { label: 'Seguir o padrão, com a nossa direção', step: 1 },
+        { label: 'Ajustar a identidade da empresa', step: 2 },
+        { label: 'Projeto visual sob medida, com detalhes próprios', step: 3 },
+      ],
+    },
+  ],
+  resultTitle: 'Plano sugerido',
+  resultBody: 'Este é o plano que costuma atender esse conjunto. Escopo e valor são confirmados no atendimento.',
+  open: 'Ver este plano',
+  reset: 'Responder de novo',
+  whatsapp: 'Falar no WhatsApp',
+}
+
+/* The two questions that come up on each plan's own page. Every answer
+   restates something the page already says: the scope of this plan, the
+   one above it, or the guarantee. */
+export const planFaq: Record<string, Array<{ q: string; a: string }>> = {
+  'INV-WEB-001': [
+    {
+      q: 'O Start tem uma página para cada serviço?',
+      a: 'Não: o Start é pensado como uma página, com a apresentação, os serviços e o contato no mesmo lugar. A partir do Essential o site ganha mais seções ou páginas.',
+    },
+    {
+      q: 'Dá para adicionar páginas depois?',
+      a: 'Dá, como um novo escopo combinado no atendimento. Mudança de estrutura não entra nos pequenos ajustes do plano mensal.',
+    },
+  ],
+  'INV-WEB-002': [
+    {
+      q: 'Qual é a diferença do Essential para o Start?',
+      a: 'O Essential separa a apresentação, os serviços e o contato em mais seções ou páginas; o Start concentra tudo em uma página.',
+    },
+    {
+      q: 'O Essential já tem portfólio?',
+      a: 'Não. Galeria ou portfólio entram a partir do Plus.',
+    },
+  ],
+  'INV-WEB-003': [
+    {
+      q: 'O Plus inclui formulário de contato?',
+      a: 'Sim. O Plus inclui formulário de contato, galeria ou portfólio, ligação com as redes sociais e SEO inicial.',
+    },
+    {
+      q: 'O Plus tem catálogo de produtos?',
+      a: 'Não. Catálogo visual e seções exclusivas entram a partir do Pro.',
+    },
+  ],
+  'INV-WEB-004': [
+    {
+      q: 'Por que o Business custa pouco mais que o Plus?',
+      a: 'Por R$ 84,70 a mais, o Business soma depoimentos de clientes, formulários personalizados e mais cuidado com acabamento e experiência de navegação sobre a estrutura do Plus — de propósito.',
+    },
+    {
+      q: 'O Business já tem catálogo visual?',
+      a: 'Não. Catálogo visual, seções exclusivas e integrações adicionais entram no Pro.',
+    },
+  ],
+  'INV-WEB-005': [
+    {
+      q: 'O que o Pro tem que o Business não tem?',
+      a: 'Projeto visual mais elaborado, seções exclusivas, catálogo visual, integrações adicionais e animações avançadas.',
+    },
+    {
+      q: 'O Pro já é o topo da linha?',
+      a: 'Não: o Prime é o topo, com desenvolvimento visual totalmente personalizado.',
+    },
+  ],
+  'INV-WEB-006': [
+    {
+      q: 'O Prime é sob medida?',
+      a: 'É o nível mais personalizado da linha: desenvolvimento visual próprio, catálogo avançado, interações sofisticadas e acabamento superior.',
+    },
+    {
+      q: 'E se eu precisar de algo além do Prime?',
+      a: 'O caminho é um escopo sob medida, definido no atendimento, antes de qualquer cobrança.',
+    },
+  ],
 }
 
 /* The window on the home page that opens the catalog. */

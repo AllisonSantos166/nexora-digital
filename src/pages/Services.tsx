@@ -37,7 +37,7 @@ export function Services() {
         body={services.body}
         aside={
           <div className="relative mx-auto max-w-[520px]">
-            <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/25 blur-2xl" aria-hidden />
+            <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.14] blur-2xl" aria-hidden />
             <BrowserMockup variant="institutional" className="shadow-card" />
           </div>
         }

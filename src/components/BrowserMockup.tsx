@@ -45,7 +45,7 @@ function HeroBlock({ variant }: { variant: PreviewVariant }) {
           ))}
         </div>
       ) : (
-        <span className="absolute -right-6 -top-6 size-24 rounded-full bg-white/20 blur-xl" aria-hidden />
+        <span className="absolute -right-6 -top-6 size-24 rounded-full bg-white/[0.11] blur-xl" aria-hidden />
       )}
     </div>
   )

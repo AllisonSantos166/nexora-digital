@@ -15,7 +15,7 @@ valores reais.
 |---|---|
 | `/` | Hero, "Para quem construímos", "Por que a Inovavexa?", como um projeto acontece, convite final |
 | `/servicos` | Explorador de etapas (hotspots + abas com setas) e princípios de trabalho |
-| `/catalogo` | Seis categorias de site e quatro kits, arte, preço, tabela e lista que vira mensagem no WhatsApp |
+| `/catalogo` | Seis categorias de site e quatro kits, arte, preço, lista que vira mensagem no WhatsApp, guia por intenção, recomendador e comparativo |
 | `/solucoes` | Os dois formatos: site institucional e landing page |
 | `/empresa` | Apresentação do estúdio, valores e linha do tempo do projeto |
 | `/orcamento` | Briefing em três passos (quem, projeto, revisão) com `?segment=` e `?itens=` |
@@ -44,6 +44,15 @@ o link reabre a mesma lista, pode ser copiado pelo botão da barra fixa e o
   style guide saem com `noindex`.
 - `public/sitemap.xml` lista as páginas públicas e `public/robots.txt` aponta
   para ele.
+- `public/llms.txt` é o resumo do site para agentes, e
+  `public/.well-known/ai-catalog.json` (o mesmo arquivo em `ard.json`) é o
+  catálogo ARD que a página declara em `<link rel="ai-catalog">` e que o
+  `robots.txt` aponta em `Agentmap:`. O `postbuild` preserva `.well-known` e
+  não apaga esse diretório.
+- A página de cada plano também imprime: Ctrl+P, ou o botão "Imprimir
+  proposta", gera uma folha branca com o escopo, o que não está incluído, o
+  valor e as perguntas do plano (as regras estão em `src/styles.css`,
+  `@media print`).
 - A origem pública (`https://nexora-digital-topaz.vercel.app`) aparece em
   `src/lib/seo.ts`, `index.html`, `robots.txt` e `sitemap.xml`. Ao mudar para um
   domínio próprio, troque nos quatro.
@@ -90,6 +99,11 @@ destino (CRM, caixa de entrada ou uma tabela D1). Nada é armazenado no servidor
 Salvo em localStorage (chaves `inovavexa:*`, `src/lib/store.ts`): rascunho e
 comprovante do orçamento, comprovante do contato e a lista do catálogo.
 
+O Vercel Analytics conta os eventos do catálogo (`src/lib/analytics.ts`: plano
+aberto, WhatsApp por item, por lista e pelo recomendador). Os scripts entram
+depois do carregamento, e o evento disparado antes fica na fila até eles
+chegarem.
+
 ## Acessibilidade, movimento e peso
 
 Skip link, foco movido para `<main>` na navegação, anéis de foco visíveis, menu
@@ -102,6 +116,17 @@ Os feixes são desenhados em canvas com gradientes reaproveitados, no máximo 30
 quadros por segundo, e a animação para quando a faixa sai da tela. O cabeçalho
 usa fundo sólido em vez de `backdrop-filter`, e as páginas internas carregam sob
 demanda.
+
+O fundo (o campo de filamentos) só começa depois do `load`, e o primeiro quadro
+é montado em pedaços, alguns passos por quadro: enquanto a página carrega, o
+canvas não toma o tempo que ela precisa. Em aparelho lento o laço se espaça
+sozinho para não ocupar a thread principal, e o wordmark do rodapé (WebGL) só
+roda com o rodapé à vista, a 30 quadros por segundo.
+
+O brilho dentro das janelas é uma luz de borda: ficou em menos da metade da
+primeira versão, porque em tela de celular no brilho máximo ela ficava por cima
+do texto. O halo do logo e as manchas de luz das seções foram baixados na mesma
+medida, com a cor da marca intacta.
 
 Nenhuma biblioteca de animação é enviada ao navegador: as revelações usam um
 `IntersectionObserver` e transições CSS (`src/components/Reveal.tsx`), e a

@@ -146,7 +146,7 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-stretch">
           <Reveal className="min-h-[340px]">
             <div className="depth relative flex h-full min-h-[340px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:p-10">
-              <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/20 blur-3xl" aria-hidden />
+              <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
               <div key={active} className="rise-in w-full">
                 <Visual />
               </div>

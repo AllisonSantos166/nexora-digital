@@ -33,8 +33,11 @@ import { cx } from '../lib/cx'
   (one still frame is drawn instead). Phones get fewer filaments.
 */
 
-const MAX_DPR = 1.25
+const MAX_DPR = 1
 const FRAME_MS = 33
+const MAX_FRAME_MS = 66
+const WARM_STEPS = 30
+const WARM_CHUNK = 4
 const REF_AREA = 1440 * 900
 const SAMPLE = 1.6 // curl sampling offset, css px
 
@@ -91,8 +94,8 @@ export interface InfiniteTendrilsProps {
 }
 
 export default function InfiniteTendrils({
-  colors = ['#f472b6', '#a855f7'],
-  density = 880,
+        colors = ['#f472b6', '#a855f7'],
+  density = 720,
   speed = 24,
   trail = 60,
   reach = 150,
@@ -249,11 +252,16 @@ export default function InfiniteTendrils({
 
     // Fill the frame before the first visible paint: 30 simulated steps with
     // no fade, so the field appears already formed instead of growing in.
-    const warm = () => {
-      for (let i = 0; i < 30; i += 1) {
+    // They run a few per frame: 30 steps in one task is a long task on a
+    // slow phone, and totals blocking time while the page is still loading.
+    let warm = WARM_STEPS
+    const warmChunk = () => {
+      const n = Math.min(WARM_CHUNK, warm)
+      for (let i = 0; i < n; i += 1) {
         step(1 / 30)
         paint(0)
       }
+      warm -= n
     }
 
     const build = () => {
@@ -266,21 +274,34 @@ export default function InfiniteTendrils({
       ctx.clearRect(0, 0, w, h)
       palette = live.current.colors.map((c) => parseRGB(c, [168, 85, 247]))
       seed()
-      warm()
+      warm = WARM_STEPS
+      warmChunk()
     }
 
     let raf = 0
     let last = 0
     let running = true
+    let gap = FRAME_MS
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       if (!last) last = now
       const elapsed = now - last
-      if (elapsed < FRAME_MS) return
+      if (elapsed < gap) return
       last = now
-      step(Math.min(0.06, elapsed / 1000))
-      paint()
+      const from = performance.now()
+      if (warm > 0) warmChunk()
+      else {
+        step(Math.min(0.06, elapsed / 1000))
+        paint()
+      }
+      // A frame that costs more than its slot is given a longer slot instead
+      // of the next one landing on top of it, so the loop holds about a
+      // third of the main thread on a phone that struggles, instead of all
+      // of it. On a fast machine `work` is under a millisecond and the
+      // field keeps its 30 fps.
+      const work = performance.now() - from
+      gap = Math.min(MAX_FRAME_MS, Math.max(FRAME_MS, work / 0.38))
     }
 
     const gate = () => {
@@ -306,8 +327,28 @@ export default function InfiniteTendrils({
       ptr.on = false
     }
 
-    build()
-    if (!reduce) gate()
+    // The wallpaper starts once the page has loaded: while the browser is
+    // still fetching, parsing and rendering the first screen, a canvas
+    // stepping 30 times a second takes the time the page needs, and that is
+    // exactly what is measured as Total Blocking Time. The first frame is
+    // still warm, so the field arrives formed, just after the page.
+    const start = () => {
+      build()
+      if (!reduce) gate()
+    }
+    const defer = () => {
+      const idle = window.requestIdleCallback
+      if (idle) idle.call(window, start, { timeout: 1800 })
+      else globalThis.setTimeout(start, 400)
+    }
+    let started = false
+    const begin = () => {
+      if (started) return
+      started = true
+      defer()
+    }
+    if (document.readyState === 'complete') begin()
+    else window.addEventListener('load', begin, { once: true })
     document.addEventListener('visibilitychange', gate)
 
     let resizeRaf = 0
@@ -328,6 +369,7 @@ export default function InfiniteTendrils({
 
     return () => {
       running = false
+      window.removeEventListener('load', begin)
       if (raf) cancelAnimationFrame(raf)
       if (resizeRaf) cancelAnimationFrame(resizeRaf)
       ro.disconnect()

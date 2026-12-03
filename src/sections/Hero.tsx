@@ -56,7 +56,7 @@ export function Hero() {
           </div>
         </div>
         <div className="enter-scale relative mx-auto w-full max-w-[560px]" style={at(0.1)}>
-          <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/30 blur-3xl" aria-hidden />
+          <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.17] blur-3xl" aria-hidden />
           <BrowserMockup className="shadow-card" />
         </div>
       </Container>

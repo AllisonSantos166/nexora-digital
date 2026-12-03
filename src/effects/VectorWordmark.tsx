@@ -632,6 +632,13 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
         let raf = 0
         let last = 0
         let running = true
+        let drawn = 0
+        // The wordmark lives in the footer: until it is scrolled into view it
+        // is not on screen, and a shader drawing it every frame is pure
+        // blocking time while the page loads (Total Blocking Time). It only
+        // runs while visible, and at 30 fps when it is.
+        let visible = false
+        const FRAME_MS = 33
 
         function sync() {
             const L = live.current
@@ -749,17 +756,19 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
         }
 
         const frame = (now: number) => {
+            raf = requestAnimationFrame(frame)
+            if (now - drawn < FRAME_MS) return
+            drawn = now
             const dt = last ? Math.min(0.1, (now - last) / 1000) : 0
             last = now
             sync()
             step(dt)
             writeLabels()
             draw()
-            raf = requestAnimationFrame(frame)
         }
 
         const gate = () => {
-            if (running && !document.hidden) {
+            if (running && visible && !document.hidden) {
                 if (!raf) {
                     last = 0
                     raf = requestAnimationFrame(frame)
@@ -769,6 +778,15 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
                 raf = 0
             }
         }
+
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                visible = entry.isIntersecting
+                gate()
+            },
+            { rootMargin: '160px' },
+        )
+        io.observe(host)
 
         const ro = new ResizeObserver(() => {
             boxDirty = true
@@ -791,6 +809,7 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
             alive = false
             running = false
             if (raf) cancelAnimationFrame(raf)
+            io.disconnect()
             ro.disconnect()
             host.removeEventListener("pointermove", onMove)
             document.removeEventListener("visibilitychange", gate)

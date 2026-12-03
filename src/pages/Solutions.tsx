@@ -27,7 +27,7 @@ export function Solutions() {
         body={solutions.body}
         aside={
           <div className="relative mx-auto w-full max-w-[500px]">
-            <div className="absolute inset-x-[16%] inset-y-[24%] -z-10 rounded-full bg-violet/25 blur-2xl" aria-hidden />
+            <div className="absolute inset-x-[16%] inset-y-[24%] -z-10 rounded-full bg-violet/[0.14] blur-2xl" aria-hidden />
             <BrowserMockup variant="landing" className="shadow-card" />
           </div>
         }
@@ -47,7 +47,7 @@ export function Solutions() {
                   </TextLink>
                 </div>
                 <div className="relative flex items-center justify-center rounded-[24px] bg-[#0d0718] p-5 ring-1 ring-inset ring-white/10 sm:p-8">
-                  <div className="absolute inset-[22%] -z-0 rounded-full bg-violet/20 blur-xl" aria-hidden />
+                  <div className="absolute inset-[22%] -z-0 rounded-full bg-violet/[0.11] blur-xl" aria-hidden />
                   <BrowserMockup variant={preview[s.id]} className="relative w-full max-w-[360px]" />
                 </div>
               </Card>

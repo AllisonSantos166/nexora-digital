@@ -20,6 +20,12 @@ function inlineCss() {
 function clean(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name)
+    // `.well-known` is public by design (the agent catalogue lives there), so
+    // it is the one dot directory that survives the sweep below.
+    if (name === '.well-known') {
+      if (statSync(path).isDirectory()) clean(path)
+      continue
+    }
     if (name.startsWith('.') || name.endsWith('.map')) {
       rmSync(path, { recursive: true, force: true })
       continue

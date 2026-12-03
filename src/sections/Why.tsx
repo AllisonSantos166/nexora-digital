@@ -40,7 +40,7 @@ export function Why() {
                 <div className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-[#2c1250] to-transparent" aria-hidden />
                 <CardText title={prototype.title} body={prototype.body} />
                 <div className="relative mx-auto mt-auto w-[92%] translate-y-[6%]">
-                  <div className="absolute inset-[16%] -z-10 rounded-full bg-violet/40 blur-2xl" aria-hidden />
+                  <div className="absolute inset-[16%] -z-10 rounded-full bg-violet/[0.24] blur-2xl" aria-hidden />
                   <BrowserMockup variant="landing" label="" className="rotate-[-2deg] shadow-card" />
                 </div>
               </Card>

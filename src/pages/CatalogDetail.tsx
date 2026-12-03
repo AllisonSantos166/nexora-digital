@@ -1,14 +1,16 @@
-import { ArrowRight, Check, ChevronLeft, MessageCircle } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, MessageCircle, Minus, Plus, Printer } from 'lucide-react'
+import { useEffect } from 'react'
 
-import { buttonClass } from '../components/Button'
+import { Button, buttonClass } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
 import { CheckList } from '../components/Controls'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Typography'
-import { catalog, catalogCompare, catalogDetail, catalogPlans } from '../content'
+import { catalog, catalogCompare, catalogDetail, catalogPlans, planFaq } from '../content'
 import type { CatalogItem } from '../content'
+import { counts } from '../lib/analytics'
 import { cx } from '../lib/cx'
 import { Link } from '../lib/router'
 import { whatsappUrl } from '../lib/whatsapp'
@@ -46,10 +48,18 @@ function Missing() {
 }
 
 export function CatalogDetail({ slug }: { slug?: string }) {
-  const item = catalog.items.find((i) => i.code === (slug ?? '').trim().toUpperCase())
+  const code = (slug ?? '').trim().toUpperCase()
+  const item = catalog.items.find((i) => i.code === code)
+
+  // One count per plan opened, so the catalog shows which plans people read.
+  useEffect(() => {
+    if (item) counts('plano', { plano: item.code })
+  }, [item])
+
   if (!item) return <Missing />
 
   const plan = catalogPlans[item.code]
+  const faq = planFaq[item.code]
   const sites = catalog.items.filter((i) => i.kind === 'site')
   const index = sites.findIndex((i) => i.code === item.code)
   const next = index >= 0 ? sites[index + 1] : undefined
@@ -63,7 +73,8 @@ export function CatalogDetail({ slug }: { slug?: string }) {
         tone="violet"
         aside={
           <Card tone="steel" className="flex flex-col">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#0b0614]">
+            {/* The art is a preview, not part of the proposal: it is not printed. */}
+            <div className="no-print relative aspect-[4/3] overflow-hidden bg-[#0b0614]">
               <img
                 src={item.photo}
                 alt={item.photoAlt}
@@ -83,16 +94,21 @@ export function CatalogDetail({ slug }: { slug?: string }) {
           </Card>
         }
       >
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="no-print flex flex-wrap items-center gap-3">
           <a
             href={whatsappUrl(message(item))}
             target="_blank"
             rel="noreferrer"
+            onClick={() => counts('whatsapp', { origem: 'plano', item: item.code })}
             className={buttonClass('secondary', 'md')}
           >
             <MessageCircle className="size-4" aria-hidden />
             {catalog.item.cta}
           </a>
+          <Button variant="ghost" size="md" onClick={() => window.print()}>
+            <Printer className="size-4" aria-hidden />
+            {catalogDetail.print}
+          </Button>
           <Link href="/catalogo" className={buttonClass('ghost', 'md')}>
             <ChevronLeft className="size-4" aria-hidden />
             {catalogDetail.back}
@@ -188,6 +204,58 @@ export function CatalogDetail({ slug }: { slug?: string }) {
               </p>
             </Container>
           </section>
+
+          <section aria-labelledby="excludes-title" className="pb-14">
+            <Container size="xl">
+              <Reveal className="flex">
+                <Card className="flex w-full flex-col gap-6 p-6 sm:p-7 lg:flex-row lg:gap-10">
+                  <div className="flex flex-1 flex-col gap-4">
+                    <h2 id="excludes-title" className="text-[19px] font-medium text-white">
+                      {catalogDetail.excludesTitle}
+                    </h2>
+                    <ul className="flex flex-col gap-3">
+                      {catalogDetail.excludes.map((line) => (
+                        <li key={line} className="flex items-start gap-3 text-[15px] leading-[1.5] text-muted">
+                          <Minus className="mt-1 size-4 shrink-0 text-faint" aria-hidden />
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex max-w-[380px] flex-col gap-2 border-t border-white/10 pt-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                    <Eyebrow>{catalogDetail.price}</Eyebrow>
+                    <p className="text-pretty text-[15px] leading-[1.55] text-soft">{catalogDetail.validity}</p>
+                  </div>
+                </Card>
+              </Reveal>
+            </Container>
+          </section>
+
+          {faq && faq.length ? (
+            <section aria-labelledby="plan-faq-title" className="pb-16">
+              <Container size="lg" className="flex flex-col gap-5">
+                <h2 id="plan-faq-title" className="display text-[28px] sm:text-[36px]">
+                  {catalogDetail.faqTitle}
+                </h2>
+                <ul className="border-t border-white/[0.09]">
+                  {faq.map((entry) => (
+                    <li key={entry.q} className="border-b border-white/[0.09]">
+                      <details className="group">
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[17px] font-medium text-white marker:content-none [&::-webkit-details-marker]:hidden">
+                          {entry.q}
+                          <Plus
+                            className="mt-0.5 size-5 shrink-0 text-violet-text transition-transform duration-300 group-open:rotate-45"
+                            aria-hidden
+                          />
+                        </summary>
+                        <p className="max-w-[640px] pb-6 text-pretty text-[15px] leading-[1.6] text-muted">{entry.a}</p>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              </Container>
+            </section>
+          ) : null}
         </>
       ) : null}
 

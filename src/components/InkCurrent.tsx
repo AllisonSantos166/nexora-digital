@@ -69,10 +69,10 @@ export interface InkCurrentProps {
 export function InkCurrent({
   color = '#f472b6',
   tint = '#a855f7',
-  density = 48,
+  density = 44,
   speed = 24,
   trail = 60,
-  hover = 92,
+  hover = 82,
   reach = 112,
   className,
 }: InkCurrentProps) {
@@ -127,8 +127,11 @@ export function InkCurrent({
       // Small windows get a softer pool, or the glow swallows the text.
       const quiet = clamp(Math.min(w, h) / 340, 0.55, 1)
       const R = Math.max(90, Math.min(L.reach * 2.8, Math.min(w, h) * 1.15, 520))
+      // The pool is a rim light, not a lamp: at full strength it sat on top
+      // of the text on a phone at high brightness. 0.7 keeps the glow and
+      // lets the window be read on any screen.
       const power = 1.05 + 0.45 * pool.energy
-      const k = power * gain * quiet
+      const k = power * gain * quiet * 0.7
       const ember: RGB = [
         Math.min(255, core[0] + (255 - core[0]) * 0.45),
         Math.min(255, core[1] + (255 - core[1]) * 0.55),
@@ -137,10 +140,10 @@ export function InkCurrent({
 
       ctx.clearRect(0, 0, w, h)
       ctx.globalCompositeOperation = 'lighter'
-      blob(pool.x - R * 0.38, pool.y - R * 0.32, R * 1.2, 0.12 * k, halo)
-      blob(pool.x, pool.y, R * 0.8, 0.26 * k, halo)
-      blob(pool.x + R * 0.05, pool.y + R * 0.03, R * 0.48, 0.5 * k, core)
-      blob(pool.x + R * 0.07, pool.y + R * 0.05, R * 0.2, 0.12 * k, ember)
+      blob(pool.x - R * 0.38, pool.y - R * 0.32, R * 1.2, 0.08 * k, halo)
+      blob(pool.x, pool.y, R * 0.8, 0.17 * k, halo)
+      blob(pool.x + R * 0.05, pool.y + R * 0.03, R * 0.48, 0.33 * k, core)
+      blob(pool.x + R * 0.07, pool.y + R * 0.05, R * 0.2, 0.08 * k, ember)
       ctx.globalCompositeOperation = 'source-over'
     }
 
