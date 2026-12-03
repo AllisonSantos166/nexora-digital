@@ -1,13 +1,13 @@
 import { Check, Link2, MessageCircle, Plus, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { Button, buttonClass } from '../components/Button'
+import { Button, buttonClass, TextLink } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
 import { MorphText } from '../components/MorphText'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
-import { catalog, cta } from '../content'
+import { catalog, catalogDetail, catalogPlans, cta } from '../content'
 import type { CatalogItem } from '../content'
 import { cx } from '../lib/cx'
 import { Link } from '../lib/router'
@@ -66,6 +66,9 @@ function Toggle({ item, on, onClick }: { item: CatalogItem; on: boolean; onClick
 }
 
 function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onToggle: () => void }) {
+  // The card carries one line; the plan's own page carries the full scope.
+  const plan = catalogPlans[item.code]
+  const href = item.kind === 'site' ? `/catalogo/${item.code}` : null
   return (
     <Card as="article" id={item.code} className="flex scroll-mt-24 flex-col">
       <div className="relative aspect-square overflow-hidden bg-[#0b0614]">
@@ -82,13 +85,24 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
 
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-[19px] font-medium tracking-[-0.01em] text-white">{item.name}</h3>
+          <h3 className="text-[19px] font-medium tracking-[-0.01em] text-white">
+            {href ? (
+              <Link
+                href={href}
+                className="inline-flex min-h-6 items-center rounded-[6px] transition-colors hover:text-violet-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              item.name
+            )}
+          </h3>
           <p className="shrink-0 text-[17px] font-medium text-white">{brl(item.price)}</p>
         </div>
         <p className="text-[12px] tracking-[0.04em] text-faint tabular-nums">{item.code}</p>
         <p className="text-[14px] text-violet-text">{item.tagline}</p>
         {item.unit ? <p className="text-[13px] text-faint">{item.unit}</p> : null}
-        <p className="text-pretty text-[15px] leading-[1.5] text-muted">{item.body}</p>
+        <p className="text-pretty text-[15px] leading-[1.5] text-muted">{plan ? plan.summary : item.body}</p>
         <button
           type="button"
           onClick={onToggle}
@@ -110,6 +124,11 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
           <MessageCircle className="size-3.5" aria-hidden />
           {catalog.item.cta}
         </a>
+        {href ? (
+          <TextLink href={href} tone="muted" className="text-[13px]">
+            {catalogDetail.open}
+          </TextLink>
+        ) : null}
       </div>
     </Card>
   )

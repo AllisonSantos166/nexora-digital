@@ -3,7 +3,7 @@ import type { ComponentType, ReactNode } from 'react'
 
 import { Insights } from './components/Insights'
 import InfiniteTendrils from './effects/InfiniteTendrils'
-import { brand, seo } from './content'
+import { brand, catalog, seo } from './content'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { applyMeta } from './lib/seo'
 import { Home } from './pages/Home'
@@ -16,6 +16,7 @@ const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ sl
   lazy(() => load().then((m) => ({ default: m[name] })))
 const Services = page(() => import('./pages/Services'), 'Services')
 const Catalog = page(() => import('./pages/Catalog'), 'Catalog')
+const CatalogDetail = page(() => import('./pages/CatalogDetail'), 'CatalogDetail')
 const Solutions = page(() => import('./pages/Solutions'), 'Solutions')
 const Company = page(() => import('./pages/Company'), 'Company')
 const Quote = page(() => import('./pages/Quote'), 'Quote')
@@ -36,6 +37,11 @@ const routes: Route[] = [
   { path: '/', title: brand.name, render: () => <Home /> },
   { path: '/servicos', title: 'Serviços', render: () => <Services /> },
   { path: '/catalogo', title: 'Catálogo', render: () => <Catalog /> },
+  {
+    path: '/catalogo/:slug',
+    title: (p) => catalog.items.find((item) => item.code === p.slug.toUpperCase())?.name ?? 'Catálogo',
+    render: (p) => <CatalogDetail slug={p.slug} />,
+  },
   { path: '/solucoes', title: 'Soluções', render: () => <Solutions /> },
   { path: '/empresa', title: 'Empresa', render: () => <Company /> },
   { path: '/orcamento', title: 'Orçamento', render: () => <Quote /> },

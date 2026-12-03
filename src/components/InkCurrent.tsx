@@ -5,17 +5,16 @@ import { useEffect, useRef } from 'react'
 import { cx } from '../lib/cx'
 
 /*
-  INK CURRENT — a restrained version of the fluid look, for the windows: a very
-  low wash of violet ink inside the card that the pointer pushes around while
-  it is over the card, then settles back to the wash when it leaves.
+  INK CURRENT — the lit pool inside a window. A soft pink core with a violet
+  halo sits at the window's lower right, and while the pointer is over the
+  window the pool glides to it and brightens. It is the same idea as the fluid
+  version, drawn as light instead of liquid: nothing moves at rest, so a page
+  full of windows costs no frames.
 
-  WHY IT IS SMALL. A fluid simulation per card is a frame budget per card, and
-  the site can show a dozen windows at once. So the ink is a 2D canvas that
-  only animates while a mouse is actually moving inside that card: the trail
-  is the same fade-and-draw trick as the background, the pointer is the only
-  input, and when the pointer stops the current cools down, the canvas clears
-  and the static wash is painted back once. Idle cost per card is zero, and
-  phones (no hover) only ever get the wash.
+  WHY A CANVAS. The pool is four stacked radial gradients; on a canvas that is
+  one clear plus four fills per frame, and the frame only runs while the pool
+  is actually travelling. In CSS it would be four blurred layers per window,
+  which is a compositing pass per layer whether or not anything changes.
 
   It sits at -z-10 inside the card's own stacking context: above the card's
   background, below its text, and it never takes a click (`pointer-events-none`).
@@ -38,33 +37,38 @@ function parseRGB(input: string | undefined, fallback: RGB): RGB {
   }
   const m = s.match(/^rgba?\(([^)]+)\)$/)
   if (m) {
-    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number)
+    const p = m[1]
+      .split(/[\s,/]+/)
+      .filter(Boolean)
+      .map(Number)
     if (p.length >= 3 && p.slice(0, 3).every(Number.isFinite)) return [p[0], p[1], p[2]]
   }
   return fallback
 }
 
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
+
 export interface InkCurrentProps {
-  /** The ink itself: dark violet, so the wash stays under the text. */
+  /** The lit centre of the pool. */
   color?: string
-  /** The lit side of the current, used where the pointer pushes hardest. */
+  /** The violet that spreads around the core. */
   tint?: string
-  /** How much ink is pushed per move, 0..100. */
+  /** Overall strength of the pool, 0..100. */
   density?: number
-  /** Drift of the current under the pointer, 0..100. */
+  /** How quickly the pool travels to the pointer, 0..100. */
   speed?: number
-  /** How long the trail holds, 0..100. */
+  /** How long the travel is stretched out, 0..100. */
   trail?: number
-  /** Strength at the pointer, 0..100. */
+  /** Strength while the pointer is over the window, 0..100. */
   hover?: number
-  /** Radius of the pointer's push, in css px. */
+  /** Radius of the pool, in css px (it grows with the window). */
   reach?: number
   className?: string
 }
 
 export function InkCurrent({
-  color = '#2d003c',
-  tint = '#7c3aed',
+  color = '#f472b6',
+  tint = '#a855f7',
   density = 48,
   speed = 24,
   trail = 60,
@@ -93,27 +97,99 @@ export function InkCurrent({
 
     let w = 1
     let h = 1
-    let ink: RGB = [45, 0, 60]
-    let light: RGB = [124, 58, 237]
+    let core: RGB = [244, 114, 182]
+    let halo: RGB = [168, 85, 247]
+
+    // The pool: where it is, where it is headed, and how lit it is (0 rest, 1
+    // pointer over it).
+    const pool = { x: 0, y: 0, tx: 0, ty: 0, energy: 0 }
+    let raf = 0
+    let last = 0
+    let active = false
+
+    const anchor = () => ({ x: w * 0.78, y: h * 0.68 })
 
     const blob = (x: number, y: number, radius: number, alpha: number, c: RGB) => {
       if (radius <= 0 || alpha <= 0.001) return
       const g = ctx.createRadialGradient(x, y, 0, x, y, radius)
       g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${alpha})`)
-      g.addColorStop(0.5, `rgba(${c[0]},${c[1]},${c[2]},${alpha * 0.45})`)
+      g.addColorStop(0.25, `rgba(${c[0]},${c[1]},${c[2]},${alpha * 0.82})`)
+      g.addColorStop(0.55, `rgba(${c[0]},${c[1]},${c[2]},${alpha * 0.42})`)
+      g.addColorStop(0.8, `rgba(${c[0]},${c[1]},${c[2]},${alpha * 0.14})`)
       g.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`)
       ctx.fillStyle = g
       ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2)
     }
 
-    // The resting state: two soft pools of ink, low enough to read as light on
-    // the surface rather than as a picture.
-    const wash = () => {
+    const paint = () => {
+      const L = live.current
+      const gain = clamp(L.density, 0, 100) / 55
+      // Small windows get a softer pool, or the glow swallows the text.
+      const quiet = clamp(Math.min(w, h) / 340, 0.55, 1)
+      const R = Math.max(90, Math.min(L.reach * 2.8, Math.min(w, h) * 1.15, 520))
+      const power = 1.05 + 0.45 * pool.energy
+      const k = power * gain * quiet
+      const ember: RGB = [
+        Math.min(255, core[0] + (255 - core[0]) * 0.45),
+        Math.min(255, core[1] + (255 - core[1]) * 0.55),
+        Math.min(255, core[2] + (255 - core[2]) * 0.4),
+      ]
+
+      ctx.clearRect(0, 0, w, h)
       ctx.globalCompositeOperation = 'lighter'
-      const scale = Math.min(w, h)
-      blob(w * 0.12, h * 0.95, scale * 0.95, 0.1, ink)
-      blob(w * 0.9, h * 0.08, scale * 0.8, 0.07, light)
+      blob(pool.x - R * 0.38, pool.y - R * 0.32, R * 1.2, 0.12 * k, halo)
+      blob(pool.x, pool.y, R * 0.8, 0.26 * k, halo)
+      blob(pool.x + R * 0.05, pool.y + R * 0.03, R * 0.48, 0.5 * k, core)
+      blob(pool.x + R * 0.07, pool.y + R * 0.05, R * 0.2, 0.12 * k, ember)
       ctx.globalCompositeOperation = 'source-over'
+    }
+
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf)
+      raf = 0
+    }
+
+    const frame = (now: number) => {
+      raf = 0
+      if (!last) last = now
+      const elapsed = now - last
+      if (elapsed < FRAME_MS) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      const dt = clamp(elapsed / 1000, 0.001, 0.1)
+      last = now
+      const L = live.current
+      const rate = (1.2 + clamp(L.speed, 0, 100) * 0.16) / (0.55 + clamp(L.trail, 0, 100) / 70)
+      const t = 1 - Math.exp(-dt * rate)
+      const target = active ? Math.max(0.35, clamp(L.hover, 0, 100) / 100) : 0
+
+      pool.x += (pool.tx - pool.x) * t
+      pool.y += (pool.ty - pool.y) * t
+      pool.energy += (target - pool.energy) * t
+      paint()
+
+      const settled =
+        Math.abs(pool.tx - pool.x) < 0.4 &&
+        Math.abs(pool.ty - pool.y) < 0.4 &&
+        Math.abs(target - pool.energy) < 0.004
+      if (settled) {
+        last = 0
+        return
+      }
+      raf = requestAnimationFrame(frame)
+    }
+
+    const run = () => {
+      if (raf || reduce) return
+      last = 0
+      raf = requestAnimationFrame(frame)
+    }
+
+    const toAnchor = () => {
+      const a = anchor()
+      pool.tx = a.x
+      pool.ty = a.y
     }
 
     const resize = () => {
@@ -123,81 +199,56 @@ export function InkCurrent({
       el.width = Math.round(w * dpr)
       el.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.clearRect(0, 0, w, h)
-      ink = parseRGB(live.current.color, [45, 0, 60])
-      light = parseRGB(live.current.tint, [124, 58, 237])
-      wash()
+      core = parseRGB(live.current.color, [244, 114, 182])
+      halo = parseRGB(live.current.tint, [168, 85, 247])
+      if (!active) {
+        toAnchor()
+        pool.x = pool.tx
+        pool.y = pool.ty
+        pool.energy = 0
+      }
+      paint()
     }
 
-    const ptr = { x: 0, y: 0 }
-    let heat = 0
-    let raf = 0
-    let last = 0
-
-    const stop = () => {
-      if (raf) cancelAnimationFrame(raf)
-      raf = 0
-    }
-
-    const frame = (now: number) => {
-      if (!last) last = now
-      const elapsed = now - last
-      if (elapsed < FRAME_MS) {
-        raf = requestAnimationFrame(frame)
-        return
-      }
-      const dt = Math.min(0.06, elapsed / 1000)
-      last = now
-      const L = live.current
-      // Heat decays on its own, so a pointer resting still lets the ink settle
-      // instead of burning a hole in the card.
-      heat = Math.max(0, heat - dt * (0.9 + (100 - Math.min(100, L.speed)) * 0.012))
-
-      const fade = 0.03 + (1 - Math.max(0, Math.min(100, L.trail)) / 100) * 0.11
-      ctx.globalCompositeOperation = 'destination-out'
-      ctx.fillStyle = `rgba(0,0,0,${Math.min(0.6, fade * Math.min(2, dt * 30))})`
-      ctx.fillRect(0, 0, w, h)
-
-      if (heat > 0.02) {
-        ctx.globalCompositeOperation = 'lighter'
-        const radius = Math.max(24, L.reach) * (0.55 + 0.45 * heat)
-        const strength = (Math.min(100, L.hover) / 100) * 0.16 * heat
-        const wobble = Math.sin(now * 0.0016) * Math.min(28, L.reach * 0.25)
-        const drift = Math.cos(now * 0.0011) * Math.min(20, L.reach * 0.18)
-        blob(ptr.x + wobble, ptr.y - drift, radius, strength, light)
-        blob(ptr.x - wobble * 0.6, ptr.y + drift, radius * 0.8, strength * 0.75, ink)
-        raf = requestAnimationFrame(frame)
-        return
-      }
-
-      // Cooled down: back to the resting wash, and the loop ends here.
-      stop()
-      ctx.clearRect(0, 0, w, h)
-      wash()
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      active = true
+      const r = el.getBoundingClientRect()
+      pool.tx = e.clientX - r.left
+      pool.ty = e.clientY - r.top
+      run()
     }
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
       const r = el.getBoundingClientRect()
-      ptr.x = e.clientX - r.left
-      ptr.y = e.clientY - r.top
-      const L = live.current
-      heat = Math.min(1.6, heat + (Math.min(100, L.density) / 100) * 0.35)
-      if (!raf) {
-        last = 0
-        raf = requestAnimationFrame(frame)
-      }
+      active = true
+      pool.tx = e.clientX - r.left
+      pool.ty = e.clientY - r.top
+      run()
+    }
+
+    const onLeave = () => {
+      active = false
+      toAnchor()
+      run()
     }
 
     resize()
     const ro = new ResizeObserver(resize)
     ro.observe(el)
-    if (livePointer) host.addEventListener('pointermove', onMove, { passive: true })
+    if (livePointer) {
+      host.addEventListener('pointerenter', onEnter, { passive: true })
+      host.addEventListener('pointermove', onMove, { passive: true })
+      host.addEventListener('pointerleave', onLeave, { passive: true })
+    }
 
     return () => {
       stop()
       ro.disconnect()
+      host.removeEventListener('pointerenter', onEnter)
       host.removeEventListener('pointermove', onMove)
+      host.removeEventListener('pointerleave', onLeave)
     }
   }, [])
 

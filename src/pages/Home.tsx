@@ -1,4 +1,5 @@
 import { Audiences } from '../sections/Audiences'
+import { CatalogCallout } from '../sections/CatalogCallout'
 import { Faq } from '../sections/Faq'
 import { Hero } from '../sections/Hero'
 import { Milestones } from '../sections/Milestones'
@@ -10,6 +11,7 @@ export function Home() {
     <>
       <Hero />
       <Audiences />
+      <CatalogCallout />
       <Why />
       <Milestones />
       <Faq />

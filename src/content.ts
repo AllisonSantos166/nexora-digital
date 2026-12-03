@@ -45,6 +45,7 @@ export const seo: Record<string, string> = {
   '/': 'Inovavexa Studio é uma empresa de sites e soluções digitais: sites institucionais, landing pages e catálogos digitais, com conteúdo, identidade e materiais personalizados.',
   '/servicos': 'Do conteúdo ao site no ar: estrutura, design e desenvolvimento em código próprio, com cada tela aprovada antes de virar site.',
   '/catalogo': 'Seis categorias de site e quatro kits personalizados, com preço à vista. Monte a sua lista e envie tudo pelo WhatsApp.',
+  '/catalogo/:slug': 'O que está incluído em cada categoria de site, o que muda no plano seguinte e o comparativo dos seis planos.',
   '/solucoes': 'Site institucional, landing page ou catálogo digital: três formatos de presença digital, com conteúdo, design e código próprios.',
   '/empresa': 'Uma empresa que resolve a presença digital do seu negócio, com foco em sites: conteúdo, identidade e materiais personalizados.',
   '/orcamento': 'Conte o que você precisa em três passos e receba os próximos passos pelo WhatsApp em até um dia útil, ou por e-mail em até dois dias úteis.',
@@ -519,6 +520,188 @@ export const catalog = {
       unit: 'Kit com 5 conjuntos · camiseta Dry-Fit + boné',
     },
   ] as CatalogItem[],
+}
+
+/* ---------- Catálogo: a ficha de cada site ----------
+
+  The catalog card carries one line; the plan's own page carries the rest: who
+  it is for, what is included, what changes on the next tier and how the six
+  compare side by side. This is the studio's first proposal of scope: the
+  prices are the catalog prices, and the features are confirmed at the WhatsApp
+  before any charge.
+*/
+
+export type CatalogPlan = {
+  /** One line for the card in the catalog. */
+  summary: string
+  /** Who the plan is for, in one sentence. */
+  forWho: string
+  /** What the plan is meant to achieve. */
+  objective: string
+  /** What is included, item by item. */
+  includes: string[]
+  /** What the customer gains by moving up one tier. */
+  upgrade: string
+}
+
+export const catalogPlans: Record<string, CatalogPlan> = {
+  'INV-WEB-001': {
+    summary: 'A porta de entrada: site essencial, de uma página, para começar na internet sem grande investimento.',
+    forWho: 'Pequenos negócios e profissionais que querem começar a ter presença na internet sem um grande investimento.',
+    objective: 'Entregar um site bonito, funcional e acessível, que permita ao cliente apresentar o seu negócio na internet.',
+    includes: [
+      'Site institucional simples, preferencialmente de uma página',
+      'Apresentação da empresa e dos serviços',
+      'Informações de contato',
+      'Botão de WhatsApp',
+      'Design responsivo para celulares e computadores',
+      'Identidade visual básica e organização profissional',
+    ],
+    upgrade:
+      'No Essential o site ganha várias seções ou páginas: sobre a empresa, serviços e contato separados, com melhor organização de conteúdo e imagens.',
+  },
+  'INV-WEB-002': {
+    summary: 'Site essencial ampliado, com mais seções e páginas para apresentar melhor a empresa.',
+    forWho: 'Empresas que precisam apresentar melhor os seus serviços e oferecer mais informação aos visitantes.',
+    objective: 'Proporcionar uma apresentação empresarial mais completa, permitindo que o visitante conheça melhor a empresa.',
+    includes: [
+      'Site institucional com várias seções ou páginas',
+      'Página inicial personalizada',
+      'Página sobre a empresa',
+      'Apresentação dos serviços',
+      'Página ou seção de contato',
+      'Integração com WhatsApp',
+      'Design responsivo',
+      'Melhor organização de conteúdo e imagens',
+    ],
+    upgrade:
+      'No Plus entram galeria ou portfólio, formulário de contato, ligação às redes sociais, SEO inicial e animações moderadas.',
+  },
+  'INV-WEB-003': {
+    summary: 'Site profissional, com portfólio e mais recursos para apresentar produtos e diferenciais.',
+    forWho: 'Empresas que querem uma presença digital mais elaborada, com maior destaque para produtos, serviços e diferenciais.',
+    objective: 'Construir uma presença digital mais atrativa, completa e preparada para apresentar os diferenciais da empresa.',
+    includes: [
+      'Site institucional com estrutura ampliada',
+      'Páginas personalizadas',
+      'Galeria de imagens ou portfólio',
+      'Apresentação detalhada dos serviços',
+      'Formulário de contato',
+      'Integração com WhatsApp e redes sociais',
+      'Elementos visuais personalizados',
+      'SEO inicial',
+      'Animações e efeitos visuais moderados',
+    ],
+    upgrade:
+      'No Business a estrutura fica mais completa: depoimentos de clientes, formulários personalizados e mais cuidado com acabamento e experiência de navegação.',
+  },
+  'INV-WEB-004': {
+    summary: 'Site empresarial completo: o carro-chefe, com estrutura, conteúdo e acabamento equilibrados.',
+    forWho: 'Empresas que querem transmitir profissionalismo, fortalecer a marca e apresentar os serviços de forma completa.',
+    objective:
+      'Entregar uma solução empresarial equilibrada, com boa variedade de recursos, apresentação profissional e excelente custo-benefício.',
+    includes: [
+      'Site institucional personalizado',
+      'Estrutura de páginas mais completa',
+      'Página inicial com apresentação estratégica',
+      'Páginas de serviços e soluções',
+      'Galeria ou portfólio de projetos',
+      'Depoimentos de clientes',
+      'Formulários de contato personalizados',
+      'Integração com WhatsApp e redes sociais',
+      'Animações e recursos visuais aprimorados',
+      'Otimização inicial para mecanismos de busca',
+      'Maior cuidado com acabamento e experiência de navegação',
+    ],
+    upgrade:
+      'No Pro entram projeto visual mais elaborado, seções exclusivas, catálogo visual, integrações adicionais e animações avançadas.',
+  },
+  'INV-WEB-005': {
+    summary: 'Site avançado, com projeto visual mais elaborado e mais recursos de apresentação.',
+    forWho: 'Empresas que querem uma presença digital diferenciada, com mais personalização, recursos e profundidade de apresentação.',
+    objective:
+      'Oferecer uma experiência digital mais sofisticada, com recursos adicionais e maior liberdade de apresentação.',
+    includes: [
+      'Projeto visual mais elaborado e personalizado',
+      'Estrutura ampliada de páginas',
+      'Seções exclusivas para produtos e serviços',
+      'Portfólio ou catálogo visual',
+      'Formulários e integrações adicionais',
+      'Animações e interações avançadas',
+      'Maior refinamento da experiência do usuário',
+      'SEO inicial ampliado',
+      'Mais possibilidades de personalização de layout',
+    ],
+    upgrade:
+      'No Prime o desenvolvimento visual é totalmente personalizado, com layouts diferenciados, catálogo avançado, interações sofisticadas e atenção especial aos detalhes.',
+  },
+  'INV-WEB-006': {
+    summary: 'Solução premium: projeto visual personalizado, catálogo avançado e acabamento superior.',
+    forWho:
+      'Empresas que querem um projeto digital com alto nível de personalização, apresentação visual e recursos.',
+    objective:
+      'Proporcionar uma presença digital premium, com projeto visual diferenciado e maior capacidade de atender às necessidades específicas da empresa.',
+    includes: [
+      'Desenvolvimento visual altamente personalizado',
+      'Estrutura ampla de páginas e conteúdos',
+      'Seções exclusivas e layouts diferenciados',
+      'Catálogo ou portfólio avançado',
+      'Integrações adicionais conforme a necessidade',
+      'Animações e interações sofisticadas',
+      'Experiência de navegação refinada',
+      'Otimização de desempenho e SEO inicial',
+      'Maior liberdade de personalização',
+      'Atenção especial aos detalhes e acabamento',
+    ],
+    upgrade:
+      'O Prime é o topo da linha. Para ir além dele, o caminho é um escopo sob medida, definido no atendimento.',
+  },
+}
+
+/* The six site plans, feature by feature. Values follow the order of the
+   site items in `catalog.items`. */
+export const catalogCompare = {
+  features: [
+    { name: 'Site responsivo', values: ['✓', '✓', '✓', '✓', '✓', '✓'] },
+    { name: 'Estrutura de páginas ampliada', values: ['—', '✓', '✓', '✓', '✓', '✓'] },
+    { name: 'Portfólio ou galeria', values: ['—', '—', '✓', '✓', '✓', '✓'] },
+    { name: 'Formulários', values: ['Básico', 'Básico', '✓', '✓', 'Avançado', 'Avançado'] },
+    { name: 'Personalização visual', values: ['Básica', 'Básica', 'Média', 'Alta', 'Alta', 'Premium'] },
+    { name: 'Animações', values: ['Básicas', 'Básicas', 'Moderadas', 'Aprimoradas', 'Avançadas', 'Avançadas'] },
+    { name: 'Integrações adicionais', values: ['—', '—', 'Básicas', 'Intermediárias', 'Ampliadas', 'Ampliadas'] },
+  ],
+}
+
+/* The labels on a plan's own page. */
+export const catalogDetail = {
+  back: 'Voltar ao catálogo',
+  all: 'Ver o catálogo completo',
+  price: 'Valor à vista',
+  forWho: 'Para quem é',
+  objective: 'Objetivo do plano',
+  includes: 'O que está incluído',
+  upgrade: 'O que muda no próximo nível',
+  next: 'Próximo plano',
+  open: 'Ver o que está incluído',
+  openNext: 'Ver este plano',
+  compareTitle: 'Comparativo dos seis sites',
+  compareBody:
+    'O que muda de um plano para o outro, recurso por recurso. O preço sobe pouco entre Plus e Business de propósito: por R$ 84,70 a mais, o Business entrega uma solução empresarial consideravelmente mais completa.',
+  compareScroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
+  compareNote:
+    'Este comparativo descreve o escopo combinado para cada plano. Nenhum recurso é dado como aprovado antes do orçamento: funcionalidade, quantidade e prazo são confirmados no atendimento.',
+  notFoundTitle: 'Plano não encontrado',
+  notFoundBody: 'Este código não está no catálogo. Veja os seis sites e os quatro kits na página do catálogo.',
+}
+
+/* The window on the home page that opens the catalog. */
+export const catalogCallout = {
+  eyebrow: 'Catálogo',
+  title: 'Conheça nossos produtos',
+  body: 'Seis categorias de site e quatro kits personalizados. Cada categoria tem a sua própria página, com o que está incluído e o que muda no plano seguinte.',
+  button: 'Ver o catálogo completo',
+  href: '/catalogo',
+  note: 'Preço à vista, sem loja e sem carrinho: a lista vira uma mensagem pronta no WhatsApp.',
 }
 
 /* ---------- Empresa ---------- */
