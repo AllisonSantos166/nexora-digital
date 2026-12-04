@@ -24,7 +24,7 @@
       "displayName": "Catálogo da Inovavexa Studio",
       "type": "text/html",
       "url": "https://nexora-digital-topaz.vercel.app/catalogo",
-      "description": "Seis categorias de site e quatro kits personalizados, com código, quantidade e preço à vista, o que está incluído em cada plano e o comparativo dos seis.",
+      "description": "Seis categorias de site e quatro kits personalizados, com código, quantidade e valor de referência, o que está incluído em cada plano, o comparativo dos seis e a simulação de orçamento pelo WhatsApp.",
       "tags": [
         "catalogo",
         "precos",
