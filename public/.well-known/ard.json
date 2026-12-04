@@ -1,5 +1,4 @@
 {
-  "@context": "https://agenticresourcediscovery.org/context/v1",
   "specVersion": "1.0",
   "entries": [
     {
@@ -8,7 +7,12 @@
       "type": "text/html",
       "url": "https://nexora-digital-topaz.vercel.app/",
       "description": "Site do estúdio de criação de sites: o que ele faz, para quem, como um projeto acontece e o que cada plano do catálogo inclui.",
-      "tags": ["site", "criacao-de-sites", "landing-page", "catalogo-digital"],
+      "tags": [
+        "site",
+        "criacao-de-sites",
+        "landing-page",
+        "catalogo-digital"
+      ],
       "representativeQueries": [
         "quem faz site institucional para uma pequena empresa",
         "como funciona um projeto de site do conteúdo ao código",
@@ -21,7 +25,12 @@
       "type": "text/html",
       "url": "https://nexora-digital-topaz.vercel.app/catalogo",
       "description": "Seis categorias de site e quatro kits personalizados, com código, quantidade e preço à vista, o que está incluído em cada plano e o comparativo dos seis.",
-      "tags": ["catalogo", "precos", "planos-de-site", "kits"],
+      "tags": [
+        "catalogo",
+        "precos",
+        "planos-de-site",
+        "kits"
+      ],
       "representativeQueries": [
         "quais planos de site existem e quanto custa cada um",
         "quanto custa um kit de mousepad personalizado com a logo",
@@ -34,7 +43,11 @@
       "type": "text/html",
       "url": "https://nexora-digital-topaz.vercel.app/orcamento",
       "description": "Briefing em três passos sobre a empresa, o projeto e a revisão; o resumo vai pronto para o WhatsApp, sem enviar nada a um servidor.",
-      "tags": ["orcamento", "briefing", "contato"],
+      "tags": [
+        "orcamento",
+        "briefing",
+        "contato"
+      ],
       "representativeQueries": [
         "como pedir um orçamento de site para a minha empresa",
         "o que preciso enviar para começar um site",

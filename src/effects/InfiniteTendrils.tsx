@@ -98,7 +98,7 @@ export default function InfiniteTendrils({
   density = 720,
   speed = 24,
   trail = 60,
-  reach = 150,
+  reach = 170,
   opacity = 1,
   className,
   style,
@@ -170,6 +170,25 @@ export default function InfiniteTendrils({
     // frame and a tab switch cannot leave a stale push behind.
     const ptr = { x: -1e4, y: -1e4, on: false }
 
+    // The box is measured when the canvas is built and when the page scrolls,
+    // never inside a mouse move: reading it there makes the browser flush
+    // layout mid-gesture (Lighthouse's forced reflow).
+    const box = { left: 0, top: 0 }
+    const measure = () => {
+      const r = el.getBoundingClientRect()
+      box.left = r.left
+      box.top = r.top
+    }
+    let scrollRaf = 0
+    const onScroll = () => {
+      if (scrollRaf) return
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0
+        measure()
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
     let clock = 0
     const step = (dt: number) => {
       clock += dt
@@ -193,11 +212,11 @@ export default function InfiniteTendrils({
           const d2 = ox * ox + oy * oy
           if (d2 < reachSq && d2 > 0.01) {
             const d = Math.sqrt(d2)
-            const push = (1 - d / Math.max(1, L.reach)) * velocity * 1.8
+            const push = (1 - d / Math.max(1, L.reach)) * velocity * 3.2
             // A quarter turn (so the filament is carried around the pointer)
             // plus a little outward drift, which opens a gap under the cursor.
-            vx += (-oy / d) * push + (ox / d) * push * 0.35
-            vy += (ox / d) * push + (oy / d) * push * 0.35
+            vx += (-oy / d) * push + (ox / d) * push * 0.5
+            vy += (ox / d) * push + (oy / d) * push * 0.5
           }
         }
 
@@ -266,16 +285,50 @@ export default function InfiniteTendrils({
 
     const build = () => {
       const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1)
-      w = Math.max(1, el.clientWidth)
-      h = Math.max(1, el.clientHeight)
+      const nextW = Math.max(1, el.clientWidth)
+      const nextH = Math.max(1, el.clientHeight)
+      const had = strands.length > 0 && w > 1 && h > 1
+      // A viewport that changes while the visitor scrolls — a phone's address
+      // bar, a rotation — used to reseed the whole field, so the background
+      // visibly jumped and came back. The frame is carried over and scaled
+      // instead; only the first build seeds.
+      let carried: HTMLCanvasElement | null = null
+      if (had && (Math.round(w * dpr) !== el.width || Math.round(h * dpr) !== el.height)) {
+        carried = document.createElement('canvas')
+        carried.width = el.width
+        carried.height = el.height
+        carried.getContext('2d')?.drawImage(el, 0, 0)
+      }
+      const oldW = w
+      const oldH = h
+      w = nextW
+      h = nextH
       el.width = Math.round(w * dpr)
       el.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
       palette = live.current.colors.map((c) => parseRGB(c, [168, 85, 247]))
-      seed()
-      warm = WARM_STEPS
-      warmChunk()
+      measure()
+      if (!had) {
+        seed()
+        warm = WARM_STEPS
+        warmChunk()
+        return
+      }
+      if (carried) {
+        // Device pixels, drawn before the css transform is used again.
+        ctx.save()
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.drawImage(carried, 0, 0, carried.width, carried.height, 0, 0, el.width, el.height)
+        ctx.restore()
+      }
+      for (let i = 0; i < strands.length; i += 1) {
+        const s = strands[i]
+        s.x *= w / oldW
+        s.y *= h / oldH
+        s.px = s.x
+        s.py = s.y
+      }
     }
 
     let raf = 0
@@ -318,9 +371,8 @@ export default function InfiniteTendrils({
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
-      const r = el.getBoundingClientRect()
-      ptr.x = e.clientX - r.left
-      ptr.y = e.clientY - r.top
+      ptr.x = e.clientX - box.left
+      ptr.y = e.clientY - box.top
       ptr.on = true
     }
     const onLeave = () => {
@@ -372,8 +424,10 @@ export default function InfiniteTendrils({
       window.removeEventListener('load', begin)
       if (raf) cancelAnimationFrame(raf)
       if (resizeRaf) cancelAnimationFrame(resizeRaf)
+      if (scrollRaf) cancelAnimationFrame(scrollRaf)
       ro.disconnect()
       document.removeEventListener('visibilitychange', gate)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerleave', onLeave)
       window.removeEventListener('blur', onLeave)

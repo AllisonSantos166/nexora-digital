@@ -615,18 +615,56 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
             }
         }
 
+        // The box is measured on the browser's own schedule, not inside a
+        // mouse move: reading it there makes the page flush layout mid-gesture,
+        // which is Lighthouse's forced reflow. The move only subtracts two
+        // numbers from what the last measurement left here.
+        const box = { left: 0, top: 0, width: 0, height: 0 }
+        const measure = () => {
+            const r = host!.getBoundingClientRect()
+            box.left = r.left
+            box.top = r.top
+            box.width = r.width
+            box.height = r.height
+        }
+        measure()
+
+        // A touch screen has no hover: there the wordmark only ever sweeps by
+        // itself, because a tap used to pin it under the finger — hasPointer
+        // stayed true after the pointer was gone.
+        const hoverable =
+            typeof window.matchMedia === "function"
+                ? window.matchMedia("(hover: hover) and (pointer: fine)").matches
+                : false
+
         const onMove = (e: PointerEvent) => {
             hasPointer = true
-            // A FRACTION of the rect, not a measurement: clientX and the rect
-            // are in the same zoomed space, so the zoom divides out. This is
-            // the one place getBoundingClientRect is the right tool — every
-            // size the shader reads still comes from offsetWidth (rule G).
-            const r = host!.getBoundingClientRect()
-            if (r.width <= 0 || r.height <= 0) return
-            target.x = (e.clientX - r.left) / r.width
-            target.y = 1 - (e.clientY - r.top) / r.height
+            // A FRACTION of the box, not a measurement: clientX and the rect
+            // are in the same zoomed space, so the zoom divides out.
+            if (box.width <= 0 || box.height <= 0) return
+            target.x = (e.clientX - box.left) / box.width
+            target.y = 1 - (e.clientY - box.top) / box.height
         }
-        host.addEventListener("pointermove", onMove)
+        // Leaving hands the wordmark back to its own sweep, instead of leaving
+        // it parked where the cursor stopped.
+        const onLeave = () => {
+            hasPointer = false
+            sweepClock = 0
+        }
+        let scrollRaf = 0
+        const onScroll = () => {
+            if (scrollRaf) return
+            scrollRaf = requestAnimationFrame(() => {
+                scrollRaf = 0
+                measure()
+            })
+        }
+        if (hoverable) {
+            host.addEventListener("pointermove", onMove)
+            host.addEventListener("pointerleave", onLeave)
+            host.addEventListener("pointercancel", onLeave)
+            window.addEventListener("scroll", onScroll, { passive: true })
+        }
 
         // --- loop ---------------------------------------------------------
         let raf = 0
@@ -811,7 +849,11 @@ function __OriginkitBase_VectorWordmark(props: VectorWordmarkProps) {
             if (raf) cancelAnimationFrame(raf)
             io.disconnect()
             ro.disconnect()
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
             host.removeEventListener("pointermove", onMove)
+            host.removeEventListener("pointerleave", onLeave)
+            host.removeEventListener("pointercancel", onLeave)
+            window.removeEventListener("scroll", onScroll)
             document.removeEventListener("visibilitychange", gate)
             // Never loseContext(): getContext returns the same context per
             // canvas, so StrictMode's mount -> cleanup -> mount would reuse a

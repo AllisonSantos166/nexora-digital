@@ -395,6 +395,81 @@
   }
 }
 
+/*
+  The printed proposal is its own document: every section written out, the
+  answers open and the comparison never cut by the edge of a screen.
+*/
+@media print {
+  .proposal {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .proposal .proposal-eyebrow {
+    margin: 0 0 2mm;
+    font-size: 8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555 !important;
+  }
+  .proposal h1 {
+    margin: 0 0 2mm;
+    font-size: 24pt;
+    letter-spacing: -0.01em;
+  }
+  .proposal .proposal-lead {
+    margin: 0 0 6mm;
+    font-size: 11pt;
+  }
+  .proposal h2 {
+    margin: 7mm 0 2mm;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+  .proposal p,
+  .proposal li,
+  .proposal dd {
+    font-size: 10.5pt;
+  }
+  .proposal ul {
+    margin: 0;
+    padding-left: 6mm;
+    list-style: disc;
+  }
+  .proposal li {
+    margin: 0 0 1.5mm;
+  }
+  .proposal table {
+    width: 100%;
+    margin-top: 3mm;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 8pt;
+  }
+  .proposal th,
+  .proposal td {
+    border: 1px solid #bbb;
+    padding: 1.6mm;
+    text-align: left;
+    vertical-align: top;
+  }
+  .proposal thead th {
+    background: #eee !important;
+  }
+  .proposal th[scope='row'] {
+    width: 26%;
+  }
+  .proposal dt {
+    margin: 3mm 0 0;
+    font-weight: 600;
+  }
+  .proposal dd {
+    margin: 1mm 0 0;
+  }
+  .proposal a[href^='http']::after {
+    word-break: break-all;
+  }
+}
+
 /* Range slider: a violet fill up to the thumb (Slider sets --fill). The
    input is 40px tall for touch; the 6px track is drawn inside it. */
 .range {

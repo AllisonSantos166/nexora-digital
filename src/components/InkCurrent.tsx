@@ -213,23 +213,42 @@ export function InkCurrent({
       paint()
     }
 
+    // The box is measured on entering the card and on scroll, not inside a
+    // mouse move: reading it there makes the browser flush layout mid-gesture
+    // (Lighthouse's forced reflow).
+    const box = { left: 0, top: 0 }
+    const measure = () => {
+      const r = el.getBoundingClientRect()
+      box.left = r.left
+      box.top = r.top
+    }
+
     const onEnter = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
       active = true
-      const r = el.getBoundingClientRect()
-      pool.tx = e.clientX - r.left
-      pool.ty = e.clientY - r.top
+      measure()
+      pool.tx = e.clientX - box.left
+      pool.ty = e.clientY - box.top
       run()
     }
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
-      const r = el.getBoundingClientRect()
       active = true
-      pool.tx = e.clientX - r.left
-      pool.ty = e.clientY - r.top
+      pool.tx = e.clientX - box.left
+      pool.ty = e.clientY - box.top
       run()
     }
+
+    let scrollRaf = 0
+    const onScroll = () => {
+      if (!active || scrollRaf) return
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0
+        measure()
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
 
     const onLeave = () => {
       active = false
@@ -249,6 +268,8 @@ export function InkCurrent({
     return () => {
       stop()
       ro.disconnect()
+      if (scrollRaf) cancelAnimationFrame(scrollRaf)
+      window.removeEventListener('scroll', onScroll)
       host.removeEventListener('pointerenter', onEnter)
       host.removeEventListener('pointermove', onMove)
       host.removeEventListener('pointerleave', onLeave)

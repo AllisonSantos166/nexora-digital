@@ -23,13 +23,17 @@ export function Audiences() {
         </Reveal>
         <ul className="mx-auto mt-14 grid max-w-[1120px] gap-12 sm:grid-cols-3 sm:gap-6">
           {audiences.map((a, i) => (
-            <Reveal as="li" key={a.id} delay={i * 0.08} className="flex flex-col items-center text-center">
-              <BrowserMockup variant={preview[a.id]} label="" className="w-full max-w-[340px] opacity-95 shadow-card" />
-              <h3 className="mt-6 text-[17px] font-medium">{a.title}</h3>
-              <p className="mt-2 max-w-[320px] text-pretty text-[15px] leading-[1.5] text-muted">{a.body}</p>
-              <TextLink href={a.href} className="mt-3 text-[14px]">
-                {cta.label}
-              </TextLink>
+            <Reveal as="li" key={a.id} delay={i * 0.08} className="flex">
+              {/* A rounded frame around what was bare: the preview and the
+                  text read as one piece instead of floating on the page. */}
+              <div className="flex w-full flex-col items-center rounded-card border border-white/[0.12] bg-white/[0.025] px-5 pb-6 pt-5 text-center sm:px-6">
+                <BrowserMockup variant={preview[a.id]} label="" className="w-full max-w-[340px] opacity-95 shadow-card" />
+                <h3 className="mt-6 text-[17px] font-medium">{a.title}</h3>
+                <p className="mt-2 max-w-[320px] text-pretty text-[15px] leading-[1.5] text-muted">{a.body}</p>
+                <TextLink href={a.href} className="mt-3 text-[14px]">
+                  {cta.label}
+                </TextLink>
+              </div>
             </Reveal>
           ))}
         </ul>

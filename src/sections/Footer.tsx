@@ -1,8 +1,13 @@
+import { Suspense, lazy } from 'react'
+
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { contactInfo, footer } from '../content'
-import VectorWordmark from '../effects/VectorWordmark'
 import { Link } from '../lib/router'
+
+// The wordmark is a whole WebGL renderer. It is its own chunk, so a visitor
+// who never scrolls to the footer never downloads the shader.
+const VectorWordmark = lazy(() => import('../effects/VectorWordmark'))
 
 export function Footer() {
   return (
@@ -17,20 +22,20 @@ export function Footer() {
             <ul className="flex flex-col gap-2 text-[15px]">
               <li>
                 <a
-                  href={`mailto:${contactInfo.supportEmail}`}
+                  href={`mailto:${contactInfo.email}`}
                   className="inline-flex min-h-10 items-center break-all text-muted transition-colors hover:text-white"
-                  title="Suporte e assuntos gerais"
+                  title="Comercial: propostas e fechamento"
                 >
-                  {contactInfo.supportEmail}
+                  Comercial: {contactInfo.email}
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="inline-flex min-h-10 items-center break-all text-[13px] text-faint transition-colors hover:text-white"
-                  title="Comercial: propostas e fechamento"
+                  href={`mailto:${contactInfo.supportEmail}`}
+                  className="inline-flex min-h-10 items-center break-all text-muted transition-colors hover:text-white"
+                  title="Suporte: dúvidas e ajustes"
                 >
-                  Comercial: {contactInfo.email}
+                  Suporte: {contactInfo.supportEmail}
                 </a>
               </li>
               <li>
@@ -67,6 +72,7 @@ export function Footer() {
         */}
         <div className="mt-14 flex flex-col gap-6 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
           <div className="w-full max-w-[380px] sm:max-w-[420px]">
+            <Suspense fallback={null}>
             <VectorWordmark
               text="INOVAVEXA"
               background="transparent"
@@ -85,6 +91,7 @@ export function Footer() {
                   'linear-gradient(90deg, transparent 0%, #000 15%, #000 85%, transparent 100%)',
               }}
             />
+            </Suspense>
           </div>
           <p className="max-w-[420px] text-[13px] leading-relaxed text-faint sm:text-right">
             {footer.legal}

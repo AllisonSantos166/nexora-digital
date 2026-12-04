@@ -8,7 +8,7 @@ import { CheckList } from '../components/Controls'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow } from '../components/Typography'
-import { catalog, catalogCompare, catalogDetail, catalogPlans, planFaq } from '../content'
+import { catalog, catalogCompare, catalogDetail, catalogPlans, contactInfo, planFaq } from '../content'
 import type { CatalogItem } from '../content'
 import { counts } from '../lib/analytics'
 import { cx } from '../lib/cx'
@@ -28,6 +28,114 @@ const message = (item: CatalogItem) =>
   [catalog.item.intro, '', `• ${item.name} (${item.code}) — ${brl(item.price)}`, '', 'Quero saber o escopo e o prazo deste plano.'].join(
     '\n',
   )
+
+/*
+  The printed proposal. On paper the page is not the site: it is a document
+  with every section written out — the scope, all six plans compared and the
+  answers open — instead of a screenshot of a layout that fits a screen.
+*/
+function PrintProposal({
+  item,
+  plan,
+  faq,
+}: {
+  item: CatalogItem
+  plan?: (typeof catalogPlans)[string]
+  faq?: { q: string; a: string }[]
+}) {
+  const sites = catalog.items.filter((i) => i.kind === 'site')
+  const others = sites.filter((i) => i.code !== item.code)
+  return (
+    <article className="proposal hidden print:block">
+      <p className="proposal-eyebrow">Proposta · Inovavexa Studio</p>
+      <h1>{item.name}</h1>
+      <p className="proposal-lead">
+        {item.code} · {catalogDetail.price} {brl(item.price)}
+        {item.unit ? ` · ${item.unit}` : ''} · {item.tagline}
+      </p>
+
+      <h2>{catalogDetail.forWho}</h2>
+      <p>{plan?.forWho}</p>
+      <h2>{catalogDetail.objective}</h2>
+      <p>{plan?.objective}</p>
+      <h2>{catalogDetail.upgrade}</h2>
+      <p>{plan?.upgrade}</p>
+
+      <h2>{catalogDetail.includes}</h2>
+      <ul>
+        {(plan?.includes ?? []).map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+
+      <h2>{catalogDetail.compareTitle}</h2>
+      <p>{catalogDetail.compareBody}</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Recurso</th>
+            {sites.map((s) => (
+              <th key={s.code} scope="col">
+                {s.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {catalogCompare.features.map((f) => (
+            <tr key={f.name}>
+              <th scope="row">{f.name}</th>
+              {sites.map((s, i) => (
+                <td key={s.code}>{f.values[i] ?? '—'}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>Os outros planos de site</h2>
+      <ul>
+        {others.map((o) => (
+          <li key={o.code}>
+            <strong>{o.name}</strong> ({o.code}) — {brl(o.price)}
+            {o.unit ? ` ${o.unit}` : ''}. {catalogPlans[o.code]?.summary}
+          </li>
+        ))}
+      </ul>
+
+      <h2>{catalogDetail.excludesTitle}</h2>
+      <ul>
+        {catalogDetail.excludes.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+
+      <h2>{catalogDetail.price}</h2>
+      <p>{catalogDetail.validity}</p>
+
+      {faq && faq.length ? (
+        <>
+          <h2>{catalogDetail.faqTitle}</h2>
+          <dl>
+            {faq.map((entry) => (
+              <div key={entry.q}>
+                <dt>{entry.q}</dt>
+                <dd>{entry.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ) : null}
+
+      <h2>Próximo passo</h2>
+      <p>
+        WhatsApp {contactInfo.phone} — {contactInfo.whatsapp}
+      </p>
+      <p>Comercial: {contactInfo.email}</p>
+      <p>Suporte: {contactInfo.supportEmail}</p>
+    </article>
+  )
+}
 
 function Missing() {
   return (
@@ -66,6 +174,9 @@ export function CatalogDetail({ slug }: { slug?: string }) {
 
   return (
     <>
+      {/* On paper only the proposal is printed: the site's own layout would
+          print cropped screens, with nothing below the fold. */}
+      <div className="print:hidden">
       <PageHeader
         eyebrow={`${catalog.eyebrow} · ${item.code}`}
         title={item.name}
@@ -278,6 +389,8 @@ export function CatalogDetail({ slug }: { slug?: string }) {
           </Container>
         </section>
       ) : null}
+      </div>
+      <PrintProposal item={item} plan={plan} faq={faq} />
     </>
   )
 }

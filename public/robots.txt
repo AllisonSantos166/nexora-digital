@@ -9,8 +9,8 @@ Allow: /cookies
 # O style guide é uma página interna de referência.
 Disallow: /styleguide
 
-# O catálogo do site para agentes: o mesmo arquivo que a página declara em
-# <link rel="ai-catalog">.
-Agentmap: https://nexora-digital-topaz.vercel.app/.well-known/ai-catalog.json
+# O catálogo do site para agentes é o /.well-known/ard.json, que a página
+# também declara em <link rel="ai-catalog">. Nenhuma diretiva extra aqui: um
+# robô que não conhece o nome lia o robots.txt como inválido.
 
 Sitemap: https://nexora-digital-topaz.vercel.app/sitemap.xml
