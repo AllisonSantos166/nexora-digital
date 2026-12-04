@@ -321,6 +321,32 @@ export const services = {
   ],
 }
 
+/*
+  The legal pages written for a client's site. Every site that collects a
+  name, an e-mail or a phone number needs these pages, and they are written
+  with the LGPD in view — the reason is explained, not the legal text quoted.
+*/
+export const legalDocs = {
+  eyebrow: 'Documentos do site',
+  title: 'Política de privacidade, termos de uso e cookies',
+  body: 'Um site que recebe nome, e-mail ou telefone precisa dizer por escrito o que faz com esses dados. Escrevemos essas páginas junto com o site, com base na Lei Geral de Proteção de Dados (LGPD): a política de privacidade, os termos de uso e a política de cookies.',
+  items: [
+    {
+      title: 'Política de privacidade',
+      body: 'Quais dados o site recebe, para quê, onde ficam e por quanto tempo, e como o visitante pede acesso, correção ou exclusão do que enviou.',
+    },
+    {
+      title: 'Termos de uso',
+      body: 'As regras de uso do site e do pedido de orçamento, o que a proposta combina e o que cada lado pode esperar.',
+    },
+    {
+      title: 'Política de cookies',
+      body: 'O que fica guardado no navegador do visitante e para quê — e, quando o site não rastreia ninguém, a página diz isso com clareza.',
+    },
+  ],
+  note: 'As três páginas fazem parte do trabalho quando o site é feito com a gente. Se o seu site já está no ar e ainda não tem esses documentos, escrevemos como um escopo à parte, combinado antes de começar.',
+}
+
 /* ---------- Soluções ---------- */
 
 /*
@@ -780,7 +806,7 @@ export const catalogDetail = {
   openNext: 'Ver este plano',
   compareTitle: 'Comparativo dos seis sites',
   compareBody:
-    'O que muda de um plano para o outro, recurso por recurso. O preço sobe pouco entre Plus e Business de propósito: por R$ 84,70 a mais, o Business entrega uma solução empresarial consideravelmente mais completa.',
+    'O que muda de um plano para o outro, recurso por recurso. O preço sobe pouco entre Plus e Business: por R$ 84,70 a mais, o Business entrega uma solução empresarial consideravelmente mais completa.',
   compareScroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
   compareNote:
     'Este comparativo descreve o escopo combinado para cada plano. Nenhum recurso é dado como aprovado antes do orçamento: funcionalidade, quantidade e prazo são confirmados no atendimento.',
@@ -902,7 +928,7 @@ export const planFaq: Record<string, Array<{ q: string; a: string }>> = {
   'INV-WEB-004': [
     {
       q: 'Por que o Business custa pouco mais que o Plus?',
-      a: 'Por R$ 84,70 a mais, o Business soma depoimentos de clientes, formulários personalizados e mais cuidado com acabamento e experiência de navegação sobre a estrutura do Plus — de propósito.',
+      a: 'Por R$ 84,70 a mais, o Business soma depoimentos de clientes, formulários personalizados e mais cuidado com acabamento e experiência de navegação sobre a estrutura do Plus.',
     },
     {
       q: 'O Business já tem catálogo visual?',

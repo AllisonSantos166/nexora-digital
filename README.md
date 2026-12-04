@@ -13,7 +13,7 @@ valores reais.
 
 | Caminho | O que é |
 |---|---|
-| `/` | Hero, "Para quem construímos", "Por que a Inovavexa?", como um projeto acontece, convite final |
+| `/` | Hero, "Para quem criamos soluções digitais?", "Por que a Inovavexa?", como um projeto acontece, convite final |
 | `/servicos` | Explorador de etapas (hotspots + abas com setas) e princípios de trabalho |
 | `/catalogo` | Seis categorias de site e quatro kits, arte, preço, lista que vira mensagem no WhatsApp, guia por intenção, recomendador e comparativo |
 | `/solucoes` | Os dois formatos: site institucional e landing page |

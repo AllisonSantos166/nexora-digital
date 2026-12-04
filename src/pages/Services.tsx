@@ -9,7 +9,7 @@ import { PageHeader } from '../components/PageHeader'
 import { MorphText } from '../components/MorphText'
 import { Reveal } from '../components/Reveal'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { howSiteWorks, services } from '../content'
+import { howSiteWorks, legalDocs, services } from '../content'
 import { cx } from '../lib/cx'
 import { Milestones } from '../sections/Milestones'
 import { Mission } from '../sections/Mission'
@@ -175,6 +175,34 @@ export function Services() {
               </Reveal>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="legal-title" className="py-20 sm:py-24">
+        <Container size="xl">
+          <Reveal>
+            <div className="depth relative overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 sm:p-10">
+              <div
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(139,92,246,0.16),transparent_70%)]"
+                aria-hidden
+              />
+              <Eyebrow>{legalDocs.eyebrow}</Eyebrow>
+              <h2 id="legal-title" className="display mt-4 text-balance text-[26px] sm:text-[34px]">
+                {legalDocs.title}
+              </h2>
+              <p className="mt-4 max-w-[680px] text-pretty text-[16px] leading-[1.6] text-muted">{legalDocs.body}</p>
+              <ul className="mt-9 grid gap-4 md:grid-cols-3">
+                {legalDocs.items.map((item, i) => (
+                  <li key={item.title} className="rounded-card bg-white/[0.04] p-6 ring-1 ring-inset ring-white/10">
+                    <span className="text-[13px] font-medium tabular-nums text-violet-text/80">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-3 text-[17px] font-medium tracking-[-0.01em] text-white">{item.title}</h3>
+                    <p className="mt-1.5 text-pretty text-[15px] leading-[1.55] text-muted">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 max-w-[760px] text-pretty text-[15px] leading-[1.55] text-faint">{legalDocs.note}</p>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
