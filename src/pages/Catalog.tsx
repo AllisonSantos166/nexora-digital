@@ -554,7 +554,7 @@ export function Catalog() {
 
       <div
         className={cx(
-          'no-print fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0512]/95 backdrop-blur-md transition-transform duration-300',
+          'no-print fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0a0512]/95 transition-transform duration-300',
           selected.length ? 'translate-y-0' : 'pointer-events-none translate-y-full',
         )}
         role="region"

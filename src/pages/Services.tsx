@@ -25,7 +25,7 @@ function HowItWorks() {
     <section aria-labelledby="how-title" className="scroll-mt-20 py-20 sm:py-24">
       <Container size="xl">
         <Reveal>
-          <div className="depth relative overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 backdrop-blur-sm sm:p-10">
+          <div className="depth relative overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 sm:p-10">
             <div
               className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_15%_0%,rgba(139,92,246,0.16),transparent_70%)]"
               aria-hidden
@@ -89,7 +89,7 @@ export function Services() {
         body={services.body}
         aside={
           <div className="relative mx-auto max-w-[520px]">
-            <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.14] blur-2xl" aria-hidden />
+            <div className="absolute inset-[18%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.28),transparent_70%)]" aria-hidden />
             <BrowserMockup variant="institutional" className="shadow-card" />
           </div>
         }

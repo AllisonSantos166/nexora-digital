@@ -114,7 +114,7 @@ export function App() {
       <InfiniteTendrils
         style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}
         colors={['#f472b6', '#a855f7']}
-        density={880}
+        density={460}
         speed={24}
         trail={60}
       />

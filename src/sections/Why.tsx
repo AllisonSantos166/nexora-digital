@@ -18,7 +18,7 @@ export function Why() {
       </div>
       <Container size="xl">
         <Reveal>
-          <div className="depth relative isolate overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 backdrop-blur-sm sm:p-10 lg:p-14">
+          <div className="depth relative isolate overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 sm:p-10 lg:p-14">
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(139,92,246,0.18),transparent_70%)]" aria-hidden />
             <div className="grid gap-10 lg:grid-cols-[0.95fr_1.25fr] lg:gap-14">
               <div className="flex flex-col items-start">

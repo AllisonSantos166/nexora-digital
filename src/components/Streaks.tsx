@@ -13,8 +13,8 @@ import { useReducedMotion } from '../lib/useReducedMotion'
 */
 type Line = { offset: number; hue: number; light: number; alpha: number; width: number; phase: number; speed: number }
 
-const COUNT = 56
-const FRAME_MS = 33
+const COUNT = 44
+const FRAME_MS = 50
 
 function makeLines(count: number, seed = 7): Line[] {
   let s = seed

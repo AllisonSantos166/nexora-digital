@@ -27,7 +27,7 @@ export function Solutions() {
         body={solutions.body}
         aside={
           <div className="relative mx-auto w-full max-w-[500px]">
-            <div className="absolute inset-x-[16%] inset-y-[24%] -z-10 rounded-full bg-violet/[0.14] blur-2xl" aria-hidden />
+            <div className="absolute inset-x-[16%] inset-y-[24%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.28),transparent_70%)]" aria-hidden />
             <BrowserMockup variant="landing" className="shadow-card" />
           </div>
         }

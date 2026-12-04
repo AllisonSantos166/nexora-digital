@@ -155,7 +155,7 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
             */}
             <NeonFrame className="h-full" radius="rounded-card">
               <div className="depth relative flex h-[318px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:h-[382px] sm:p-9 lg:h-[440px]">
-                <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
+                <div className="absolute inset-[18%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.26),transparent_70%)]" aria-hidden />
                 <div key={active} className="rise-in flex w-full items-center justify-center">
                   <Visual />
                 </div>

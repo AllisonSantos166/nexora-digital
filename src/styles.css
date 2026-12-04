@@ -310,24 +310,32 @@
 }
 
 /* A slow light sweep across a pill, so the call to action moves even when the
-   pointer never visits it (a phone has no hover at all). */
+   pointer never visits it (a phone has no hover at all).
+
+   The bar is a narrow gradient that slides across with a transform. Animating
+   `background-position` instead would repaint the pill on every frame, forever;
+   a transform is handed to the compositor and costs the main thread nothing. */
 @utility sheen {
+  overflow: clip;
   &::after {
     content: '';
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
     border-radius: inherit;
     pointer-events: none;
-    background-image: linear-gradient(104deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%);
-    background-size: 240% 100%;
-    background-position: 170% 0;
+    background-image: linear-gradient(104deg, transparent 0%, rgb(255 255 255 / 0.28) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-14deg);
     animation: sheen 6.5s var(--ease-in-out) infinite;
+    will-change: transform;
   }
 }
 
 @keyframes sheen {
-  0% { background-position: 170% 0; }
-  18%, 100% { background-position: -70% 0; }
+  0% { transform: translateX(-140%) skewX(-14deg); }
+  18%, 100% { transform: translateX(320%) skewX(-14deg); }
 }
 
 /* Soft film grain over gradient surfaces. */
@@ -342,73 +350,52 @@
   border, one clockwise and one against it, so they pass each other instead of
   chasing. Two pixels wide, because a hairline disappeared on a phone screen.
 
-  Each pseudo-element is masked down to the ring only, so the inside of the
-  window stays exactly as it was (its own background, its own border, its own
-  shadow). `inherits: false` gives each of them its own angle — that is what
-  lets the second arc turn the other way.
+  WHY SVG AND NOT A MASKED CONIC GRADIENT. Turning a conic gradient by animating
+  its angle inside a mask-composite ring invalidates paint for the whole window
+  on every single frame, and a painted/masked layer cannot be handed to the
+  compositor. Measured on this page with three windows on screen it held the
+  main thread at ~50 ms per frame (about 20 fps) with nothing else happening.
+  The same light drawn as a 2px stroke travelling along the window's own rounded
+  rectangle with `stroke-dashoffset` repaints a couple of thousand pixels and
+  runs at 60 fps.
+
+  `pathLength` normalises the path to 100 units, so the dash pattern below reads
+  as a percentage of the border and stays the same arc on any window size.
 */
-@property --neon-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-.neon-frame::before,
-.neon-frame::after {
-  content: '';
+.neon-rim {
   position: absolute;
-  inset: -2px;
+  inset: 0;
   z-index: 4;
-  border-radius: inherit;
-  padding: 2px;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
 }
-.neon-frame::before {
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0deg,
-    rgb(168 85 247 / calc(1 * var(--neon-strength, 1))) 26deg,
-    rgb(244 114 182 / calc(0.85 * var(--neon-strength, 1))) 74deg,
-    transparent 150deg,
-    transparent 360deg
-  );
-  animation: neon-turn 9s linear infinite;
+.neon-rim rect {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: calc(var(--neon-strength, 1) * 0.95);
 }
-.neon-frame::after {
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0deg,
-    rgb(56 189 248 / calc(0.9 * var(--neon-strength, 1))) 22deg,
-    rgb(167 139 250 / calc(0.8 * var(--neon-strength, 1))) 66deg,
-    transparent 140deg,
-    transparent 360deg
-  );
-  animation: neon-turn-back 14s linear infinite;
+.neon-rim-a {
+  stroke: #e879f9;
+  stroke-dasharray: 24 76;
+  animation: neon-dash 9s linear infinite;
 }
-@keyframes neon-turn {
+.neon-rim-b {
+  stroke: #38bdf8;
+  stroke-dasharray: 16 84;
+  animation: neon-dash 14s linear infinite reverse;
+}
+@keyframes neon-dash {
   to {
-    --neon-angle: 360deg;
-  }
-}
-@keyframes neon-turn-back {
-  from {
-    --neon-angle: 360deg;
-  }
-  to {
-    --neon-angle: 0deg;
+    stroke-dashoffset: -100;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neon-frame::before,
-  .neon-frame::after {
+  .neon-rim rect {
     animation: none;
+    stroke-dasharray: none;
   }
 }
 

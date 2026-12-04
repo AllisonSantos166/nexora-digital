@@ -33,9 +33,19 @@ import { cx } from '../lib/cx'
   (one still frame is drawn instead). Phones get fewer filaments.
 */
 
+/*
+  COST ON A BIG SCREEN. The wallpaper is one canvas covering the viewport, and
+  every frame erases it and lays four strokes over it, so its price grows with
+  the number of device pixels, not with the number of filaments. The backing
+  store is capped at MAX_PIXELS and let to stretch to the element: on a 2560px
+  monitor that is a third of the fill rate of a 1:1 canvas, and a blurred
+  filament cannot show the difference. The frame budget is 25 fps, which a slow
+  current reads as the same motion.
+*/
 const MAX_DPR = 1
-const FRAME_MS = 33
-const MAX_FRAME_MS = 66
+const MAX_PIXELS = 1_300_000
+const FRAME_MS = 40
+const MAX_FRAME_MS = 90
 const WARM_STEPS = 30
 const WARM_CHUNK = 4
 const REF_AREA = 1440 * 900
@@ -284,9 +294,10 @@ export default function InfiniteTendrils({
     }
 
     const build = () => {
-      const dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1)
       const nextW = Math.max(1, el.clientWidth)
       const nextH = Math.max(1, el.clientHeight)
+      const dense = Math.min(MAX_DPR, window.devicePixelRatio || 1)
+      const dpr = Math.min(dense, Math.sqrt(MAX_PIXELS / (nextW * nextH)))
       const had = strands.length > 0 && w > 1 && h > 1
       // A viewport that changes while the visitor scrolls — a phone's address
       // bar, a rotation — used to reseed the whole field, so the background
@@ -354,7 +365,7 @@ export default function InfiniteTendrils({
       // of it. On a fast machine `work` is under a millisecond and the
       // field keeps its 30 fps.
       const work = performance.now() - from
-      gap = Math.min(MAX_FRAME_MS, Math.max(FRAME_MS, work / 0.38))
+      gap = Math.min(MAX_FRAME_MS, Math.max(FRAME_MS, work / 0.34))
     }
 
     const gate = () => {

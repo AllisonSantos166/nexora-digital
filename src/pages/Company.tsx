@@ -20,7 +20,7 @@ export function Company() {
         aside={
           <Card tone="violet" className="mx-auto aspect-[4/4.4] w-full max-w-[440px]">
             <div className="absolute inset-0 grid place-items-center" aria-hidden>
-              <div className="absolute inset-[20%] rounded-full bg-white/[0.08] blur-3xl" />
+              <div className="absolute inset-[20%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.16),transparent_70%)]" />
               <LogoMark className="size-44 rounded-[40px] shadow-glow-violet" />
             </div>
           </Card>
