@@ -3,7 +3,6 @@ import { useState } from 'react'
 
 import { BrowserMockup } from '../components/BrowserMockup'
 import { Container } from '../components/Container'
-import { NeonFrame } from '../components/NeonFrame'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/Typography'
 import { milestones } from '../content'
@@ -148,19 +147,16 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
           <Reveal className="h-full">
             {/*
               One frame for all five stages: switching a step swaps the drawing
-              inside the window, never the window's own size or position. This
-              is a main window, so it carries the lit rim and no lean — the rim
-              turns around a window that stays still, and the fade-in of the new
-              drawing plays inside it.
+              inside the window, never the window's own size or position.
             */}
-            <NeonFrame className="h-full" radius="rounded-card">
+            <div className="relative isolate h-full rounded-card">
               <div className="depth relative flex h-[318px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:h-[382px] sm:p-9 lg:h-[440px]">
                 <div className="absolute inset-[18%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.26),transparent_70%)]" aria-hidden />
                 <div key={active} className="rise-in flex w-full items-center justify-center">
                   <Visual />
                 </div>
               </div>
-            </NeonFrame>
+            </div>
           </Reveal>
 
           <ol className="flex flex-col gap-2">

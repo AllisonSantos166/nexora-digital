@@ -1,6 +1,5 @@
 import { Container } from '../components/Container'
 import { LinkRow } from '../components/Controls'
-import { NeonFrame } from '../components/NeonFrame'
 import { LogoMark } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { mission } from '../content'
@@ -11,9 +10,7 @@ export function Mission() {
     <section aria-labelledby="mission-title" className="pb-24 pt-8 sm:pb-32">
       <Container>
         <Reveal>
-          {/* The panel that asks "Vamos construir o seu próximo site?": one of
-              the main surfaces, so it gets the lit rim. */}
-          <NeonFrame radius="rounded-panel" rimRadius="32px">
+          <div className="relative isolate rounded-panel">
             <div className="depth relative isolate grid overflow-hidden rounded-panel bg-[radial-gradient(90%_120%_at_0%_100%,#c4a2ff_0%,#8b5cf6_28%,#4c1d95_58%,#1b0a33_100%)] p-7 sm:p-10 lg:min-h-[420px] lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
               <div
                 className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(70%_70%_at_20%_80%,#000,transparent)]"
@@ -37,7 +34,7 @@ export function Mission() {
                 ))}
               </ul>
             </div>
-          </NeonFrame>
+          </div>
         </Reveal>
       </Container>
     </section>

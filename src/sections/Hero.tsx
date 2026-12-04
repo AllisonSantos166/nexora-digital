@@ -4,7 +4,6 @@ import { BrowserMockup } from '../components/BrowserMockup'
 import { ButtonLink } from '../components/Button'
 import { Badge } from '../components/Controls'
 import { Container } from '../components/Container'
-import { NeonFrame } from '../components/NeonFrame'
 import { VenomButton } from '../components/VenomButton'
 import { hero, photos } from '../content'
 
@@ -58,10 +57,9 @@ export function Hero() {
         </div>
         <div className="enter-scale relative mx-auto w-full max-w-[560px]" style={at(0.1)}>
           <div className="absolute inset-[18%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(139_92_246/0.34),transparent_70%)]" aria-hidden />
-          {/* Main window: the lit rim alone, never together with the lean. */}
-          <NeonFrame radius="rounded-[18px]" rimRadius="18px">
+          <div className="relative isolate rounded-[18px]">
             <BrowserMockup tilt={false} className="shadow-card" />
-          </NeonFrame>
+          </div>
         </div>
       </Container>
     </section>

@@ -174,7 +174,7 @@ export function BrowserMockup({
   variant?: PreviewVariant
   className?: string
   label?: string
-  /** The lean toward the pointer. Off where the window is the main one and a lit rim already moves around it. */
+  /** The lean toward the pointer. Off where the window is the main one and must stay still. */
   tilt?: boolean
 }) {
   const tiltRef = useTilt<HTMLDivElement>({ enabled: tilt })

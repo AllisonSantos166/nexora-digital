@@ -345,60 +345,6 @@
   mix-blend-mode: overlay;
 }
 
-/*
-  The lit rim around the main windows: two arcs of light running along the same
-  border, one clockwise and one against it, so they pass each other instead of
-  chasing. Two pixels wide, because a hairline disappeared on a phone screen.
-
-  WHY SVG AND NOT A MASKED CONIC GRADIENT. Turning a conic gradient by animating
-  its angle inside a mask-composite ring invalidates paint for the whole window
-  on every single frame, and a painted/masked layer cannot be handed to the
-  compositor. Measured on this page with three windows on screen it held the
-  main thread at ~50 ms per frame (about 20 fps) with nothing else happening.
-  The same light drawn as a 2px stroke travelling along the window's own rounded
-  rectangle with `stroke-dashoffset` repaints a couple of thousand pixels and
-  runs at 60 fps.
-
-  `pathLength` normalises the path to 100 units, so the dash pattern below reads
-  as a percentage of the border and stays the same arc on any window size.
-*/
-.neon-rim {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.neon-rim rect {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: calc(var(--neon-strength, 1) * 0.95);
-}
-.neon-rim-a {
-  stroke: #e879f9;
-  stroke-dasharray: 24 76;
-  animation: neon-dash 9s linear infinite;
-}
-.neon-rim-b {
-  stroke: #38bdf8;
-  stroke-dasharray: 16 84;
-  animation: neon-dash 14s linear infinite reverse;
-}
-@keyframes neon-dash {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .neon-rim rect {
-    animation: none;
-    stroke-dasharray: none;
-  }
-}
-
 /* The violet page wash behind the mission panel and the page headers. */
 @utility aurora-wash {
   background: linear-gradient(180deg, #050208 0%, #0c0618 40%, #241046 75%, #4c1d95 100%);
