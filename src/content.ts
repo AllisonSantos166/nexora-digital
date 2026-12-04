@@ -106,7 +106,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   written to answer the question a visitor actually asks before choosing a team.
 */
 export const why = {
-  title: ['Por que a', 'Inovavexa?'],
+  title: ['Dez motivos para', 'escolher a Inovavexa'],
   lead: 'Não somos a única empresa que faz sites, e não queremos ser escolhidos pelo preço. Queremos ser escolhidos pelo jeito de trabalhar: um projeto acompanhado de perto, com conteúdo escrito para o seu negócio e código próprio — sem template genérico e sem cobrança antes de tudo estar claro.',
   topics: [
     {
@@ -118,12 +118,28 @@ export const why = {
       body: 'Textos genéricos não vendem. Antes de desenhar qualquer tela, entendemos o que a empresa faz, para quem vende e o que o site precisa resolver — e então escrevemos cada página com você.',
     },
     {
+      title: 'Orçamento claro antes de começar',
+      body: 'Antes de qualquer cobrança você recebe por escrito o escopo, o prazo e o valor combinados. O valor de referência do catálogo é o ponto de partida da conversa, não uma promessa: o que muda o preço é o tamanho do projeto, e isso aparece na proposta antes de você decidir.',
+    },
+    {
       title: 'Aprovação tela por tela',
       body: 'O desenho de cada página é apresentado e ajustado antes de virar código. Você acompanha o projeto do briefing à publicação e nada vai para o ar sem a sua aprovação.',
     },
     {
+      title: 'Prazos definidos, etapa por etapa',
+      body: 'Um site de uma página ou com poucas seções fica pronto em cerca de duas semanas: uma para entender o negócio e fechar o conteúdo, outra para construir, testar e publicar. Projetos completos levam de três semanas a um mês. O prazo vai na proposta e você acompanha cada etapa.',
+    },
+    {
       title: 'Rápido no celular, leve no código',
       body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador — o que também ajuda a aparecer melhor no Google.',
+    },
+    {
+      title: 'Atendimento direto, com quem faz',
+      body: 'Você fala com quem está construindo o seu site, no WhatsApp, e recebe resposta em até um dia útil. Sem central, sem protocolo e sem robô: a dúvida sobre uma seção é respondida por quem desenhou ela.',
+    },
+    {
+      title: 'Preparado para ser encontrado',
+      body: 'O site sai com endereço próprio por página, títulos e descrições escritos para o Google, mapa do site e dados estruturados — e também um resumo em texto que assistentes de IA conseguem ler. Aparecer na busca começa na estrutura, não no anúncio.',
     },
     {
       title: 'Sem caixa-preta',
@@ -175,7 +191,7 @@ export const faq = {
     },
     {
       q: 'Qual é o prazo de entrega?',
-      a: 'A primeira versão fica pronta em poucos dias. Cerca de uma semana é reservada para os testes do site: abrimos no celular e no computador, conferimos links, formulários, textos e velocidade, e ajustamos o que aparecer. O prazo final varia conforme o tamanho do projeto e fica combinado na proposta, antes de começar.',
+      a: 'A primeira versão fica pronta em poucos dias. Para um site de uma página ou com poucas seções, o prazo total é de cerca de duas semanas: uma para entender o negócio, definir a estrutura e escrever o conteúdo, e outra para construir, testar (celular, computador, links, formulários e velocidade) e publicar. Projetos mais completos levam de três semanas a um mês. O prazo final é confirmado na proposta, antes de começar.',
     },
     {
       q: 'O que eu preciso enviar para começar?',
@@ -306,6 +322,46 @@ export const services = {
 }
 
 /* ---------- Soluções ---------- */
+
+/*
+  The plain-language explainer for the visitor who has never hired a site —
+  the micro-entrepreneur who does not know what "código próprio" means and
+  should not have to. No jargon, and nothing promised beyond what the site
+  already says about price, support and the monthly plan.
+*/
+export const howSiteWorks = {
+  eyebrow: 'Sem termos técnicos',
+  title: 'Como um site funciona, em português claro',
+  body: 'Se você nunca contratou um site, esta parte é para você. Nada aqui é obrigatório saber: serve para você entender o que está comprando e conversar de igual para igual com a gente.',
+  items: [
+    {
+      title: 'Um site são arquivos guardados num computador ligado o dia inteiro',
+      body: 'Quando alguém digita o endereço da sua empresa, esse computador entrega os arquivos e o navegador monta a página na tela. É por isso que o site precisa de um lugar para morar — a hospedagem — e de um endereço para ser encontrado.',
+    },
+    {
+      title: 'O endereço é o domínio',
+      body: 'sualanchonete.com.br é alugado por ano, como a linha de um telefone: não se compra o endereço para sempre, paga-se o uso. Ele pode ficar no seu nome, mesmo quando a parte técnica é com a gente.',
+    },
+    {
+      title: '“Código próprio” quer dizer feito para o seu negócio',
+      body: 'Existem dois caminhos. Um é a plataforma pronta, em que você arrasta blocos e paga mensalidade para o site ficar no ar. O outro é o site escrito do zero — o nosso: cada seção é construída para o seu conteúdo, sem bloco genérico, e a página carrega mais rápido porque não carrega o que você não usa.',
+    },
+    {
+      title: 'O que isso muda no preço e no prazo',
+      body: 'Um site feito do zero dá mais trabalho no começo, e é isso que aparece no valor. Em troca, não existe a mensalidade de uma plataforma de sites: depois da entrega continuam hospedagem, domínio, manutenção e suporte — o plano mensal, ou por sua conta, se você preferir ficar com o código.',
+    },
+    {
+      title: 'O que você precisa fazer',
+      body: 'Nada técnico. Contar o que a empresa faz e para quem vende, mandar fotos e informações quando tiver (se não tiver, a gente resolve), responder o briefing e aprovar cada tela. Estrutura, texto, desenho e programação ficam com a gente.',
+    },
+  ],
+  note: {
+    title: 'Ainda em dúvida sobre qual site é o seu?',
+    body: 'Traga o nome do negócio, o que ele vende e o que você quer resolver. A partir disso indicamos o formato — uma página, um site com várias páginas ou um catálogo — e o plano que faz sentido para o seu momento.',
+    cta: 'Pedir uma simulação',
+    href: '/orcamento',
+  },
+}
 
 export const solutions = {
   eyebrow: 'Soluções',
@@ -559,6 +615,8 @@ export const catalog = {
 */
 
 export type CatalogPlan = {
+  /** Reference lead time, from briefing to publication. */
+  deadline: string
   /** One line for the card in the catalog. */
   summary: string
   /** Who the plan is for, in one sentence. */
@@ -573,6 +631,7 @@ export type CatalogPlan = {
 
 export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-001': {
+    deadline: 'Cerca de 2 semanas',
     summary: 'A porta de entrada: site essencial, de uma página, para começar na internet sem grande investimento.',
     forWho: 'Pequenos negócios e profissionais que querem começar a ter presença na internet sem um grande investimento.',
     objective: 'Entregar um site bonito, funcional e acessível, que permita ao cliente apresentar o seu negócio na internet.',
@@ -588,6 +647,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'No Essential o site ganha várias seções ou páginas: sobre a empresa, serviços e contato separados, com melhor organização de conteúdo e imagens.',
   },
   'INV-WEB-002': {
+    deadline: 'Cerca de 2 semanas',
     summary: 'Site essencial ampliado, com mais seções e páginas para apresentar melhor a empresa.',
     forWho: 'Empresas que precisam apresentar melhor os seus serviços e oferecer mais informação aos visitantes.',
     objective: 'Proporcionar uma apresentação empresarial mais completa, permitindo que o visitante conheça melhor a empresa.',
@@ -605,6 +665,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'No Plus entram galeria ou portfólio, formulário de contato, ligação às redes sociais, SEO inicial e animações moderadas.',
   },
   'INV-WEB-003': {
+    deadline: 'Cerca de 3 semanas',
     summary: 'Site profissional, com portfólio e mais recursos para apresentar produtos e diferenciais.',
     forWho: 'Empresas que querem uma presença digital mais elaborada, com maior destaque para produtos, serviços e diferenciais.',
     objective: 'Construir uma presença digital mais atrativa, completa e preparada para apresentar os diferenciais da empresa.',
@@ -623,6 +684,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'No Business a estrutura fica mais completa: depoimentos de clientes, formulários personalizados e mais cuidado com acabamento e experiência de navegação.',
   },
   'INV-WEB-004': {
+    deadline: 'De 3 a 4 semanas',
     summary: 'Site empresarial completo: o carro-chefe, com estrutura, conteúdo e acabamento equilibrados.',
     forWho: 'Empresas que querem transmitir profissionalismo, fortalecer a marca e apresentar os serviços de forma completa.',
     objective:
@@ -644,6 +706,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'No Pro entram projeto visual mais elaborado, seções exclusivas, catálogo visual, integrações adicionais e animações avançadas.',
   },
   'INV-WEB-005': {
+    deadline: 'De 3 a 4 semanas',
     summary: 'Site avançado, com projeto visual mais elaborado e mais recursos de apresentação.',
     forWho: 'Empresas que querem uma presença digital diferenciada, com mais personalização, recursos e profundidade de apresentação.',
     objective:
@@ -663,6 +726,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'No Prime o desenvolvimento visual é totalmente personalizado, com layouts diferenciados, catálogo avançado, interações sofisticadas e atenção especial aos detalhes.',
   },
   'INV-WEB-006': {
+    deadline: 'De 3 a 4 semanas',
     summary: 'Solução premium: projeto visual personalizado, catálogo avançado e acabamento superior.',
     forWho:
       'Empresas que querem um projeto digital com alto nível de personalização, apresentação visual e recursos.',
@@ -704,6 +768,9 @@ export const catalogDetail = {
   back: 'Voltar ao catálogo',
   all: 'Ver o catálogo completo',
   price: 'Valor de referência',
+  deadline: 'Prazo de referência',
+  deadlineNote:
+    'Contado do briefing à publicação, com a última semana reservada para os testes no celular e no computador. O prazo combinado na proposta é o que vale.',
   forWho: 'Para quem é',
   objective: 'Objetivo do plano',
   includes: 'O que está incluído',
@@ -726,7 +793,7 @@ export const catalogDetail = {
     'Criação de marca, produção de fotos e campanhas de anúncios: não fazem parte do plano.',
   ],
   validity:
-    'Os valores desta página são os do catálogo, à vista. Escopo e valor são confirmados por escrito no atendimento, antes de qualquer cobrança.',
+    'Os valores desta página são os valores de referência do catálogo. Escopo, prazo e valor são confirmados por escrito no atendimento, antes de qualquer cobrança.',
   print: 'Imprimir esta proposta',
   notFoundTitle: 'Plano não encontrado',
   notFoundBody: 'Este código não está no catálogo. Veja os seis sites e os quatro kits na página do catálogo.',
@@ -794,6 +861,8 @@ export const planFinder = {
   open: 'Ver este plano',
   reset: 'Responder de novo',
   whatsapp: 'Falar no WhatsApp',
+  share: 'Copiar link deste resultado',
+  shared: 'Link copiado',
 }
 
 /* The two questions that come up on each plan's own page. Every answer

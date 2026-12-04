@@ -3,6 +3,8 @@ import { useState } from 'react'
 
 import { BrowserMockup } from '../components/BrowserMockup'
 import { Container } from '../components/Container'
+import { NeonFrame } from '../components/NeonFrame'
+import { TiltFrame } from '../components/TiltFrame'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/Typography'
 import { milestones } from '../content'
@@ -144,13 +146,23 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
         </Reveal>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-stretch">
-          <Reveal className="min-h-[340px]">
-            <div className="depth relative flex h-full min-h-[340px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:p-10">
-              <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
-              <div key={active} className="rise-in w-full">
-                <Visual />
-              </div>
-            </div>
+          <Reveal className="h-full">
+            {/*
+              One frame for all five stages: switching a step swaps the drawing
+              inside the window, never the window's own size or position. The
+              neon rim and the tilt sit on wrappers of their own, so the
+              fade-in of the new drawing keeps its own animation.
+            */}
+            <NeonFrame className="h-full" radius="rounded-card">
+              <TiltFrame className="h-full" max={2} scale={1.03}>
+                <div className="depth relative flex h-[318px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:h-[382px] sm:p-9 lg:h-[440px]">
+                  <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
+                  <div key={active} className="rise-in flex w-full items-center justify-center">
+                    <Visual />
+                  </div>
+                </div>
+              </TiltFrame>
+            </NeonFrame>
           </Reveal>
 
           <ol className="flex flex-col gap-2">

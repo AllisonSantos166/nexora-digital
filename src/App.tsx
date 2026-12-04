@@ -3,7 +3,8 @@ import type { ComponentType, ReactNode } from 'react'
 
 import { Insights } from './components/Insights'
 import InfiniteTendrils from './effects/InfiniteTendrils'
-import { brand, catalog, seo } from './content'
+import { seo } from './content'
+import { pageMeta } from './lib/pageMeta'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { applyMeta } from './lib/seo'
 import { Home } from './pages/Home'
@@ -27,39 +28,32 @@ const Cookies = page(() => import('./pages/Legal'), 'Cookies')
 const StyleGuide = page(() => import('./pages/StyleGuide'), 'StyleGuide')
 
 /*
-  The route table. Add a page by adding a line here and a link in `nav`
-  (src/content.ts).
+  The route table. Add a page by adding a line here, its title in
+  `lib/pageMeta.ts` (the same source writes the build-time HTML) and a link in
+  `nav` (src/content.ts).
 */
 type Params = Record<string, string>
-type Route = { path: string; title: string | ((p: Params) => string | null); render: (p: Params) => ReactNode }
+type Route = { path: string; render: (p: Params) => ReactNode }
 
 const routes: Route[] = [
-  { path: '/', title: brand.name, render: () => <Home /> },
-  { path: '/servicos', title: 'Serviços', render: () => <Services /> },
-  { path: '/catalogo', title: 'Catálogo', render: () => <Catalog /> },
-  {
-    path: '/catalogo/:slug',
-    title: (p) => catalog.items.find((item) => item.code === p.slug.toUpperCase())?.name ?? 'Catálogo',
-    render: (p) => <CatalogDetail slug={p.slug} />,
-  },
-  { path: '/solucoes', title: 'Soluções', render: () => <Solutions /> },
-  { path: '/empresa', title: 'Empresa', render: () => <Company /> },
-  { path: '/orcamento', title: 'Orçamento', render: () => <Quote /> },
-  { path: '/contato', title: 'Contato', render: () => <Contact /> },
-  { path: '/privacidade', title: 'Política de privacidade', render: () => <Privacy /> },
-  { path: '/termos', title: 'Termos de uso', render: () => <Terms /> },
-  { path: '/cookies', title: 'Política de cookies', render: () => <Cookies /> },
-  { path: '/styleguide', title: 'Style guide', render: () => <StyleGuide /> },
+  { path: '/', render: () => <Home /> },
+  { path: '/servicos', render: () => <Services /> },
+  { path: '/catalogo', render: () => <Catalog /> },
+  { path: '/catalogo/:slug', render: (p) => <CatalogDetail slug={p.slug} /> },
+  { path: '/solucoes', render: () => <Solutions /> },
+  { path: '/empresa', render: () => <Company /> },
+  { path: '/orcamento', render: () => <Quote /> },
+  { path: '/contato', render: () => <Contact /> },
+  { path: '/privacidade', render: () => <Privacy /> },
+  { path: '/termos', render: () => <Terms /> },
+  { path: '/cookies', render: () => <Cookies /> },
+  { path: '/styleguide', render: () => <StyleGuide /> },
 ]
 
 function resolve(path: string) {
   for (const r of routes) {
     const params = match(r.path, path)
-    if (!params) continue
-    const title = typeof r.title === 'function' ? r.title(params) : r.title
-    // A detail route whose record does not exist is a 404.
-    if (title === null) return null
-    return { route: r, params, title }
+    if (params) return { route: r, params }
   }
   return null
 }
@@ -69,10 +63,13 @@ export function App() {
   const hit = resolve(path)
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
-  const title = hit ? hit.title : 'Página não encontrada'
-  const description = (hit && seo[hit.route.path]) ?? seo['/']
-  // The 404 and the style guide stay out of search results.
-  const noindex = !hit || hit.route.path === '/styleguide'
+  // The title and the description live in `lib/pageMeta.ts`, which is also what
+  // writes the real HTML file of each route at build time.
+  const meta = pageMeta(path)
+  const title = meta?.title ?? 'Página não encontrada'
+  const description = meta?.description ?? seo['/']
+  // The 404, an unknown plan code and the style guide stay out of search results.
+  const noindex = !hit || !meta || !!meta.noindex
 
   useEffect(() => {
     applyMeta({ title, description, path, noindex })

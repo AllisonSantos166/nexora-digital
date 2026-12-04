@@ -8,11 +8,63 @@ import { Container } from '../components/Container'
 import { PageHeader } from '../components/PageHeader'
 import { MorphText } from '../components/MorphText'
 import { Reveal } from '../components/Reveal'
-import { SectionHeading } from '../components/Typography'
-import { services } from '../content'
+import { Eyebrow, SectionHeading } from '../components/Typography'
+import { howSiteWorks, services } from '../content'
 import { cx } from '../lib/cx'
 import { Milestones } from '../sections/Milestones'
 import { Mission } from '../sections/Mission'
+
+/*
+  The explainer for the visitor who has never hired a site: what a site is made
+  of, what a domain is, what "código próprio" means and what is left for the
+  client to do. Written for someone who runs a hot dog stand, not for a
+  developer.
+*/
+function HowItWorks() {
+  return (
+    <section aria-labelledby="how-title" className="scroll-mt-20 py-20 sm:py-24">
+      <Container size="xl">
+        <Reveal>
+          <div className="depth relative overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 backdrop-blur-sm sm:p-10">
+            <div
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_15%_0%,rgba(139,92,246,0.16),transparent_70%)]"
+              aria-hidden
+            />
+            <Eyebrow>{howSiteWorks.eyebrow}</Eyebrow>
+            <h2 id="how-title" className="display mt-4 text-balance text-[28px] sm:text-[36px]">
+              {howSiteWorks.title}
+            </h2>
+            <p className="mt-4 max-w-[680px] text-pretty text-[16px] leading-[1.6] text-muted">{howSiteWorks.body}</p>
+
+            <ol className="mt-9 grid gap-x-10 gap-y-7 md:grid-cols-2">
+              {howSiteWorks.items.map((item, i) => (
+                <li key={item.title} className="flex gap-4 border-t border-white/10 pt-5">
+                  <span className="mt-0.5 text-[13px] font-medium tabular-nums text-violet-text/80">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-[17px] font-medium tracking-[-0.01em] text-white">{item.title}</h3>
+                    <p className="mt-1.5 text-pretty text-[15px] leading-[1.6] text-muted">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-9 flex flex-col gap-4 rounded-card bg-white/[0.04] p-6 ring-1 ring-inset ring-white/10 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-[560px]">
+                <p className="text-[16px] font-medium text-white">{howSiteWorks.note.title}</p>
+                <p className="mt-1 text-pretty text-[15px] leading-[1.55] text-muted">{howSiteWorks.note.body}</p>
+              </div>
+              <ButtonLink href={howSiteWorks.note.href} variant="secondary" className="shrink-0">
+                {howSiteWorks.note.cta}
+              </ButtonLink>
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  )
+}
 
 export function Services() {
   const [active, setActive] = useState(services.parts[0].id)
@@ -145,6 +197,7 @@ export function Services() {
         </Container>
       </section>
 
+      <HowItWorks />
       <Milestones />
       <Mission />
     </>

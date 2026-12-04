@@ -167,8 +167,20 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
 */
 const suggested = ['INV-WEB-001', 'INV-WEB-001', 'INV-WEB-002', 'INV-WEB-003', 'INV-WEB-004', 'INV-WEB-005', 'INV-WEB-006']
 
+/** The three answers carried in `?perfil=2,2,3`, so a result can be sent on. */
+function answersFrom(search: string): Array<number | null> {
+  const raw = new URLSearchParams(search).get('perfil')
+  if (!raw) return [null, null, null]
+  const parts = raw.split(',').map((value) => Number(value))
+  return [0, 1, 2].map((i) => (parts[i] >= 1 && parts[i] <= 3 ? parts[i] : null))
+}
+
 function PlanFinder() {
-  const [answers, setAnswers] = useState<Array<number | null>>([null, null, null])
+  // A shared link opens on the answers it carries: whoever receives it sees the
+  // same suggestion, instead of a blank questionnaire.
+  const [answers, setAnswers] = useState<Array<number | null>>(() => answersFrom(window.location.search))
+  const [copied, setCopied] = useState(false)
+  const copyTimer = useRef<number | undefined>(undefined)
   const done = answers.every((answer) => answer !== null)
   const level = answers.reduce<number>((sum, answer) => sum + (answer ?? 1), 0)
   const code = done ? suggested[level - 3] : null
@@ -177,6 +189,34 @@ function PlanFinder() {
   useEffect(() => {
     if (code) counts('recomendador', { plano: code })
   }, [code])
+
+  // The address always reflects the answers, so the result is a link that can
+  // be copied, bookmarked or sent on WhatsApp. It leaves `itens` alone: the
+  // list above writes its own parameter in the same address.
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (done) url.searchParams.set('perfil', answers.map((answer) => answer ?? '').join(','))
+    else url.searchParams.delete('perfil')
+    if (url.search !== window.location.search) {
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+    }
+  }, [answers, done])
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), [])
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      counts('recomendador', { acao: 'copiar' })
+      window.clearTimeout(copyTimer.current)
+      copyTimer.current = window.setTimeout(() => setCopied(false), 2400)
+    } catch {
+      // A browser that refuses the clipboard: the address is already in the
+      // bar, so selecting it is the fallback instead of a silent failure.
+      window.prompt(planFinder.share, window.location.href)
+    }
+  }
 
   return (
     <section aria-labelledby="finder-title" className="pb-16">
@@ -227,13 +267,23 @@ function PlanFinder() {
                   {planFinder.whatsapp}
                 </a>
               </div>
-              <button
-                type="button"
-                onClick={() => setAnswers([null, null, null])}
-                className="inline-flex min-h-9 items-center self-start rounded-[8px] text-[13px] text-muted transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-text"
-              >
-                {planFinder.reset}
-              </button>
+              <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <button
+                  type="button"
+                  onClick={share}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-[8px] text-[13px] text-violet-text transition-colors hover:text-white"
+                >
+                  <Link2 className="size-3.5" aria-hidden />
+                  {copied ? planFinder.shared : planFinder.share}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAnswers([null, null, null])}
+                  className="inline-flex min-h-11 items-center rounded-[8px] text-[13px] text-muted transition-colors hover:text-white"
+                >
+                  {planFinder.reset}
+                </button>
+              </div>
             </Card>
           ) : (
             <div className="rounded-card border border-white/15 bg-surface p-6">

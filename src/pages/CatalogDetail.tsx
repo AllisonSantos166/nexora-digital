@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronLeft, MessageCircle, Minus, Plus, Printer } from 'lucide-react'
+import { ArrowRight, CalendarClock, Check, ChevronLeft, MessageCircle, Minus, Plus, Printer } from 'lucide-react'
 import { useEffect } from 'react'
 
 import { Button, buttonClass } from '../components/Button'
@@ -110,6 +110,11 @@ function PrintProposal({
         ))}
       </ul>
 
+      <h2>{catalogDetail.deadline}</h2>
+      <p>
+        {plan?.deadline}. {catalogDetail.deadlineNote}
+      </p>
+
       <h2>{catalogDetail.price}</h2>
       <p>{catalogDetail.validity}</p>
 
@@ -201,6 +206,12 @@ export function CatalogDetail({ slug }: { slug?: string }) {
               <p className="text-[28px] font-medium tabular-nums tracking-[-0.02em] text-white">{brl(item.price)}</p>
               {item.unit ? <p className="text-[13px] text-faint">{item.unit}</p> : null}
               {plan ? <p className="mt-1 text-[14px] text-violet-text">{item.tagline}</p> : null}
+              {plan ? (
+                <p className="mt-2 flex items-center gap-1.5 text-[13px] text-faint">
+                  <CalendarClock className="size-3.5 shrink-0 text-violet-text" aria-hidden />
+                  {catalogDetail.deadline}: {plan.deadline}
+                </p>
+              ) : null}
             </div>
           </Card>
         }
@@ -336,6 +347,7 @@ export function CatalogDetail({ slug }: { slug?: string }) {
                   <div className="flex max-w-[380px] flex-col gap-2 border-t border-white/10 pt-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                     <Eyebrow>{catalogDetail.price}</Eyebrow>
                     <p className="text-pretty text-[15px] leading-[1.55] text-soft">{catalogDetail.validity}</p>
+                    <p className="mt-2 text-[13px] leading-[1.5] text-faint">{catalogDetail.deadlineNote}</p>
                   </div>
                 </Card>
               </Reveal>

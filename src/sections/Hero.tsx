@@ -4,6 +4,8 @@ import { BrowserMockup } from '../components/BrowserMockup'
 import { ButtonLink } from '../components/Button'
 import { Badge } from '../components/Controls'
 import { Container } from '../components/Container'
+import { NeonFrame } from '../components/NeonFrame'
+import { TiltFrame } from '../components/TiltFrame'
 import { VenomButton } from '../components/VenomButton'
 import { hero, photos } from '../content'
 
@@ -57,7 +59,11 @@ export function Hero() {
         </div>
         <div className="enter-scale relative mx-auto w-full max-w-[560px]" style={at(0.1)}>
           <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.17] blur-3xl" aria-hidden />
-          <BrowserMockup className="shadow-card" />
+          <NeonFrame radius="rounded-[18px]">
+            <TiltFrame max={2} scale={1.03}>
+              <BrowserMockup className="shadow-card" />
+            </TiltFrame>
+          </NeonFrame>
         </div>
       </Container>
     </section>

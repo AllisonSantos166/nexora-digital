@@ -20,10 +20,10 @@ export function Why() {
         <Reveal>
           <div className="depth relative isolate overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 backdrop-blur-sm sm:p-10 lg:p-14">
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(139,92,246,0.18),transparent_70%)]" aria-hidden />
-            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+            <div className="grid gap-10 lg:grid-cols-[0.95fr_1.25fr] lg:gap-14">
               <div className="flex flex-col items-start">
                 <Eyebrow>Por que a Inovavexa</Eyebrow>
-                <h2 id="why-title" className="display mt-4 text-balance text-[34px] sm:text-[42px] lg:text-[48px]">
+                <h2 id="why-title" className="display mt-4 text-balance text-[32px] sm:text-[38px] lg:text-[42px]">
                   {why.title.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -40,7 +40,9 @@ export function Why() {
               <ol className="flex flex-col divide-y divide-white/[0.09] border-t border-white/[0.09]">
                 {why.topics.map((topic, i) => (
                   <li key={topic.title} className="grid gap-2 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
-                    <span className="text-[13px] font-medium tabular-nums text-violet-text/80">0{i + 1}</span>
+                    <span className="text-[13px] font-medium tabular-nums text-violet-text/80">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     <div>
                       <h3 className="text-[17px] font-medium tracking-[-0.01em] text-white">{topic.title}</h3>
                       <p className="mt-1.5 text-pretty text-[15px] leading-[1.6] text-muted">{topic.body}</p>
