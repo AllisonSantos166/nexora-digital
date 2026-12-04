@@ -11,8 +11,8 @@ export function Home() {
     <>
       <Hero />
       <Audiences />
-      <CatalogCallout />
       <Why />
+      <CatalogCallout />
       <Milestones />
       <Faq />
       <Mission />

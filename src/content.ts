@@ -44,7 +44,7 @@ export type PhotoKey = keyof typeof photos
 export const seo: Record<string, string> = {
   '/': 'Inovavexa Studio é uma empresa de sites e soluções digitais: sites institucionais, landing pages e catálogos digitais, com conteúdo, identidade e materiais personalizados.',
   '/servicos': 'Do conteúdo ao site no ar: estrutura, design e desenvolvimento em código próprio, com cada tela aprovada antes de virar site.',
-  '/catalogo': 'Seis categorias de site e quatro kits personalizados, com preço à vista. Monte a sua lista e envie tudo pelo WhatsApp.',
+  '/catalogo': 'Seis categorias de site e quatro kits personalizados, com valores de referência. Monte a sua lista, peça uma simulação de orçamento e fale com a equipe pelo WhatsApp.',
   '/catalogo/:slug': 'O que está incluído em cada categoria de site, o que muda no plano seguinte e o comparativo dos seis planos.',
   '/solucoes': 'Site institucional, landing page ou catálogo digital: três formatos de presença digital, com conteúdo, design e código próprios.',
   '/empresa': 'Uma empresa que resolve a presença digital do seu negócio, com foco em sites: conteúdo, identidade e materiais personalizados.',
@@ -74,44 +74,64 @@ export const hero = {
 
 export type Segment = 'institucional' | 'landing' | 'catalogo'
 
-export const audiences: Array<{ id: Segment; title: string; body: string; href: string }> = [
+export const audiences: Array<{ id: Segment; title: string; body: string; example: string; href: string }> = [
   {
     id: 'institucional',
     title: 'Empresas e negócios locais',
     body: 'Quem precisa apresentar a empresa, os serviços e o contato com clareza — e ser encontrado no Google.',
+    example:
+      'Exemplo de estrutura: início com apresentação, serviços em blocos, páginas por área de atuação, provas de confiança e contato com formulário.',
     href: '/orcamento?segment=institucional',
   },
   {
     id: 'landing',
     title: 'Campanhas e lançamentos',
     body: 'Uma página só, com um objetivo só: apresentar uma oferta ou um lançamento e receber contatos.',
+    example:
+      'Exemplo de estrutura: promessa no topo, benefícios em sequência, prova de resultado, perguntas objetivas e um único botão de contato.',
     href: '/orcamento?segment=landing',
   },
   {
     id: 'catalogo',
     title: 'Catálogos, cardápios e vitrines',
     body: 'Uma página para mostrar o que você vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
+    example:
+      'Exemplo de estrutura: capa da marca, itens com foto, descrição e preço, filtro por categoria e botão que abre o pedido no WhatsApp.',
     href: '/orcamento?segment=catalogo',
   },
 ]
 
+/*
+  "Por que a Inovavexa?": a single panel of continuous text split into topics,
+  written to answer the question a visitor actually asks before choosing a team.
+*/
 export const why = {
   title: ['Por que a', 'Inovavexa?'],
-  cards: [
+  lead: 'Não somos a única empresa que faz sites, e não queremos ser escolhidos pelo preço. Queremos ser escolhidos pelo jeito de trabalhar: um projeto acompanhado de perto, com conteúdo escrito para o seu negócio e código próprio — sem template genérico e sem cobrança antes de tudo estar claro.',
+  topics: [
     {
-      kind: 'team' as const,
-      title: 'Ponto de partida, não cópia',
-      body: 'Se você já tem uma referência ou prefere partir de um template, usamos como base — mas o site é montado no nosso código e ajustado ao seu conteúdo.',
+      title: 'Código próprio, sem cópia',
+      body: 'Se você tem uma referência ou prefere partir de um template, usamos como ponto de partida — nunca como resultado final. O site é montado no nosso código, ajustado ao seu conteúdo e à sua identidade, e não fica igual ao de outra empresa.',
     },
     {
-      kind: 'prototype' as const,
-      title: 'Aprovação antes do código',
-      body: 'O desenho de cada página é apresentado e ajustado com você antes de virar site no ar.',
+      title: 'Conteúdo escrito com você',
+      body: 'Textos genéricos não vendem. Antes de desenhar qualquer tela, entendemos o que a empresa faz, para quem vende e o que o site precisa resolver — e então escrevemos cada página com você.',
     },
     {
-      kind: 'volume' as const,
-      title: 'Leve por padrão',
-      body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador.',
+      title: 'Aprovação tela por tela',
+      body: 'O desenho de cada página é apresentado e ajustado antes de virar código. Você acompanha o projeto do briefing à publicação e nada vai para o ar sem a sua aprovação.',
+    },
+    {
+      title: 'Rápido no celular, leve no código',
+      body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador — o que também ajuda a aparecer melhor no Google.',
+    },
+    {
+      title: 'Sem caixa-preta',
+      body: 'Você recebe acesso ao repositório no GitHub para conferir o que está pronto a qualquer momento, e cada escolha é explicada: por que uma seção existe, por que um botão fica ali.',
+    },
+    {
+      title: 'Suporte depois da entrega',
+      body: 'Ajustes do que foi entregue ficam cobertos por 30 dias após a publicação. Depois disso, pequenos ajustes seguem no plano mensal e o atendimento responde em até um dia útil no WhatsApp.',
     },
   ],
 }
@@ -146,12 +166,12 @@ export const mission = {
 
 export const faq = {
   eyebrow: 'Dúvidas',
-  title: 'Perguntas que vêm antes do orçamento',
+  title: 'Dúvidas frequentes antes de realizar um orçamento',
   body: 'Se a sua não estiver aqui, chame no WhatsApp: respondemos direto, sem formulário no meio.',
   items: [
     {
       q: 'Quanto custa um site?',
-      a: 'Cada item do catálogo já tem o preço à vista: são seis categorias de site e quatro kits. O valor do catálogo é o ponto de partida — escopo, quantidade e prazo são confirmados no atendimento, pelo WhatsApp, antes de qualquer cobrança.',
+      a: 'O valor final depende do escopo do projeto: número de páginas, conteúdo, funcionalidades e prazo. O catálogo lista o valor de referência de cada categoria de site e de cada kit — e a simulação do orçamento é feita com a nossa equipe, no WhatsApp, com escopo, quantidade e prazo confirmados antes de qualquer cobrança.',
     },
     {
       q: 'Qual é o prazo de entrega?',
@@ -365,8 +385,8 @@ export type CatalogItem = {
 
 export const catalog = {
   eyebrow: 'Catálogo',
-  title: 'Sites e kits, com preço à vista',
-  body: 'Seis categorias de site e quatro kits personalizados. Monte a sua lista nesta página e envie tudo pelo WhatsApp: aqui não existe loja, carrinho nem pagamento.',
+  title: 'Categorias de site e kits personalizados',
+  body: 'Seis categorias de site e quatro kits para a sua marca. Os valores abaixo são de referência, para você se situar: para uma simulação de orçamento, fale com a nossa equipe — escopo, quantidade e prazo são definidos no atendimento, antes de qualquer cobrança.',
   groups: [
     {
       id: 'sites',
@@ -389,17 +409,23 @@ export const catalog = {
       body: 'A arte de cada kit é feita com a sua logo e as suas cores. Você aprova a prévia antes de qualquer produção.',
     },
     {
-      title: 'Valores do catálogo',
-      body: 'Os preços abaixo são os do catálogo. Escopo, quantidade e prazo são confirmados no atendimento, direto no WhatsApp.',
+      title: 'Valores de referência',
+      body: 'Os valores do catálogo são uma base, não uma proposta fechada. Escopo, quantidade e prazo são confirmados no atendimento, direto no WhatsApp.',
+    },
+    {
+      title: 'Simulação de orçamento',
+      body: 'Para simular o orçamento do seu projeto, entre em contato com a nossa equipe: montamos a proposta com o que o seu site precisa e explicamos cada item.',
     },
     {
       title: 'Sobre os nomes',
       body: 'Inovavexa é o nome da empresa: o site, o atendimento e os projetos. Inovexa é o nome do produto, a linha que aparece nos kits e nas categorias do catálogo.',
     },
   ],
+  simulation:
+    'Para fazer uma simulação de orçamento do seu projeto, entre em contato com a nossa equipe: o valor final é definido com escopo, quantidade e prazo, sem cobrança antes de tudo combinado.',
   table: {
-    title: 'Tabela de preços',
-    body: 'Todos os itens do catálogo, com código e valor. Toque em um item para colocá-lo na lista.',
+    title: 'Tabela de referência',
+    body: 'Todos os itens do catálogo, com código e valor de referência. Toque em um item para colocá-lo na lista.',
   },
   list: {
     title: 'Sua lista',
@@ -677,7 +703,7 @@ export const catalogCompare = {
 export const catalogDetail = {
   back: 'Voltar ao catálogo',
   all: 'Ver o catálogo completo',
-  price: 'Valor à vista',
+  price: 'Valor de referência',
   forWho: 'Para quem é',
   objective: 'Objetivo do plano',
   includes: 'O que está incluído',
@@ -741,7 +767,7 @@ export const planFinder = {
     {
       q: 'O que o site precisa fazer?',
       options: [
-        { label: 'Só existir: apresentar a empresa e o contato', step: 1 },
+        { label: 'Apresentar a empresa e o contato', step: 1 },
         { label: 'Mostrar portfólio, produtos ou um catálogo', step: 2 },
         { label: 'Vender e atender com mais recursos', step: 3 },
       ],
@@ -843,7 +869,7 @@ export const catalogCallout = {
   body: 'Seis categorias de site e quatro kits personalizados. Cada categoria tem a sua própria página, com o que está incluído e o que muda no plano seguinte.',
   button: 'Ver o catálogo completo',
   href: '/catalogo',
-  note: 'Preço à vista, sem loja e sem carrinho: a lista vira uma mensagem pronta no WhatsApp.',
+  note: 'Valores de referência, sem loja e sem carrinho: a lista vira uma mensagem pronta no WhatsApp. Para simular o orçamento, fale com a equipe.',
 }
 
 /* ---------- Empresa ---------- */

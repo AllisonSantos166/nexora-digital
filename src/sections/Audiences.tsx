@@ -13,24 +13,41 @@ const preview: Record<Segment, PreviewVariant> = {
   catalogo: 'app',
 }
 
-/** "Para quem construímos": the three formats, each with a site preview. */
+/** Small label under a preview, naming what the drawn page is. */
+const caption: Record<Segment, string> = {
+  institucional: 'Site institucional',
+  landing: 'Landing page',
+  catalogo: 'Catálogo digital',
+}
+
+/** "Para quem construímos": the three formats, each with a preview and structure. */
 export function Audiences() {
   return (
     <section aria-labelledby="audiences-title" className="pb-10 pt-24 sm:pb-12 sm:pt-32">
-      <Container>
+      <Container size="xl">
         <Reveal>
-          <SectionHeading id="audiences-title" title="Para quem construímos" size="md" />
+          <SectionHeading
+            id="audiences-title"
+            eyebrow="Formatos"
+            title="Para quem construímos"
+            body="Três formatos de site, cada um com uma estrutura própria. As imagens mostram o tipo de página que o seu projeto recebe."
+            size="md"
+          />
         </Reveal>
-        <ul className="mx-auto mt-14 grid max-w-[1120px] gap-12 sm:grid-cols-3 sm:gap-6">
+        <ul className="mx-auto mt-14 grid max-w-[1180px] gap-10 sm:grid-cols-3 sm:gap-6">
           {audiences.map((a, i) => (
             <Reveal as="li" key={a.id} delay={i * 0.08} className="flex">
               {/* A rounded frame around what was bare: the preview and the
                   text read as one piece instead of floating on the page. */}
               <div className="flex w-full flex-col items-center rounded-card border border-white/[0.12] bg-white/[0.025] px-5 pb-6 pt-5 text-center sm:px-6">
                 <BrowserMockup variant={preview[a.id]} label="" className="w-full max-w-[340px] opacity-95 shadow-card" />
-                <h3 className="mt-6 text-[17px] font-medium">{a.title}</h3>
-                <p className="mt-2 max-w-[320px] text-pretty text-[15px] leading-[1.5] text-muted">{a.body}</p>
-                <TextLink href={a.href} className="mt-3 text-[14px]">
+                <span className="mt-2 block text-[12px] font-medium tracking-[0.02em] text-faint">
+                  Exemplo · {caption[a.id]}
+                </span>
+                <h3 className="mt-4 text-[17px] font-medium">{a.title}</h3>
+                <p className="mt-2 max-w-[340px] text-pretty text-[15px] leading-[1.5] text-muted">{a.body}</p>
+                <p className="mt-3 max-w-[340px] text-pretty text-[14px] leading-[1.55] text-faint">{a.example}</p>
+                <TextLink href={a.href} className="mt-4 text-[14px]">
                   {cta.label}
                 </TextLink>
               </div>

@@ -1,62 +1,57 @@
-import { BrowserMockup } from '../components/BrowserMockup'
-import { Card, CardText } from '../components/Card'
+import { TextLink } from '../components/Button'
 import { Container } from '../components/Container'
 import { LogoMark } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { Streaks } from '../components/Streaks'
-import { SectionHeading } from '../components/Typography'
+import { Eyebrow } from '../components/Typography'
 import { why } from '../content'
 
-/** "Por que a Inovavexa?": three proof cards over a band of violet streaks. */
+/**
+ * "Por que a Inovavexa?": one transparent panel with continuous text split into
+ * topics, so the argument reads as an argument instead of a grid of short cards.
+ */
 export function Why() {
-  const [team, prototype, volume] = why.cards
   return (
     <section aria-labelledby="why-title" className="relative isolate overflow-hidden py-24 sm:py-32">
-      <Container>
+      <div className="absolute inset-x-0 top-1/2 -z-10 h-[150%] -translate-y-1/2" aria-hidden>
+        <Streaks intensity={1.4} />
+      </div>
+      <Container size="xl">
         <Reveal>
-          <SectionHeading id="why-title" title={why.title} />
+          <div className="depth relative isolate overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 backdrop-blur-sm sm:p-10 lg:p-14">
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(139,92,246,0.18),transparent_70%)]" aria-hidden />
+            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+              <div className="flex flex-col items-start">
+                <Eyebrow>Por que a Inovavexa</Eyebrow>
+                <h2 id="why-title" className="display mt-4 text-balance text-[34px] sm:text-[42px] lg:text-[48px]">
+                  {why.title.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </h2>
+                <p className="mt-5 text-pretty text-[16px] leading-[1.6] text-muted">{why.lead}</p>
+                <TextLink href="/servicos" className="mt-6">
+                  Ver como trabalhamos
+                </TextLink>
+                <LogoMark className="mt-10 size-16 rounded-[18px] ring-1 ring-white/20 lg:mt-auto" />
+              </div>
+
+              <ol className="flex flex-col divide-y divide-white/[0.09] border-t border-white/[0.09]">
+                {why.topics.map((topic, i) => (
+                  <li key={topic.title} className="grid gap-2 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
+                    <span className="text-[13px] font-medium tabular-nums text-violet-text/80">0{i + 1}</span>
+                    <div>
+                      <h3 className="text-[17px] font-medium tracking-[-0.01em] text-white">{topic.title}</h3>
+                      <p className="mt-1.5 text-pretty text-[15px] leading-[1.6] text-muted">{topic.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </Reveal>
       </Container>
-      <div className="relative mt-14 sm:mt-20">
-        <div className="absolute inset-x-0 top-1/2 -z-10 h-[150%] -translate-y-1/2" aria-hidden>
-          <Streaks intensity={1.4} />
-        </div>
-        <Container size="xl">
-          <ul className="mx-auto grid max-w-[420px] gap-4 lg:max-w-[1180px] lg:grid-cols-3 lg:gap-8">
-            <Reveal as="li">
-              <Card tone="violet" as="article" className="flex h-[560px] flex-col sm:h-[600px]">
-                <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_80%_15%,rgba(255,255,255,0.18),transparent_70%)]" aria-hidden />
-                <CardText title={team.title} body={team.body} />
-                <div className="relative mt-auto flex flex-col items-center gap-5 pb-10">
-                  <LogoMark className="size-24 rounded-[24px] shadow-glow-violet" />
-                  <p className="px-8 text-center text-[13px] leading-relaxed text-white/75">
-                    Sites institucionais, landing pages e catálogos digitais, cada um feito do zero.
-                  </p>
-                </div>
-              </Card>
-            </Reveal>
-            <Reveal as="li" delay={0.08}>
-              <Card tone="indigo" as="article" className="flex h-[560px] flex-col sm:h-[600px]">
-                <div className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-[#2c1250] to-transparent" aria-hidden />
-                <CardText title={prototype.title} body={prototype.body} />
-                <div className="relative mx-auto mt-auto w-[92%] translate-y-[6%]">
-                  <div className="absolute inset-[16%] -z-10 rounded-full bg-violet/[0.24] blur-2xl" aria-hidden />
-                  <BrowserMockup variant="landing" label="" className="rotate-[-2deg] shadow-card" />
-                </div>
-              </Card>
-            </Reveal>
-            <Reveal as="li" delay={0.16}>
-              <Card tone="stripes" as="article" className="flex h-[560px] flex-col sm:h-[600px]">
-                <div className="absolute inset-x-0 top-0 -z-10 h-[45%] bg-gradient-to-b from-[#3b1a63] via-[#2a1050]/70 to-transparent" aria-hidden />
-                <CardText title={volume.title} body={volume.body} />
-                <div className="relative mx-auto mt-auto w-[92%] translate-y-[6%]">
-                  <BrowserMockup variant="institutional" label="" className="rotate-[2deg] shadow-card" />
-                </div>
-              </Card>
-            </Reveal>
-          </ul>
-        </Container>
-      </div>
     </section>
   )
 }

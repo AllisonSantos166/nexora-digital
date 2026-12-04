@@ -119,7 +119,10 @@ function ItemCard({ item, on, onToggle }: { item: CatalogItem; on: boolean; onTo
               item.name
             )}
           </h3>
-          <p className="shrink-0 text-[17px] font-medium text-white">{brl(item.price)}</p>
+          <p className="shrink-0 text-right leading-tight">
+            <span className="block text-[17px] font-medium text-white">{brl(item.price)}</span>
+            <span className="block text-[11px] text-faint">valor de referência</span>
+          </p>
         </div>
         <p className="text-[12px] tracking-[0.04em] text-faint tabular-nums">{item.code}</p>
         <p className="text-[14px] text-violet-text">{item.tagline}</p>
@@ -330,6 +333,7 @@ export function Catalog() {
             {picked.length ? catalog.list.quote : cta.label}
           </Link>
         </div>
+        <p className="mt-5 max-w-[560px] text-pretty text-[14px] leading-[1.55] text-faint">{catalog.simulation}</p>
       </PageHeader>
 
       <section aria-labelledby="intent-title" className="pb-14">
@@ -393,6 +397,7 @@ export function Catalog() {
               <MorphText text={catalog.table.title} />
             </h2>
             <p className="max-w-[620px] text-pretty text-[16px] leading-[1.55] text-muted">{catalog.table.body}</p>
+            <p className="max-w-[620px] text-pretty text-[14px] leading-[1.55] text-faint">{catalog.simulation}</p>
           </div>
           <div className="rounded-card border border-white/15 bg-surface">
             {/* Phones get rows instead of a table that would scroll sideways. */}
