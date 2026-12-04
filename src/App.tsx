@@ -10,6 +10,7 @@ import { applyMeta } from './lib/seo'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Footer } from './sections/Footer'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { Nav } from './sections/Nav'
 
 // Inner pages load on demand so the landing page ships alone.
@@ -123,6 +124,7 @@ export function App() {
         <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
       </main>
       <Footer />
+      <WhatsAppFloat />
       {/* Vercel's own counters: one shared script, no cookies, no banner. */}
       <Insights />
     </>
