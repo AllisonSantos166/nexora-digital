@@ -2,21 +2,25 @@
 
 > Estúdio de criação de sites: sites institucionais, landing pages e catálogos digitais, com conteúdo, identidade e materiais personalizados para a sua empresa.
 
-O catálogo tem preço à vista e não tem loja, carrinho nem pagamento: a lista de
-itens vira uma mensagem pronta no WhatsApp. Escopo, quantidade e prazo são
+O catálogo trabalha com valores de referência e não tem loja, carrinho nem
+pagamento: a lista de itens vira uma mensagem pronta no WhatsApp. Para uma
+simulação de orçamento, fale com a equipe: escopo, quantidade e prazo são
 confirmados no atendimento, antes de qualquer cobrança.
 
 ## Páginas
 
 - [Início](https://nexora-digital-topaz.vercel.app/): o que o estúdio faz, para quem e por quê.
 - [Serviços](https://nexora-digital-topaz.vercel.app/servicos): do conteúdo ao site no ar, etapa por etapa.
-- [Catálogo](https://nexora-digital-topaz.vercel.app/catalogo): seis categorias de site e quatro kits, com preço à vista.
+- [Catálogo](https://nexora-digital-topaz.vercel.app/catalogo): seis categorias de site e quatro kits, com valor de referência e simulação de orçamento pelo WhatsApp.
 - [Soluções](https://nexora-digital-topaz.vercel.app/solucoes): site institucional, landing page e catálogo digital.
 - [Empresa](https://nexora-digital-topaz.vercel.app/empresa): apresentação do estúdio, valores e cronograma do projeto.
 - [Orçamento](https://nexora-digital-topaz.vercel.app/orcamento): briefing em três passos, sem enviar nada a um servidor.
 - [Contato](https://nexora-digital-topaz.vercel.app/contato): WhatsApp, e-mail de suporte e e-mail comercial.
 
 ## Catálogo de sites
+
+Os valores abaixo são de referência, para você se situar; o orçamento é simulado
+com a equipe no atendimento.
 
 - [Start (INV-WEB-001)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-001): R$ 789,90, uma página com a empresa, os serviços e o contato.
 - [Essential (INV-WEB-002)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-002): R$ 1.169,90, apresentação em mais seções ou páginas.
