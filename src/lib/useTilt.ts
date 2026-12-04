@@ -1,35 +1,32 @@
 import { useEffect, useRef } from 'react'
-import type { ReactNode } from 'react'
 
-import { cx } from '../lib/cx'
-import { useReducedMotion } from '../lib/useReducedMotion'
+import { useReducedMotion } from './useReducedMotion'
 
 /*
   The window leans a couple of degrees toward the pointer and grows to 103%,
-  then springs back when the pointer leaves — a repel feel, not a spin. It is
-  one transform on a wrapper of its own, so the fade/slide of whatever is
-  inside (the changing stage, the entrance) keeps animating inside it and
-  neither effect cancels the other.
+  then springs back when the pointer leaves — a repel feel, not a spin.
+
+  The transform is written on the window element itself, so there is no second
+  wrapper to disagree with it: the whole frame (background, rim, content) moves
+  as one piece instead of the picture sliding out of its own border.
 
   Off on touch screens (there is no pointer to follow) and with reduced motion.
 */
-export function TiltFrame({
-  children,
-  className,
+export function useTilt<T extends HTMLElement>({
   max = 2,
   scale = 1.03,
+  enabled = true,
 }: {
-  children: ReactNode
-  className?: string
   max?: number
   scale?: number
-}) {
-  const ref = useRef<HTMLDivElement>(null)
+  enabled?: boolean
+} = {}) {
+  const ref = useRef<T>(null)
   const reduce = useReducedMotion()
 
   useEffect(() => {
     const el = ref.current
-    if (!el || reduce) return
+    if (!el || reduce || !enabled) return
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
 
     const target = { x: 0, y: 0, scale: 1 }
@@ -87,15 +84,7 @@ export function TiltFrame({
       if (raf) cancelAnimationFrame(raf)
       el.style.transform = ''
     }
-  }, [max, reduce, scale])
+  }, [enabled, max, reduce, scale])
 
-  return (
-    <div
-      ref={ref}
-      className={cx('tilt-frame will-change-transform [transform-style:preserve-3d]', className)}
-      style={reduce ? undefined : { transformOrigin: 'center' }}
-    >
-      {children}
-    </div>
-  )
+  return ref
 }

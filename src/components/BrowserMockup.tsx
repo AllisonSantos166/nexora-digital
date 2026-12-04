@@ -1,4 +1,5 @@
 import { cx } from '../lib/cx'
+import { useTilt } from '../lib/useTilt'
 
 /*
   Abstract site previews drawn in markup: a browser frame with a violet hero,
@@ -168,13 +169,19 @@ export function BrowserMockup({
   variant = 'institutional',
   className,
   label,
+  tilt = true,
 }: {
   variant?: PreviewVariant
   className?: string
   label?: string
+  /** The lean toward the pointer. Off where the window is the main one and a lit rim already moves around it. */
+  tilt?: boolean
 }) {
+  const tiltRef = useTilt<HTMLDivElement>({ enabled: tilt })
+
   return (
     <div
+      ref={tiltRef}
       className={cx('depth overflow-hidden rounded-[16px] bg-[#0b0614] p-2 ring-1 ring-inset ring-white/12', className)}
       {...(label === '' ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label ?? titles[variant] })}
     >

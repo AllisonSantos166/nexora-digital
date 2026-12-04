@@ -338,30 +338,28 @@
 }
 
 /*
-  The lit rim around the main windows. A conic gradient turns along the border:
-  the mask keeps only the 1px ring, so the inside of the window stays exactly
-  as it was (its own background, its own border, its own shadow).
+  The lit rim around the main windows: two arcs of light running along the same
+  border, one clockwise and one against it, so they pass each other instead of
+  chasing. Two pixels wide, because a hairline disappeared on a phone screen.
+
+  Each pseudo-element is masked down to the ring only, so the inside of the
+  window stays exactly as it was (its own background, its own border, its own
+  shadow). `inherits: false` gives each of them its own angle — that is what
+  lets the second arc turn the other way.
 */
 @property --neon-angle {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
 }
-.neon-frame::before {
+.neon-frame::before,
+.neon-frame::after {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: -2px;
   z-index: 4;
   border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0deg,
-    rgb(168 85 247 / calc(0.9 * var(--neon-strength, 1))) 42deg,
-    rgb(244 114 182 / calc(0.7 * var(--neon-strength, 1))) 92deg,
-    transparent 168deg,
-    transparent 360deg
-  );
+  padding: 2px;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -371,15 +369,45 @@
     linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
-  animation: neon-turn 11s linear infinite;
+}
+.neon-frame::before {
+  background: conic-gradient(
+    from var(--neon-angle),
+    transparent 0deg,
+    rgb(168 85 247 / calc(1 * var(--neon-strength, 1))) 26deg,
+    rgb(244 114 182 / calc(0.85 * var(--neon-strength, 1))) 74deg,
+    transparent 150deg,
+    transparent 360deg
+  );
+  animation: neon-turn 9s linear infinite;
+}
+.neon-frame::after {
+  background: conic-gradient(
+    from var(--neon-angle),
+    transparent 0deg,
+    rgb(56 189 248 / calc(0.9 * var(--neon-strength, 1))) 22deg,
+    rgb(167 139 250 / calc(0.8 * var(--neon-strength, 1))) 66deg,
+    transparent 140deg,
+    transparent 360deg
+  );
+  animation: neon-turn-back 14s linear infinite;
 }
 @keyframes neon-turn {
   to {
     --neon-angle: 360deg;
   }
 }
+@keyframes neon-turn-back {
+  from {
+    --neon-angle: 360deg;
+  }
+  to {
+    --neon-angle: 0deg;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .neon-frame::before {
+  .neon-frame::before,
+  .neon-frame::after {
     animation: none;
   }
 }

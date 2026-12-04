@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { BrowserMockup } from '../components/BrowserMockup'
 import { Container } from '../components/Container'
 import { NeonFrame } from '../components/NeonFrame'
-import { TiltFrame } from '../components/TiltFrame'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/Typography'
 import { milestones } from '../content'
@@ -149,19 +148,18 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
           <Reveal className="h-full">
             {/*
               One frame for all five stages: switching a step swaps the drawing
-              inside the window, never the window's own size or position. The
-              neon rim and the tilt sit on wrappers of their own, so the
-              fade-in of the new drawing keeps its own animation.
+              inside the window, never the window's own size or position. This
+              is a main window, so it carries the lit rim and no lean — the rim
+              turns around a window that stays still, and the fade-in of the new
+              drawing plays inside it.
             */}
             <NeonFrame className="h-full" radius="rounded-card">
-              <TiltFrame className="h-full" max={2} scale={1.03}>
-                <div className="depth relative flex h-[318px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:h-[382px] sm:p-9 lg:h-[440px]">
-                  <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
-                  <div key={active} className="rise-in flex w-full items-center justify-center">
-                    <Visual />
-                  </div>
+              <div className="depth relative flex h-[318px] items-center justify-center overflow-hidden rounded-card bg-surface p-6 ring-1 ring-inset ring-white/10 sm:h-[382px] sm:p-9 lg:h-[440px]">
+                <div className="absolute inset-[18%] -z-10 rounded-full bg-violet/[0.12] blur-3xl" aria-hidden />
+                <div key={active} className="rise-in flex w-full items-center justify-center">
+                  <Visual />
                 </div>
-              </TiltFrame>
+              </div>
             </NeonFrame>
           </Reveal>
 
