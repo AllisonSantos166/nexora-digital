@@ -83,7 +83,7 @@ export function Quote() {
   const message = (d: Draft) => {
     const org = [d.organisation, d.role].filter(Boolean).join(' · ')
     return [
-      'Olá, Inovavexa Studio! Vim pelo site e quero um orçamento.',
+      'Olá! Vim pelo site da Inovavexa Studio e gostaria de solicitar um orçamento para o meu projeto.',
       '',
       `Nome: ${d.name}`,
       `E-mail: ${d.email}`,

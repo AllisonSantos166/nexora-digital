@@ -25,7 +25,7 @@ export function NotFound() {
             <LinkRow href="/solucoes" title="Soluções" body="Site institucional ou landing page." />
           </li>
           <li>
-            <LinkRow href="/contato" title="Contato" body="Fale com a gente." />
+            <LinkRow href="/contato" title="Contato" body="Fale com a nossa equipe." />
           </li>
         </ul>
       </Container>

@@ -212,7 +212,7 @@ export function StyleGuide() {
                   Pedir orçamento
                 </TextLink>
                 <TextLink href="/contato" tone="muted">
-                  Fale com a gente
+                  Fale com a equipe
                 </TextLink>
               </div>
             </div>

@@ -129,7 +129,7 @@ export function Milestones({ title = 'Como um projeto acontece' }: { title?: str
           <SectionHeading
             id="milestones-title"
             title={title}
-            body="A primeira versão fica pronta em poucos dias. Cerca de uma semana é dedicada aos testes do site — celular, computador, links, formulários e velocidade — antes de ele ir ao ar. Toque em uma etapa para ver o que acontece."
+            body="A primeira versão fica pronta em poucos dias. Cerca de uma semana é dedicada aos testes do site — celular, computador, links, formulários e velocidade — antes da publicação. Selecione uma etapa para ver o que acontece."
             size="md"
           />
         </Reveal>

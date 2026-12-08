@@ -67,7 +67,7 @@ export const cta = { label: 'Pedir orçamento', href: '/orcamento' }
 export const hero = {
   eyebrow: 'Sites e soluções para empresas',
   title: ['Sites que apresentam', 'a sua empresa'],
-  body: 'Somos a Inovavexa Studio. Fazemos o site da sua empresa e cuidamos do que vem junto: conteúdo, identidade e materiais personalizados. O foco é o site; o resto a gente resolve com você.',
+  body: 'Somos a Inovavexa Studio. Desenvolvemos o site da sua empresa e cuidamos das entregas que vêm com ele: conteúdo, identidade e materiais personalizados. O site é o centro do projeto; as demais frentes são definidas junto ao cliente e constam na proposta.',
   primary: { label: 'Pedir orçamento', href: '/orcamento' },
   secondary: { label: 'Ver serviços', href: '/servicos' },
 }
@@ -86,7 +86,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   {
     id: 'landing',
     title: 'Campanhas e lançamentos',
-    body: 'Uma página só, com um objetivo só: apresentar uma oferta ou um lançamento e receber contatos.',
+    body: 'Uma única página, com um único objetivo: apresentar uma oferta ou um lançamento e gerar contatos qualificados.',
     example:
       'Exemplo de estrutura: promessa no topo, benefícios em sequência, prova de resultado, perguntas objetivas e um único botão de contato.',
     href: '/orcamento?segment=landing',
@@ -94,7 +94,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   {
     id: 'catalogo',
     title: 'Catálogos, cardápios e vitrines',
-    body: 'Uma página para mostrar o que você vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
+    body: 'Uma página para apresentar o que a empresa vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
     example:
       'Exemplo de estrutura: capa da marca, itens com foto, descrição e preço, filtro por categoria e botão que abre o pedido no WhatsApp.',
     href: '/orcamento?segment=catalogo',
@@ -107,47 +107,47 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
 */
 export const why = {
   title: ['Dez motivos para', 'escolher a Inovavexa'],
-  lead: 'Não somos a única empresa que faz sites, e não queremos ser escolhidos pelo preço. Queremos ser escolhidos pelo jeito de trabalhar: um projeto acompanhado de perto, com conteúdo escrito para o seu negócio e código próprio — sem template genérico e sem cobrança antes de tudo estar claro.',
+  lead: 'Não somos a única empresa que desenvolve sites, e não queremos ser escolhidos apenas pelo preço. Queremos ser escolhidos pelo método de trabalho: um projeto conduzido de perto, com conteúdo escrito para o seu negócio e código próprio — sem template genérico e sem cobrança antes de o escopo estar definido.',
   topics: [
     {
       title: 'Código próprio, sem cópia',
-      body: 'Se você tem uma referência ou prefere partir de um template, usamos como ponto de partida — nunca como resultado final. O site é montado no nosso código, ajustado ao seu conteúdo e à sua identidade, e não fica igual ao de outra empresa.',
+      body: 'Se você tem uma referência ou prefere partir de um template, esse material é usado como ponto de partida — nunca como resultado final. O site é desenvolvido em código próprio, ajustado ao seu conteúdo e à sua identidade, e não fica igual ao de outra empresa.',
     },
     {
-      title: 'Conteúdo escrito com você',
-      body: 'Textos genéricos não vendem. Antes de desenhar qualquer tela, entendemos o que a empresa faz, para quem vende e o que o site precisa resolver — e então escrevemos cada página com você.',
+      title: 'Conteúdo escrito para o seu negócio',
+      body: 'Textos genéricos não convertem. Antes de desenhar qualquer tela, entendemos o que a empresa faz, para quem vende e o que o site precisa resolver; a partir disso, escrevemos cada página junto ao cliente.',
     },
     {
       title: 'Orçamento claro antes de começar',
-      body: 'Antes de qualquer cobrança você recebe por escrito o escopo, o prazo e o valor combinados. O valor de referência do catálogo é o ponto de partida da conversa, não uma promessa: o que muda o preço é o tamanho do projeto, e isso aparece na proposta antes de você decidir.',
+      body: 'Antes de qualquer cobrança, você recebe por escrito o escopo, o prazo e o valor acordados. O valor de referência do catálogo é o ponto de partida da conversa, não uma promessa: o investimento varia conforme o tamanho do projeto, e essa diferença consta na proposta antes da sua decisão.',
     },
     {
       title: 'Aprovação tela por tela',
-      body: 'O desenho de cada página é apresentado e ajustado antes de virar código. Você acompanha o projeto do briefing à publicação e nada vai para o ar sem a sua aprovação.',
+      body: 'O desenho de cada página é apresentado e ajustado antes de virar código. Você acompanha o projeto do briefing à publicação, e nada é publicado sem a sua aprovação.',
     },
     {
       title: 'Prazos definidos, etapa por etapa',
-      body: 'Um site de uma página ou com poucas seções fica pronto em cerca de duas semanas: uma para entender o negócio e fechar o conteúdo, outra para construir, testar e publicar. Projetos completos levam de três semanas a um mês. O prazo vai na proposta e você acompanha cada etapa.',
+      body: 'Um site de uma página ou com poucas seções fica pronto em cerca de duas semanas: uma para entender o negócio e fechar o conteúdo, outra para construir, testar e publicar. Projetos completos levam de três semanas a um mês. O prazo consta na proposta e cada etapa é acompanhada pelo cliente.',
     },
     {
       title: 'Rápido no celular, leve no código',
-      body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador — o que também ajuda a aparecer melhor no Google.',
+      body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador — fator que também favorece o desempenho nos mecanismos de busca.',
     },
     {
       title: 'Atendimento direto, com quem faz',
-      body: 'Você fala com quem está construindo o seu site, no WhatsApp, e recebe resposta em até um dia útil. Sem central, sem protocolo e sem robô: a dúvida sobre uma seção é respondida por quem desenhou ela.',
+      body: 'O atendimento é feito por quem desenvolve o seu site, no WhatsApp, com resposta em até um dia útil. Sem central de atendimento, sem protocolo e sem robô: dúvidas sobre uma seção são respondidas por quem a desenvolveu.',
     },
     {
       title: 'Preparado para ser encontrado',
-      body: 'O site sai com endereço próprio por página, títulos e descrições escritos para o Google, mapa do site e dados estruturados — e também um resumo em texto que assistentes de IA conseguem ler. Aparecer na busca começa na estrutura, não no anúncio.',
+      body: 'O site é entregue com endereço próprio por página, títulos e descrições otimizados para o Google, mapa do site e dados estruturados — além de um resumo em texto legível por assistentes de IA. Aparecer na busca começa na estrutura, não no anúncio.',
     },
     {
-      title: 'Sem caixa-preta',
-      body: 'Você recebe acesso ao repositório no GitHub para conferir o que está pronto a qualquer momento, e cada escolha é explicada: por que uma seção existe, por que um botão fica ali.',
+      title: 'Transparência no processo',
+      body: 'Você recebe acesso ao repositório no GitHub para conferir o andamento a qualquer momento, e cada decisão é justificada: por que uma seção existe e por que um botão está naquele ponto.',
     },
     {
-      title: 'Suporte depois da entrega',
-      body: 'Ajustes do que foi entregue ficam cobertos por 30 dias após a publicação. Depois disso, pequenos ajustes seguem no plano mensal e o atendimento responde em até um dia útil no WhatsApp.',
+      title: 'Suporte após a entrega',
+      body: 'Ajustes referentes ao que foi entregue ficam cobertos por 30 dias após a publicação. Depois desse prazo, pequenos ajustes seguem no plano mensal, com atendimento em até um dia útil no WhatsApp.',
     },
   ],
 }
@@ -155,21 +155,21 @@ export const why = {
 export type Milestone = { title: string; body: string; current?: boolean }
 
 export const milestones: Milestone[] = [
-  { title: 'Briefing', body: 'Conversa de diagnóstico: objetivos, público, concorrência e o que o site precisa resolver.' },
+  { title: 'Briefing', body: 'Reunião de diagnóstico: objetivos, público, concorrência e o que o site precisa resolver.' },
   { title: 'Conteúdo e estrutura', body: 'Mapa do site, jornada do visitante e texto de cada página definidos antes de qualquer tela.' },
-  { title: 'Protótipo', body: 'O desenho das páginas é apresentado para você aprovar cada tela antes do código.' },
+  { title: 'Protótipo', body: 'O desenho das páginas é apresentado para aprovação de cada tela antes do código.' },
   {
     title: 'Desenvolvimento e testes',
     body: 'O site vira código e passa por cerca de uma semana de testes: celular, computador, links, formulários e velocidade.',
   },
-  { title: 'Publicação', body: 'Site no ar no seu domínio, com os últimos ajustes combinados.' },
+  { title: 'Publicação', body: 'Site publicado no seu domínio, com os últimos ajustes acordados.' },
 ]
 
 export const mission = {
   title: ['Vamos construir', 'o seu próximo site?'],
   rows: [
     { title: 'Pedir um orçamento', body: 'Conte o que precisa e receba uma proposta com escopo, prazo e valor.', href: '/orcamento' },
-    { title: 'Falar com o estúdio', body: 'Dúvidas, parcerias ou indicações: fale direto com a gente.', href: '/contato' },
+    { title: 'Falar com o estúdio', body: 'Dúvidas, parcerias e indicações: fale diretamente com a nossa equipe.', href: '/contato' },
   ],
 }
 
@@ -183,7 +183,7 @@ export const mission = {
 export const faq = {
   eyebrow: 'Dúvidas',
   title: 'Dúvidas frequentes antes de realizar um orçamento',
-  body: 'Se a sua não estiver aqui, chame no WhatsApp: respondemos direto, sem formulário no meio.',
+  body: 'Se a sua dúvida não estiver aqui, fale com a nossa equipe no WhatsApp: o atendimento é direto, sem formulário intermediário.',
   items: [
     {
       q: 'Quanto custa um site?',
@@ -194,32 +194,32 @@ export const faq = {
       a: 'A primeira versão fica pronta em poucos dias. Para um site de uma página ou com poucas seções, o prazo total é de cerca de duas semanas: uma para entender o negócio, definir a estrutura e escrever o conteúdo, e outra para construir, testar (celular, computador, links, formulários e velocidade) e publicar. Projetos mais completos levam de três semanas a um mês. O prazo final é confirmado na proposta, antes de começar.',
     },
     {
-      q: 'O que eu preciso enviar para começar?',
-      a: 'O essencial é o que a empresa faz, para quem e o que o site precisa resolver. Logo, cores, fotos e textos ajudam bastante, mas não são obrigatórios: a estrutura e o texto de cada página são escritos junto com você.',
+      q: 'O que é necessário enviar para começar?',
+      a: 'O essencial é o que a empresa faz, para quem e o que o site precisa resolver. Logo, cores, fotos e textos ajudam, mas não são obrigatórios: a estrutura e o texto de cada página são desenvolvidos junto ao cliente.',
     },
     {
-      q: 'Tenho uma referência ou um template que gosto. Vocês copiam?',
-      a: 'Usamos como ponto de partida, não como cópia. O site é montado no nosso código e ajustado ao seu conteúdo, com a sua identidade — a referência serve para acertar o rumo, não para definir o resultado.',
+      q: 'Tenho uma referência ou um template. Vocês copiam?',
+      a: 'O material é usado como ponto de partida, não como cópia. O site é desenvolvido em código próprio e ajustado ao seu conteúdo, com a sua identidade — a referência orienta a direção, não define o resultado.',
     },
     {
-      q: 'Quando eu vejo o site pronto?',
-      a: 'Antes de existir código: o desenho de cada página é apresentado e ajustado com você. Só depois da sua aprovação o site vira código e vai para o ar. Você acompanha cada etapa do projeto, do briefing à publicação.',
+      q: 'Quando o site fica pronto?',
+      a: 'O desenho de cada página é apresentado e ajustado com o cliente antes de existir código. Só depois da aprovação o site é desenvolvido e publicado. Cada etapa do projeto é acompanhada pelo cliente, do briefing à publicação.',
     },
     {
       q: 'O valor é único ou tem mensalidade?',
-      a: 'O site tem um valor único, pago à vista. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio: ele inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor é do serviço contínuo, definido na proposta conforme o tamanho do site e o suporte combinado — não é só o repasse de hospedagem e domínio. Quem prefere ficar com o código recebe o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
+      a: 'O site tem um valor único, pago à vista. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio: ele inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor é do serviço contínuo, definido na proposta conforme o tamanho do site e o suporte combinado — não é apenas o repasse de hospedagem e domínio. Quem prefere ficar com o código recebe o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
     },
     {
-      q: 'As mudanças depois da entrega têm garantia?',
-      a: 'Sim. Correções e ajustes do que foi entregue ficam cobertos por 30 dias a partir da publicação do site. Depois desse prazo, pequenos ajustes continuam no plano mensal e mudanças maiores viram um orçamento de manutenção, sempre combinado antes de começar.',
+      q: 'As mudanças após a entrega têm garantia?',
+      a: 'Sim. Correções e ajustes referentes ao que foi entregue ficam cobertos por 30 dias a partir da publicação do site. Depois desse prazo, pequenos ajustes continuam no plano mensal e mudanças maiores passam a ser um orçamento de manutenção, sempre acordado antes do início.',
     },
     {
-      q: 'Vou conseguir editar o site depois?',
-      a: 'Sim. Ajustes de texto, foto e contato entram no plano mensal e podem ser pedidos direto no WhatsApp. Mudanças de estrutura, como páginas ou seções novas, entram como um novo escopo, com valor combinado antes.',
+      q: 'É possível editar o site depois?',
+      a: 'Sim. Ajustes de texto, foto e contato fazem parte do plano mensal e podem ser solicitados pelo WhatsApp. Mudanças de estrutura, como páginas ou seções novas, entram como novo escopo, com valor acordado previamente.',
     },
     {
-      q: 'Em quanto tempo vocês respondem?',
-      a: 'No WhatsApp, em até um dia útil. Por e-mail, em até dois dias úteis. Pedidos de orçamento podem levar um pouco mais quando exigem uma proposta detalhada, mas você recebe uma resposta com o próximo passo em qualquer um dos canais.',
+      q: 'Qual é o prazo de resposta?',
+      a: 'No WhatsApp, em até um dia útil; por e-mail, em até dois dias úteis. Pedidos de orçamento podem levar mais tempo quando exigem uma proposta detalhada, mas a resposta com o próximo passo é enviada em qualquer um dos canais.',
     },
   ],
 }
@@ -261,7 +261,7 @@ export const footer = {
 export const services = {
   eyebrow: 'Serviços',
   title: 'Do conteúdo ao site no ar',
-  body: 'Cada projeto começa pelo que o site precisa resolver. Definimos o conteúdo, desenhamos a experiência e construímos o site em código próprio — sem sobra e sem peso desnecessário. E como a sua empresa não é só o site, resolvemos o que vem junto: identidade, materiais e presença digital.',
+  body: 'Cada projeto começa pelo que o site precisa resolver. Definimos o conteúdo, desenhamos a experiência e desenvolvemos o site em código próprio — sem excessos e sem peso desnecessário. Como a sua empresa não se resume ao site, também entregamos o que vem junto: identidade, materiais e presença digital.',
   parts: [
     {
       id: 'estrategia',
@@ -290,7 +290,7 @@ export const services = {
     {
       id: 'entrega',
       name: 'Publicação e acompanhamento',
-      body: 'Colocamos o site no ar no seu domínio, conferimos velocidade e acessibilidade e ficamos por perto nos primeiros ajustes.',
+      body: 'Publicamos o site no seu domínio, conferimos velocidade e acessibilidade e acompanhamos os primeiros ajustes.',
       spec: 'Entrega',
       x: 30,
       y: 84,
@@ -298,7 +298,7 @@ export const services = {
   ],
   scope: {
     title: 'Tudo para a sua empresa, começando pelo site',
-    body: 'Não somos só um estúdio de sites. Somos a empresa que organiza a sua presença: o site é o centro, porque é ele que apresenta e vende, e o resto entra para sustentá-lo.',
+    body: 'Não somos apenas um estúdio de sites. Somos a empresa que organiza a presença digital do seu negócio: o site é o centro, porque é ele que apresenta e vende, e as demais frentes existem para sustentá-lo.',
     items: [
       {
         title: 'Site e presença digital',
@@ -315,9 +315,9 @@ export const services = {
     ],
   },
   principles: [
-    { title: 'Sem caixa-preta', body: 'Você acompanha o projeto de perto, aprova cada tela antes de ela existir em código e tem acesso ao repositório no GitHub para conferir o que está pronto.' },
-    { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para o visitante entender o que você faz e entrar em contato.' },
-    { title: 'Rápido por padrão', body: 'Imagens otimizadas, pouco JavaScript e páginas enxutas. O site abre antes de o visitante desistir.' },
+    { title: 'Transparência no processo', body: 'Você acompanha o projeto de perto, aprova cada tela antes de ela existir em código e tem acesso ao repositório no GitHub para conferir o que está pronto.' },
+    { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para que o visitante entenda o que a empresa faz e entre em contato.' },
+    { title: 'Desempenho por padrão', body: 'Imagens otimizadas, pouco JavaScript e páginas enxutas. O site abre antes de o visitante abandonar a página.' },
   ],
 }
 
@@ -344,7 +344,7 @@ export const legalDocs = {
       body: 'O que fica guardado no navegador do visitante e para quê — e, quando o site não rastreia ninguém, a página diz isso com clareza.',
     },
   ],
-  note: 'As três páginas fazem parte do trabalho quando o site é feito com a gente. Se o seu site já está no ar e ainda não tem esses documentos, escrevemos como um escopo à parte, combinado antes de começar.',
+  note: 'As três páginas fazem parte do escopo quando o site é desenvolvido conosco. Se o seu site já está no ar e ainda não tem esses documentos, eles são escritos como escopo à parte, acordado antes do início.',
 }
 
 /* ---------- Soluções ---------- */
@@ -358,7 +358,7 @@ export const legalDocs = {
 export const howSiteWorks = {
   eyebrow: 'Sem termos técnicos',
   title: 'Como um site funciona, em português claro',
-  body: 'Se você nunca contratou um site, esta parte é para você. Nada aqui é obrigatório saber: serve para você entender o que está comprando e conversar de igual para igual com a gente.',
+  body: 'Se você nunca contratou um site, esta seção foi escrita para você. Nada aqui é obrigatório para contratar: o objetivo é que você entenda o que está sendo contratado e converse de igual para igual com a nossa equipe.',
   items: [
     {
       title: 'Um site são arquivos guardados num computador ligado o dia inteiro',
@@ -366,24 +366,24 @@ export const howSiteWorks = {
     },
     {
       title: 'O endereço é o domínio',
-      body: 'sualanchonete.com.br é alugado por ano, como a linha de um telefone: não se compra o endereço para sempre, paga-se o uso. Ele pode ficar no seu nome, mesmo quando a parte técnica é com a gente.',
+      body: 'suaempresa.com.br é alugado por ano, como a linha de um telefone: o endereço não é comprado para sempre, paga-se o uso. Ele pode permanecer no seu nome mesmo quando a parte técnica é conduzida pela nossa equipe.',
     },
     {
       title: '“Código próprio” quer dizer feito para o seu negócio',
       body: 'Existem dois caminhos. Um é a plataforma pronta, em que você arrasta blocos e paga mensalidade para o site ficar no ar. O outro é o site escrito do zero — o nosso: cada seção é construída para o seu conteúdo, sem bloco genérico, e a página carrega mais rápido porque não carrega o que você não usa.',
     },
     {
-      title: 'O que isso muda no preço e no prazo',
-      body: 'Um site feito do zero dá mais trabalho no começo, e é isso que aparece no valor. Em troca, não existe a mensalidade de uma plataforma de sites: depois da entrega continuam hospedagem, domínio, manutenção e suporte — o plano mensal, ou por sua conta, se você preferir ficar com o código.',
+      title: 'O que isso representa no investimento e no prazo',
+      body: 'Um site desenvolvido do zero exige mais trabalho no início, e isso se reflete no valor. Em contrapartida, não existe a mensalidade de uma plataforma de sites: após a entrega permanecem hospedagem, domínio, manutenção e suporte — no plano mensal, ou por sua conta, caso prefira ficar com o código.',
     },
     {
-      title: 'O que você precisa fazer',
-      body: 'Nada técnico. Contar o que a empresa faz e para quem vende, mandar fotos e informações quando tiver (se não tiver, a gente resolve), responder o briefing e aprovar cada tela. Estrutura, texto, desenho e programação ficam com a gente.',
+      title: 'O que é necessário da sua parte',
+      body: 'Nenhuma tarefa técnica. Informar o que a empresa faz e para quem vende, enviar fotos e informações quando houver (caso não haja, a nossa equipe resolve), responder ao briefing e aprovar cada tela. Estrutura, texto, design e programação ficam sob nossa responsabilidade.',
     },
   ],
   note: {
     title: 'Ainda em dúvida sobre qual site é o seu?',
-    body: 'Traga o nome do negócio, o que ele vende e o que você quer resolver. A partir disso indicamos o formato — uma página, um site com várias páginas ou um catálogo — e o plano que faz sentido para o seu momento.',
+    body: 'Apresente o nome do negócio, o que ele vende e o que precisa resolver. A partir disso, indicamos o formato — uma página, um site com várias páginas ou um catálogo — e o plano adequado ao seu momento.',
     cta: 'Pedir uma simulação',
     href: '/orcamento',
   },
@@ -403,32 +403,32 @@ export const solutions = {
     {
       id: 'landing' as Segment,
       title: 'Landing pages',
-      body: 'Uma página com um objetivo só: apresentar um lançamento, uma campanha ou uma oferta e levar o visitante a agir.',
+      body: 'Uma página com um único objetivo: apresentar um lançamento, uma campanha ou uma oferta e conduzir o visitante à ação.',
       points: ['Uma página, foco total', 'Formulário de contato integrado', 'Pronta para receber tráfego pago'],
     },
     {
       id: 'catalogo' as Segment,
       title: 'Catálogos digitais',
-      body: 'Uma página para mostrar o que você vende: cardápio, catálogo de produtos, serviços ou portfólio, com o pedido indo direto para o WhatsApp.',
+      body: 'Uma página para apresentar o que a empresa vende — cardápio, catálogo de produtos, serviços ou portfólio — com o pedido encaminhado diretamente ao WhatsApp.',
       points: ['Itens com foto, descrição e preço', 'Pedido ou lista enviada pelo WhatsApp', 'Fácil de atualizar quando o catálogo muda'],
     },
   ],
   applications: {
     eyebrow: 'Na prática',
     title: 'O que o site resolve no dia a dia',
-    body: 'Site não é só vitrine. Ele organiza o que você vende, responde as dúvidas de sempre e leva o cliente para a conversa certa.',
+    body: 'O site não é apenas uma vitrine. Ele organiza o que a empresa vende, responde às dúvidas recorrentes e conduz o cliente à conversa certa.',
     items: [
       { title: 'Cardápio digital', body: 'Menu sempre atualizado, com QR code na mesa e o pedido caindo direto no WhatsApp.' },
       { title: 'Catálogo de produtos', body: 'Fotos, descrições e preços dos itens que você vende, sem depender de enviar foto por foto.' },
-      { title: 'Portfólio e vitrine', body: 'Trabalhos, serviços e resultados organizados para o cliente ver antes de falar com você.' },
-      { title: 'Pedido pelo WhatsApp', body: 'O cliente escolhe o que quer e a mensagem já chega escrita, com itens e valores.' },
-      { title: 'Atualização de preços', body: 'Texto, foto e preço atualizados sem refazer o site — pelo plano mensal.' },
+      { title: 'Portfólio e vitrine', body: 'Trabalhos, serviços e resultados organizados para o cliente avaliar antes do contato.' },
+      { title: 'Pedido pelo WhatsApp', body: 'O cliente seleciona os itens e a mensagem chega preenchida, com itens e valores.' },
+      { title: 'Atualização de preços', body: 'Texto, foto e preço atualizados sem refazer o site — por meio do plano mensal.' },
       { title: 'Presença no Google', body: 'Endereço, horário, telefone e serviços certos para quem procura a sua empresa.' },
     ],
   },
   plan: {
     title: 'Como funciona a entrega',
-    body: 'O site é um valor único. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio, que inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. Não é repasse de custo: é o serviço de manter o site funcionando e atualizado.',
+    body: 'O site é um investimento único. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio, que inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. Não é repasse de custo: é o serviço de manter o site funcionando e atualizado.',
     points: [
       'Hospedagem e domínio por nossa conta',
       'Manutenção, pequenos ajustes e suporte incluídos',
@@ -438,7 +438,7 @@ export const solutions = {
   },
   code: {
     title: 'O código e o repositório',
-    body: 'O site é construído em HTML, CSS e JavaScript, com código nosso. Você recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se preferir ficar com o código, entregamos o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
+    body: 'O site é desenvolvido em HTML, CSS e JavaScript, com código próprio. Você recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Caso prefira ficar com o código, entregamos o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser contratados por você.',
   },
 }
 
@@ -468,7 +468,7 @@ export type CatalogItem = {
 export const catalog = {
   eyebrow: 'Catálogo',
   title: 'Categorias de site e kits personalizados',
-  body: 'Seis categorias de site e quatro kits para a sua marca. Os valores abaixo são de referência, para você se situar: para uma simulação de orçamento, fale com a nossa equipe — escopo, quantidade e prazo são definidos no atendimento, antes de qualquer cobrança.',
+  body: 'Seis categorias de site e quatro kits para a sua marca. Os valores abaixo são de referência, para dimensionar o investimento: para uma simulação de orçamento, fale com a nossa equipe — escopo, quantidade e prazo são definidos no atendimento, antes de qualquer cobrança.',
   groups: [
     {
       id: 'sites',
@@ -507,11 +507,11 @@ export const catalog = {
     'Para fazer uma simulação de orçamento do seu projeto, entre em contato com a nossa equipe: o valor final é definido com escopo, quantidade e prazo, sem cobrança antes de tudo combinado.',
   table: {
     title: 'Tabela de referência',
-    body: 'Todos os itens do catálogo, com código e valor de referência. Toque em um item para colocá-lo na lista.',
+    body: 'Todos os itens do catálogo, com código e valor de referência. Selecione um item para adicioná-lo à lista.',
   },
   list: {
     title: 'Sua lista',
-    empty: 'Toque em “Adicionar à lista” nos itens que te interessam. A lista fica neste dispositivo e vira uma mensagem no WhatsApp.',
+    empty: 'Selecione “Adicionar à lista” nos itens de interesse. A lista fica salva neste dispositivo e vira uma mensagem no WhatsApp.',
     total: 'Total de referência',
     combo: 'Quero orçar o site e o kit juntos, em uma proposta só.',
     note: 'A lista abre no WhatsApp já escrita, com os itens e os valores. Nada é enviado sem você confirmar.',
@@ -520,9 +520,9 @@ export const catalog = {
   },
   item: {
     cta: 'Falar deste item',
-    intro: 'Olá, Inovavexa Studio! Vi o catálogo do site e quero saber mais sobre este item:',
+    intro: 'Olá! Tenho interesse no item abaixo do catálogo da Inovavexa Studio e gostaria de mais informações sobre escopo, prazo e valores:',
   },
-  whatsappIntro: 'Olá, Inovavexa Studio! Vim pelo catálogo do site e quero um orçamento.',
+  whatsappIntro: 'Olá! Vim pelo catálogo do site da Inovavexa Studio e gostaria de solicitar um orçamento.',
   items: [
     {
       code: 'INV-WEB-001',
@@ -806,7 +806,7 @@ export const catalogDetail = {
   openNext: 'Ver este plano',
   compareTitle: 'Comparativo dos seis sites',
   compareBody:
-    'O que muda de um plano para o outro, recurso por recurso. O preço sobe pouco entre Plus e Business: por R$ 84,70 a mais, o Business entrega uma solução empresarial consideravelmente mais completa.',
+    'O que muda de um plano para o outro, recurso por recurso. A diferença de investimento entre Plus e Business é de R$ 84,70: por esse valor, o Business entrega uma solução empresarial consideravelmente mais completa.',
   compareScroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
   compareNote:
     'Este comparativo descreve o escopo combinado para cada plano. Nenhum recurso é dado como aprovado antes do orçamento: funcionalidade, quantidade e prazo são confirmados no atendimento.',
@@ -848,7 +848,7 @@ export const catalogIntent = {
 
 export const catalogCompareTable = {
   title: 'Comparar os seis planos',
-  body: 'O que muda de um plano para o outro, recurso por recurso. Toque no nome do plano para abrir a página dele.',
+  body: 'O que muda de um plano para o outro, recurso por recurso. Selecione o nome do plano para abrir a página correspondente.',
   scroll: 'No celular, deslize a tabela para o lado para ver os outros planos.',
 }
 
@@ -901,8 +901,8 @@ export const planFaq: Record<string, Array<{ q: string; a: string }>> = {
       a: 'Não: o Start é pensado como uma página, com a apresentação, os serviços e o contato no mesmo lugar. A partir do Essential o site ganha mais seções ou páginas.',
     },
     {
-      q: 'Dá para adicionar páginas depois?',
-      a: 'Dá, como um novo escopo combinado no atendimento. Mudança de estrutura não entra nos pequenos ajustes do plano mensal.',
+      q: 'É possível adicionar páginas depois?',
+      a: 'Sim, como novo escopo acordado no atendimento. Mudança de estrutura não está incluída nos pequenos ajustes do plano mensal.',
     },
   ],
   'INV-WEB-002': [
@@ -972,11 +972,11 @@ export const catalogCallout = {
 export const company = {
   eyebrow: 'Empresa',
   title: 'Um estúdio de criação de sites',
-  body: 'A Inovavexa Studio nasceu em 2026, em São Paulo, da ideia de dois amigos: uma empresa online, sem endereço fixo, que atende de onde estiver. Não somos só um estúdio de sites. Somos a empresa que resolve a presença digital do seu negócio — site, conteúdo, identidade e materiais personalizados — com o site no centro de tudo. Cada projeto é feito do conteúdo ao código.',
+  body: 'A Inovavexa Studio foi fundada em 2026, em São Paulo, por dois sócios: uma empresa online, sem endereço fixo, que atende de onde estiver. Não somos apenas um estúdio de sites. Somos a empresa que resolve a presença digital do seu negócio — site, conteúdo, identidade e materiais personalizados — com o site no centro de tudo. Cada projeto é desenvolvido do conteúdo ao código.',
   values: [
-    { title: 'Detalhe importa', body: 'Um espaçamento errado ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
-    { title: 'Clareza antes de estilo', body: 'Se o visitante não entende o que você faz em cinco segundos, nenhum efeito visual resolve.' },
-    { title: 'Parceria de verdade', body: 'Explicamos o porquê de cada escolha e entregamos o projeto pronto para o seu time tocar.' },
+    { title: 'Atenção ao detalhe', body: 'Um espaçamento incorreto ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
+    { title: 'Clareza antes do estilo', body: 'Se o visitante não entende o que a empresa faz em cinco segundos, nenhum efeito visual resolve.' },
+    { title: 'Parceria no projeto', body: 'Explicamos o critério de cada escolha e entregamos o projeto pronto para a sua equipe dar continuidade.' },
   ],
 }
 
@@ -984,18 +984,18 @@ export const company = {
 
 export const quote = {
   eyebrow: 'Orçamento',
-  title: 'Vamos tirar seu site do papel',
-  body: 'Conte em três passos o que você precisa. Respondemos em até um dia útil no WhatsApp ou dois dias úteis por e-mail.',
+  title: 'Solicite uma proposta para o seu site',
+  body: 'Informe em três passos o que você precisa. Respondemos em até um dia útil no WhatsApp ou em até dois dias úteis por e-mail.',
   steps: ['Sobre você', 'Seu projeto', 'Revisão'],
   segments: [
     { id: 'institucional', label: 'Site institucional', hint: 'Empresa, clínica, escritório' },
     { id: 'landing', label: 'Landing page', hint: 'Campanha ou lançamento' },
     { id: 'catalogo', label: 'Catálogo digital', hint: 'Cardápio, produtos, portfólio' },
   ],
-  timelines: ['Para o quanto antes', 'Em até 1 mês', 'Em 2 a 3 meses', 'Ainda pesquisando'],
+  timelines: ['O quanto antes', 'Em até 1 mês', 'Em 2 a 3 meses', 'Ainda pesquisando'],
   success: {
     title: 'Briefing pronto',
-    body: 'Abrimos o WhatsApp com o resumo do seu pedido. Se a janela não abriu, use o botão abaixo: o texto já vai preenchido.',
+    body: 'Abrimos o WhatsApp com o resumo do seu pedido. Se a janela não abrir, use o botão abaixo: o texto já está preenchido.',
   },
 }
 
@@ -1005,11 +1005,11 @@ export const contact = {
   body: 'Orçamento, suporte, parceria ou uma dúvida: conte o que precisa. Respondemos em até um dia útil no WhatsApp e em até dois dias úteis por e-mail.',
   support: {
     title: 'Suporte e assuntos gerais',
-    body: 'Para dúvidas, ajustes e qualquer assunto que não seja fechar uma proposta.',
+    body: 'Para dúvidas, ajustes e assuntos que não envolvam o fechamento de uma proposta.',
   },
   sales: {
     title: 'Comercial',
-    body: 'Só para propostas e fechamento de projeto, com o time de vendas.',
+    body: 'Exclusivo para propostas e fechamento de projeto, com o time comercial.',
   },
   response: 'WhatsApp: até 1 dia útil · E-mail: até 2 dias úteis',
   topics: [
@@ -1020,7 +1020,7 @@ export const contact = {
   ],
   success: {
     title: 'Mensagem pronta',
-    body: 'Abrimos o WhatsApp com a sua mensagem. Se a janela não abriu, use o botão abaixo ou envie o mesmo texto por e-mail.',
+    body: 'Abrimos o WhatsApp com a sua mensagem. Se a janela não abrir, use o botão abaixo ou envie o mesmo texto por e-mail.',
   },
 }
 

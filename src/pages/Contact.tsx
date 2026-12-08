@@ -46,7 +46,7 @@ export function Contact() {
     }
     const topic = contact.topics.find((t) => t.id === v.topic)?.label ?? 'Contato'
     const text = [
-      `Olá, Inovavexa Studio! Assunto: ${topic}`,
+      `Olá, Inovavexa Studio! Gostaria de tratar do seguinte assunto: ${topic}`,
       '',
       `Nome: ${v.name}`,
       `E-mail: ${v.email}`,

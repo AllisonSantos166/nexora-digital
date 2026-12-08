@@ -102,7 +102,7 @@ export function Services() {
       <section id="explore" aria-labelledby="explore-title" className="scroll-mt-20 py-20 sm:py-28">
         <Container size="xl">
           <Reveal>
-            <SectionHeading id="explore-title" title="O que fazemos em cada projeto" body="Escolha uma etapa para ver o que entra na entrega." size="md" />
+            <SectionHeading id="explore-title" title="O que fazemos em cada projeto" body="Selecione uma etapa para ver o que entra na entrega." size="md" />
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
             <Card tone="indigo" className="relative aspect-[4/3.4] lg:aspect-auto lg:min-h-[520px]">
@@ -209,7 +209,7 @@ export function Services() {
       <section aria-labelledby="principles-title" className="py-20 sm:py-24">
         <Container size="xl">
           <Reveal>
-            <SectionHeading id="principles-title" title="Nosso jeito de trabalhar" size="md" />
+            <SectionHeading id="principles-title" title="Nosso método de trabalho" size="md" />
           </Reveal>
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
             {services.principles.map((p, i) => (

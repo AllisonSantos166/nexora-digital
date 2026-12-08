@@ -371,7 +371,7 @@ export function Catalog() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href={whatsappUrl('Olá, Inovavexa Studio! Vi o catálogo no site e quero tirar uma dúvida.')}
+            href={whatsappUrl('Olá! Vi o catálogo no site da Inovavexa Studio e gostaria de tirar uma dúvida sobre os planos.')}
             target="_blank"
             rel="noreferrer"
             className={buttonClass('secondary', 'md')}

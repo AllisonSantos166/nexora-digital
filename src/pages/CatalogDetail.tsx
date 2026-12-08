@@ -25,7 +25,7 @@ import { whatsappUrl } from '../lib/whatsapp'
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 const message = (item: CatalogItem) =>
-  [catalog.item.intro, '', `• ${item.name} (${item.code}) — ${brl(item.price)}`, '', 'Quero saber o escopo e o prazo deste plano.'].join(
+  [catalog.item.intro, '', `• ${item.name} (${item.code}) — ${brl(item.price)}`, '', 'Gostaria de conhecer o escopo detalhado, o prazo de entrega e as condições deste plano.'].join(
     '\n',
   )
 

@@ -3,7 +3,7 @@ import { MessageCircle } from 'lucide-react'
 import { cx } from '../lib/cx'
 import { whatsappUrl } from '../lib/whatsapp'
 
-const message = 'Olá, Inovavexa Studio! Vim pelo site e quero conversar.'
+const message = 'Olá! Gostaria de falar com a Inovavexa Studio sobre um projeto de site para a minha empresa.'
 
 export function WhatsAppFloat() {
   return (
