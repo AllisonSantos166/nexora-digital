@@ -9,33 +9,33 @@ confirmados no atendimento, antes de qualquer cobrança.
 
 ## Páginas
 
-- [Início](https://nexora-digital-topaz.vercel.app/): o que o estúdio faz, para quem e por quê.
-- [Serviços](https://nexora-digital-topaz.vercel.app/servicos): do conteúdo ao site no ar, etapa por etapa.
-- [Catálogo](https://nexora-digital-topaz.vercel.app/catalogo): seis categorias de site e quatro kits, com valor de referência e simulação de orçamento pelo WhatsApp.
-- [Soluções](https://nexora-digital-topaz.vercel.app/solucoes): site institucional, landing page e catálogo digital.
-- [Empresa](https://nexora-digital-topaz.vercel.app/empresa): apresentação do estúdio, valores e cronograma do projeto.
-- [Orçamento](https://nexora-digital-topaz.vercel.app/orcamento): briefing em três passos, sem enviar nada a um servidor.
-- [Contato](https://nexora-digital-topaz.vercel.app/contato): WhatsApp, e-mail de suporte e e-mail comercial.
+- [Início](https://inovavexastudio.vercel.app/): o que o estúdio faz, para quem e por quê.
+- [Serviços](https://inovavexastudio.vercel.app/servicos): do conteúdo ao site no ar, etapa por etapa.
+- [Catálogo](https://inovavexastudio.vercel.app/catalogo): seis categorias de site e quatro kits, com valor de referência e simulação de orçamento pelo WhatsApp.
+- [Soluções](https://inovavexastudio.vercel.app/solucoes): site institucional, landing page e catálogo digital.
+- [Empresa](https://inovavexastudio.vercel.app/empresa): apresentação do estúdio, valores e cronograma do projeto.
+- [Orçamento](https://inovavexastudio.vercel.app/orcamento): briefing em três passos, sem enviar nada a um servidor.
+- [Contato](https://inovavexastudio.vercel.app/contato): WhatsApp, e-mail de suporte e e-mail comercial.
 
 ## Catálogo de sites
 
 Os valores abaixo são de referência, para você se situar; o orçamento é simulado
 com a equipe no atendimento.
 
-- [Start (INV-WEB-001)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-001): R$ 789,90, uma página com a empresa, os serviços e o contato.
-- [Essential (INV-WEB-002)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-002): R$ 1.169,90, apresentação em mais seções ou páginas.
-- [Plus (INV-WEB-003)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-003): R$ 1.547,90, galeria, formulário de contato e SEO inicial.
-- [Business (INV-WEB-004)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-004): R$ 1.632,90, depoimentos e formulários personalizados.
-- [Pro (INV-WEB-005)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-005): R$ 1.926,90, projeto visual mais elaborado e catálogo visual.
-- [Prime (INV-WEB-006)](https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-006): R$ 2.478,90, desenvolvimento visual sob medida.
+- [Start (INV-WEB-001)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-001): R$ 789,90, uma página com a empresa, os serviços e o contato.
+- [Essential (INV-WEB-002)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-002): R$ 1.169,90, apresentação em mais seções ou páginas.
+- [Plus (INV-WEB-003)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-003): R$ 1.547,90, galeria, formulário de contato e SEO inicial.
+- [Business (INV-WEB-004)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-004): R$ 1.632,90, depoimentos e formulários personalizados.
+- [Pro (INV-WEB-005)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-005): R$ 1.926,90, projeto visual mais elaborado e catálogo visual.
+- [Prime (INV-WEB-006)](https://inovavexastudio.vercel.app/catalogo/INV-WEB-006): R$ 2.478,90, desenvolvimento visual sob medida.
 
 ## Kits personalizados
 
-- [Kits](https://nexora-digital-topaz.vercel.app/catalogo#kits): mousepad, deskpad, polo e uniforme operacional, com arte personalizada e quantidade fechada por kit.
+- [Kits](https://inovavexastudio.vercel.app/catalogo#kits): mousepad, deskpad, polo e uniforme operacional, com arte personalizada e quantidade fechada por kit.
 
 ## Contato e documentos
 
 - [WhatsApp](https://wa.me/5511947602467): atendimento, com resposta em até um dia útil.
-- [Privacidade](https://nexora-digital-topaz.vercel.app/privacidade): quais dados os formulários usam e o que fica no navegador.
-- [Termos de uso](https://nexora-digital-topaz.vercel.app/termos): condições do site e do pedido de orçamento.
-- [Cookies](https://nexora-digital-topaz.vercel.app/cookies): o site não usa cookies de rastreamento.
+- [Privacidade](https://inovavexastudio.vercel.app/privacidade): quais dados os formulários usam e o que fica no navegador.
+- [Termos de uso](https://inovavexastudio.vercel.app/termos): condições do site e do pedido de orçamento.
+- [Cookies](https://inovavexastudio.vercel.app/cookies): o site não usa cookies de rastreamento.

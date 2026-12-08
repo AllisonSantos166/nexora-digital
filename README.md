@@ -53,7 +53,7 @@ o link reabre a mesma lista, pode ser copiado pelo botão da barra fixa e o
   proposta", gera uma folha branca com o escopo, o que não está incluído, o
   valor e as perguntas do plano (as regras estão em `src/styles.css`,
   `@media print`).
-- A origem pública (`https://nexora-digital-topaz.vercel.app`) aparece em
+- A origem pública (`https://inovavexastudio.vercel.app`) aparece em
   `src/lib/seo.ts`, `index.html`, `robots.txt` e `sitemap.xml`. Ao mudar para um
   domínio próprio, troque nos quatro.
 

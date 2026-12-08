@@ -13,4 +13,4 @@ Disallow: /styleguide
 # também declara em <link rel="ai-catalog">. Nenhuma diretiva extra aqui: um
 # robô que não conhece o nome lia o robots.txt como inválido.
 
-Sitemap: https://nexora-digital-topaz.vercel.app/sitemap.xml
+Sitemap: https://inovavexastudio.vercel.app/sitemap.xml

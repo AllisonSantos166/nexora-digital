@@ -2,10 +2,10 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "urn:air:nexora-digital-topaz.vercel.app:site:inovavexa-studio",
+      "identifier": "urn:air:inovavexastudio.vercel.app:site:inovavexa-studio",
       "displayName": "Inovavexa Studio",
       "type": "text/html",
-      "url": "https://nexora-digital-topaz.vercel.app/",
+      "url": "https://inovavexastudio.vercel.app/",
       "description": "Site do estúdio de criação de sites: o que ele faz, para quem, como um projeto acontece e o que cada plano do catálogo inclui.",
       "tags": [
         "site",
@@ -20,10 +20,10 @@
       ]
     },
     {
-      "identifier": "urn:air:nexora-digital-topaz.vercel.app:page:catalogo",
+      "identifier": "urn:air:inovavexastudio.vercel.app:page:catalogo",
       "displayName": "Catálogo da Inovavexa Studio",
       "type": "text/html",
-      "url": "https://nexora-digital-topaz.vercel.app/catalogo",
+      "url": "https://inovavexastudio.vercel.app/catalogo",
       "description": "Seis categorias de site e quatro kits personalizados, com código, quantidade e valor de referência, o que está incluído em cada plano, o comparativo dos seis e a simulação de orçamento pelo WhatsApp.",
       "tags": [
         "catalogo",
@@ -38,10 +38,10 @@
       ]
     },
     {
-      "identifier": "urn:air:nexora-digital-topaz.vercel.app:page:orcamento",
+      "identifier": "urn:air:inovavexastudio.vercel.app:page:orcamento",
       "displayName": "Pedido de orçamento da Inovavexa Studio",
       "type": "text/html",
-      "url": "https://nexora-digital-topaz.vercel.app/orcamento",
+      "url": "https://inovavexastudio.vercel.app/orcamento",
       "description": "Briefing em três passos sobre a empresa, o projeto e a revisão; o resumo vai pronto para o WhatsApp, sem enviar nada a um servidor.",
       "tags": [
         "orcamento",

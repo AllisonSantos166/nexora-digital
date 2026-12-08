@@ -10,7 +10,7 @@ import { brand } from '../content'
  * The public origin. When the studio moves to its own domain, change this line,
  * `index.html`, `public/robots.txt` and `public/sitemap.xml`.
  */
-export const siteOrigin = 'https://nexora-digital-topaz.vercel.app'
+export const siteOrigin = 'https://inovavexastudio.vercel.app'
 
 export const socialImage = '/images/og-inovavexa.jpg'
 export const socialImageAlt = 'Símbolo da Inovavexa Studio sobre um céu noturno roxo.'

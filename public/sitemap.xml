@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The public pages. Update this file when a route is added to src/App.tsx. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nexora-digital-topaz.vercel.app/</loc><priority>1.0</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/servicos</loc><priority>0.9</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo</loc><priority>0.9</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-001</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-002</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-003</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-004</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-005</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/catalogo/INV-WEB-006</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/solucoes</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/empresa</loc><priority>0.7</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/orcamento</loc><priority>0.8</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/contato</loc><priority>0.7</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/privacidade</loc><priority>0.3</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/termos</loc><priority>0.3</priority></url>
-  <url><loc>https://nexora-digital-topaz.vercel.app/cookies</loc><priority>0.3</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/servicos</loc><priority>0.9</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo</loc><priority>0.9</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-001</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-002</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-003</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-004</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-005</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/catalogo/INV-WEB-006</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/solucoes</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/empresa</loc><priority>0.7</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/orcamento</loc><priority>0.8</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/contato</loc><priority>0.7</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/privacidade</loc><priority>0.3</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/termos</loc><priority>0.3</priority></url>
+  <url><loc>https://inovavexastudio.vercel.app/cookies</loc><priority>0.3</priority></url>
 </urlset>
