@@ -324,7 +324,7 @@ export const services = {
   },
   principles: [
     { title: 'Transparência no processo', body: 'Você acompanha o projeto de perto, aprova cada tela antes de ela existir em código e tem acesso ao repositório no GitHub para conferir o que está pronto.' },
-    { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para que o visitante entenda o que a empresa faz e entre em contato.' },
+    { title: 'Design que serve ao negócio', body: 'Cada decisão visual existe para que o visitante entenda o que a sua empresa faz e entre em contato.' },
     { title: 'Desempenho por padrão', body: 'Imagens otimizadas, pouco JavaScript e páginas enxutas. O site abre antes de o visitante abandonar a página.' },
   ],
 }
@@ -406,7 +406,7 @@ export const solutions = {
       id: 'institucional' as Segment,
       title: 'Sites institucionais',
       body: 'A presença oficial do seu negócio: quem você é, o que você faz, serviços e contato, em páginas organizadas e fáceis de percorrer.',
-      points: ['Design ajustado ao seu conteúdo', 'Apresentação da empresa e dos serviços', 'Página de contato em destaque'],
+      points: ['Design ajustado ao seu conteúdo', 'Apresentação da sua empresa e dos serviços', 'Página de contato em destaque'],
     },
     {
       id: 'landing' as Segment,
@@ -417,7 +417,7 @@ export const solutions = {
     {
       id: 'catalogo' as Segment,
       title: 'Catálogos digitais',
-      body: 'Uma página para apresentar o que a empresa vende — cardápio, catálogo de produtos, serviços ou portfólio — com o pedido encaminhado diretamente ao WhatsApp.',
+      body: 'Uma página para apresentar o que você vende — cardápio, catálogo de produtos, serviços ou portfólio — com o pedido encaminhado diretamente ao WhatsApp.',
       points: ['Itens com foto, descrição e preço', 'Pedido ou lista enviada pelo WhatsApp', 'Fácil de atualizar quando o catálogo muda'],
     },
   ],
@@ -666,29 +666,29 @@ export type CatalogPlan = {
 export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-001': {
     deadline: 'Cerca de 2 semanas',
-    summary: 'A porta de entrada: site essencial, de uma página, para começar na internet sem grande investimento.',
+    summary: 'A porta de entrada: site essencial, de uma página, para você começar na internet sem grande investimento.',
     forWho: 'Você que tem um pequeno negócio ou atende por conta própria e quer começar a ter presença na internet sem um grande investimento.',
     objective: 'Entregar um site bonito, funcional e acessível que permita a você apresentar o seu negócio na internet.',
     includes: [
       'Site institucional simples, preferencialmente de uma página',
-      'Apresentação da empresa e dos serviços',
+      'Apresentação da sua empresa e dos serviços',
       'Informações de contato',
       'Botão de WhatsApp',
       'Design responsivo para celulares e computadores',
       'Identidade visual básica e organização profissional',
     ],
     upgrade:
-      'No Essential o site ganha várias seções ou páginas: sobre a empresa, serviços e contato separados, com melhor organização de conteúdo e imagens.',
+      'No Essential o site ganha várias seções ou páginas: sobre a sua empresa, serviços e contato separados, com melhor organização de conteúdo e imagens.',
   },
   'INV-WEB-002': {
     deadline: 'Cerca de 2 semanas',
-    summary: 'Site essencial ampliado, com mais seções e páginas para apresentar melhor a empresa.',
+    summary: 'Site essencial ampliado, com mais seções e páginas para apresentar melhor a sua empresa.',
     forWho: 'Você que precisa apresentar melhor os seus serviços e oferecer mais informação a quem visita o seu site.',
     objective: 'Proporcionar uma apresentação mais completa do seu negócio, para que quem visita conheça melhor a sua empresa.',
     includes: [
       'Site institucional com várias seções ou páginas',
       'Página inicial personalizada',
-      'Página sobre a empresa',
+      'Página sobre a sua empresa',
       'Apresentação dos serviços',
       'Página ou seção de contato',
       'Integração com WhatsApp',
@@ -700,7 +700,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   },
   'INV-WEB-003': {
     deadline: 'Cerca de 3 semanas',
-    summary: 'Site profissional, com portfólio e mais recursos para apresentar produtos e diferenciais.',
+    summary: 'Site profissional, com portfólio e mais recursos para apresentar os seus produtos e diferenciais.',
     forWho: 'Você que quer uma presença digital mais elaborada, com maior destaque para produtos, serviços e diferenciais.',
     objective: 'Construir uma presença digital mais atrativa, completa e preparada para apresentar os seus diferenciais.',
     includes: [
@@ -752,7 +752,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
       'Portfólio ou catálogo visual',
       'Formulários e integrações adicionais',
       'Animações e interações avançadas',
-      'Maior refinamento da experiência do usuário',
+      'Maior refinamento da experiência do visitante',
       'SEO inicial ampliado',
       'Mais possibilidades de personalização de layout',
     ],
@@ -846,7 +846,7 @@ export const catalogIntent = {
   body: 'Cada plano responde a uma necessidade diferente. Se ainda estiver em dúvida, o recomendador abaixo indica por onde começar.',
   rows: [
     { need: 'Começar a ter um site, com o essencial', note: 'Uma página, com apresentação, serviços e contato.', code: 'INV-WEB-001' },
-    { need: 'Apresentar a empresa em mais páginas', note: 'Sobre, serviços e contato separados.', code: 'INV-WEB-002' },
+    { need: 'Apresentar a sua empresa em mais páginas', note: 'Sobre, serviços e contato separados.', code: 'INV-WEB-002' },
     { need: 'Mostrar portfólio e receber contato por formulário', note: 'Galeria, formulário e SEO inicial.', code: 'INV-WEB-003' },
     { need: 'Passar confiança e vender melhor', note: 'Depoimentos, formulários personalizados e acabamento.', code: 'INV-WEB-004' },
     { need: 'Ter um projeto visual mais elaborado', note: 'Seções exclusivas, catálogo visual e animações avançadas.', code: 'INV-WEB-005' },
@@ -868,7 +868,7 @@ export const planFinder = {
     {
       q: 'O que o site precisa fazer?',
       options: [
-        { label: 'Apresentar a empresa e o contato', step: 1 },
+        { label: 'Apresentar a sua empresa e o contato', step: 1 },
         { label: 'Mostrar portfólio, produtos ou um catálogo', step: 2 },
         { label: 'Vender e atender com mais recursos', step: 3 },
       ],
