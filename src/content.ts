@@ -5,6 +5,14 @@
   Nothing measured lives here: no counters, prices, deadlines, client names,
   testimonials, team or history. Those are filled in only when the studio
   supplies the real figures.
+
+  Voice: one concept, kept in every string. The studio speaks in the first
+  person plural ("nós", "desenvolvemos"), and the reader is always "você"
+  ("o seu negócio", "a sua empresa"). The reader is never described in the
+  third person — "o cliente", "a empresa", "quem deseja" — because that talks
+  about the person instead of talking to them. Third person is kept only for
+  real third parties: "o visitante" of the reader's site, "depoimentos de
+  clientes", "a empresa" when it means Inovavexa itself in a legal text.
 */
 
 export const brand = {
@@ -65,9 +73,9 @@ export const nav = [
 export const cta = { label: 'Pedir orçamento', href: '/orcamento' }
 
 export const hero = {
-  eyebrow: 'Sites e soluções para empresas',
+  eyebrow: 'Sites e soluções para a sua empresa',
   title: ['Sites que apresentam', 'a sua empresa'],
-  body: 'Somos a Inovavexa Studio. Desenvolvemos o site da sua empresa e cuidamos das entregas que vêm com ele: conteúdo, identidade e materiais personalizados. O site é o centro do projeto; as demais frentes são definidas junto ao cliente e constam na proposta.',
+  body: 'Desenvolvemos o site da sua empresa e cuidamos de tudo o que vem com ele: conteúdo, identidade e materiais personalizados. O site é o centro do projeto; as demais frentes são definidas com você e constam na proposta.',
   primary: { label: 'Pedir orçamento', href: '/orcamento' },
   secondary: { label: 'Ver serviços', href: '/servicos' },
 }
@@ -78,7 +86,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   {
     id: 'institucional',
     title: 'Empresas e negócios locais',
-    body: 'Quem precisa apresentar a empresa, os serviços e o contato com clareza — e ser encontrado no Google.',
+    body: 'Apresentar a sua empresa, os serviços e o contato com clareza — e ser encontrado no Google.',
     example:
       'Exemplo de estrutura: início com apresentação, serviços em blocos, páginas por área de atuação, provas de confiança e contato com formulário.',
     href: '/orcamento?segment=institucional',
@@ -86,7 +94,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   {
     id: 'landing',
     title: 'Campanhas e lançamentos',
-    body: 'Uma única página, com um único objetivo: apresentar uma oferta ou um lançamento e gerar contatos qualificados.',
+    body: 'Uma única página, com um único objetivo: apresentar a sua oferta ou o seu lançamento e gerar contatos qualificados.',
     example:
       'Exemplo de estrutura: promessa no topo, benefícios em sequência, prova de resultado, perguntas objetivas e um único botão de contato.',
     href: '/orcamento?segment=landing',
@@ -94,7 +102,7 @@ export const audiences: Array<{ id: Segment; title: string; body: string; exampl
   {
     id: 'catalogo',
     title: 'Catálogos, cardápios e vitrines',
-    body: 'Uma página para apresentar o que a empresa vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
+    body: 'Uma página para apresentar o que você vende e receber pedidos pelo WhatsApp: cardápio, catálogo de produtos ou portfólio.',
     example:
       'Exemplo de estrutura: capa da marca, itens com foto, descrição e preço, filtro por categoria e botão que abre o pedido no WhatsApp.',
     href: '/orcamento?segment=catalogo',
@@ -115,7 +123,7 @@ export const why = {
     },
     {
       title: 'Conteúdo escrito para o seu negócio',
-      body: 'Textos genéricos não convertem. Antes de desenhar qualquer tela, entendemos o que a empresa faz, para quem vende e o que o site precisa resolver; a partir disso, escrevemos cada página junto ao cliente.',
+      body: 'Textos genéricos não convertem. Antes de desenhar qualquer tela, entendemos o que o seu negócio faz, para quem você vende e o que o site precisa resolver; a partir disso, escrevemos cada página com você.',
     },
     {
       title: 'Orçamento claro antes de começar',
@@ -127,14 +135,14 @@ export const why = {
     },
     {
       title: 'Prazos definidos, etapa por etapa',
-      body: 'Um site de uma página ou com poucas seções fica pronto em cerca de duas semanas: uma para entender o negócio e fechar o conteúdo, outra para construir, testar e publicar. Projetos completos levam de três semanas a um mês. O prazo consta na proposta e cada etapa é acompanhada pelo cliente.',
+      body: 'Um site de uma página ou com poucas seções fica pronto em cerca de duas semanas: uma para entender o negócio e fechar o conteúdo, outra para construir, testar e publicar. Projetos completos levam de três semanas a um mês. O prazo consta na proposta e cada etapa é acompanhada por você.',
     },
     {
       title: 'Rápido no celular, leve no código',
       body: 'Páginas enxutas, imagens otimizadas e pouco script. O site abre rápido no celular e no computador — fator que também favorece o desempenho nos mecanismos de busca.',
     },
     {
-      title: 'Atendimento direto, com quem faz',
+      title: 'Atendimento humanizado',
       body: 'O atendimento é feito por quem desenvolve o seu site, no WhatsApp, com resposta em até um dia útil. Sem central de atendimento, sem protocolo e sem robô: dúvidas sobre uma seção são respondidas por quem a desenvolveu.',
     },
     {
@@ -146,8 +154,8 @@ export const why = {
       body: 'Você recebe acesso ao repositório no GitHub para conferir o andamento a qualquer momento, e cada decisão é justificada: por que uma seção existe e por que um botão está naquele ponto.',
     },
     {
-      title: 'Suporte após a entrega',
-      body: 'Ajustes referentes ao que foi entregue ficam cobertos por 30 dias após a publicação. Depois desse prazo, pequenos ajustes seguem no plano mensal, com atendimento em até um dia útil no WhatsApp.',
+      title: 'Suporte pós-venda',
+      body: 'O suporte não termina na publicação: ajustes referentes ao que foi entregue ficam cobertos por 30 dias após a entrega. Depois desse prazo, pequenos ajustes seguem no plano mensal, com atendimento em até um dia útil no WhatsApp.',
     },
   ],
 }
@@ -183,7 +191,7 @@ export const mission = {
 export const faq = {
   eyebrow: 'Dúvidas',
   title: 'Dúvidas frequentes antes de realizar um orçamento',
-  body: 'Se a sua dúvida não estiver aqui, fale com a nossa equipe no WhatsApp: o atendimento é direto, sem formulário intermediário.',
+  body: 'Se a sua dúvida não estiver aqui, fale com a nossa equipe no WhatsApp: o atendimento é humanizado — você fala direto com quem faz o seu site.',
   items: [
     {
       q: 'Quanto custa um site?',
@@ -195,7 +203,7 @@ export const faq = {
     },
     {
       q: 'O que é necessário enviar para começar?',
-      a: 'O essencial é o que a empresa faz, para quem e o que o site precisa resolver. Logo, cores, fotos e textos ajudam, mas não são obrigatórios: a estrutura e o texto de cada página são desenvolvidos junto ao cliente.',
+      a: 'O essencial é o que o seu negócio faz, para quem você vende e o que o site precisa resolver. Logo, cores, fotos e textos ajudam, mas não são obrigatórios: a estrutura e o texto de cada página são desenvolvidos com você.',
     },
     {
       q: 'Tenho uma referência ou um template. Vocês copiam?',
@@ -203,11 +211,11 @@ export const faq = {
     },
     {
       q: 'Quando o site fica pronto?',
-      a: 'O desenho de cada página é apresentado e ajustado com o cliente antes de existir código. Só depois da aprovação o site é desenvolvido e publicado. Cada etapa do projeto é acompanhada pelo cliente, do briefing à publicação.',
+      a: 'O desenho de cada página é apresentado e ajustado com você antes de existir código. Só depois da sua aprovação o site é desenvolvido e publicado. Cada etapa do projeto é acompanhada por você, do briefing à publicação.',
     },
     {
       q: 'O valor é único ou tem mensalidade?',
-      a: 'O site tem um valor único, pago à vista. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio: ele inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor é do serviço contínuo, definido na proposta conforme o tamanho do site e o suporte combinado — não é apenas o repasse de hospedagem e domínio. Quem prefere ficar com o código recebe o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
+      a: 'O site tem um valor único, pago à vista. Para mantê-lo no ar existe o plano mensal, pago à Inovavexa Studio: ele inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor é do serviço contínuo, definido na proposta conforme o tamanho do site e o suporte combinado — não é apenas o repasse de hospedagem e domínio. Se preferir ficar com o código, você recebe o repositório completo com 30 dias de garantia; nesse caso, hospedagem e domínio passam a ser por sua conta.',
     },
     {
       q: 'As mudanças após a entrega têm garantia?',
@@ -378,7 +386,7 @@ export const howSiteWorks = {
     },
     {
       title: 'O que é necessário da sua parte',
-      body: 'Nenhuma tarefa técnica. Informar o que a empresa faz e para quem vende, enviar fotos e informações quando houver (caso não haja, a nossa equipe resolve), responder ao briefing e aprovar cada tela. Estrutura, texto, design e programação ficam sob nossa responsabilidade.',
+      body: 'Nenhuma tarefa técnica. Informar o que o seu negócio faz e para quem você vende, enviar fotos e informações quando houver (caso não haja, a nossa equipe resolve), responder ao briefing e aprovar cada tela. Estrutura, texto, design e programação ficam sob nossa responsabilidade.',
     },
   ],
   note: {
@@ -397,7 +405,7 @@ export const solutions = {
     {
       id: 'institucional' as Segment,
       title: 'Sites institucionais',
-      body: 'A presença oficial da empresa: quem somos, o que fazemos, serviços e contato, em páginas organizadas e fáceis de percorrer.',
+      body: 'A presença oficial do seu negócio: quem você é, o que você faz, serviços e contato, em páginas organizadas e fáceis de percorrer.',
       points: ['Design ajustado ao seu conteúdo', 'Apresentação da empresa e dos serviços', 'Página de contato em destaque'],
     },
     {
@@ -416,12 +424,12 @@ export const solutions = {
   applications: {
     eyebrow: 'Na prática',
     title: 'O que o site resolve no dia a dia',
-    body: 'O site não é apenas uma vitrine. Ele organiza o que a empresa vende, responde às dúvidas recorrentes e conduz o cliente à conversa certa.',
+    body: 'O site não é apenas uma vitrine. Ele organiza o que você vende, responde às dúvidas recorrentes e conduz quem visita à conversa certa.',
     items: [
       { title: 'Cardápio digital', body: 'Menu sempre atualizado, com QR code na mesa e o pedido caindo direto no WhatsApp.' },
       { title: 'Catálogo de produtos', body: 'Fotos, descrições e preços dos itens que você vende, sem depender de enviar foto por foto.' },
-      { title: 'Portfólio e vitrine', body: 'Trabalhos, serviços e resultados organizados para o cliente avaliar antes do contato.' },
-      { title: 'Pedido pelo WhatsApp', body: 'O cliente seleciona os itens e a mensagem chega preenchida, com itens e valores.' },
+      { title: 'Portfólio e vitrine', body: 'Trabalhos, serviços e resultados organizados para quem visita avaliar antes do contato.' },
+      { title: 'Pedido pelo WhatsApp', body: 'Quem visita seleciona os itens e a mensagem chega preenchida, com itens e valores.' },
       { title: 'Atualização de preços', body: 'Texto, foto e preço atualizados sem refazer o site — por meio do plano mensal.' },
       { title: 'Presença no Google', body: 'Endereço, horário, telefone e serviços certos para quem procura a sua empresa.' },
     ],
@@ -529,7 +537,7 @@ export const catalog = {
       name: 'Start',
       kind: 'site' as const,
       tagline: 'Minimalista e acessível.',
-      body: 'O primeiro passo para sua presença digital. Ideal para quem deseja começar a construir sua presença na internet com um site profissional, moderno e acessível.',
+      body: 'O primeiro passo para a sua presença digital: para você que quer começar na internet com um site profissional, moderno e acessível.',
       price: 789.9,
       photo: '/images/catalog/inovexa-01-start.webp',
       photoAlt: 'Arte “01. Inovexa Start”: notebook aberto mostrando um site claro com o menu Home, Sobre, Serviços e Contato.',
@@ -539,7 +547,7 @@ export const catalog = {
       name: 'Essential',
       kind: 'site' as const,
       tagline: 'Profissional e organizado.',
-      body: 'O essencial para destacar seu negócio. Uma solução para empresas e profissionais que buscam apresentar seus serviços com mais profissionalismo, clareza e credibilidade.',
+      body: 'O essencial para destacar o seu negócio: para você que quer apresentar os seus serviços com mais profissionalismo, clareza e credibilidade.',
       price: 1169.9,
       photo: '/images/catalog/inovexa-02-essential.webp',
       photoAlt: 'Arte “02. Inovexa Essential”: notebook mostrando um site institucional com os pilares Confiança, Inovação e Resultados.',
@@ -549,7 +557,7 @@ export const catalog = {
       name: 'Plus',
       kind: 'site' as const,
       tagline: 'Criativo e diferenciado.',
-      body: 'Mais possibilidades para sua presença digital. Para quem deseja elevar a apresentação da marca com uma experiência digital mais completa e personalizada.',
+      body: 'Mais possibilidades para a sua presença digital: para você que quer elevar a apresentação da sua marca com uma experiência digital mais completa e personalizada.',
       price: 1547.9,
       photo: '/images/catalog/inovexa-03-plus.webp',
       photoAlt: 'Arte “03. Inovexa Plus”: notebook mostrando um site escuro com uma fita roxa abstrata e o título “Ideias que inspiram”.',
@@ -559,7 +567,7 @@ export const catalog = {
       name: 'Business',
       kind: 'site' as const,
       tagline: 'Elegante e confiável.',
-      body: 'O equilíbrio ideal entre qualidade e investimento. Para empresas que desejam fortalecer imagem profissional, transmitir confiança e conquistar oportunidades pela internet.',
+      body: 'O equilíbrio ideal entre qualidade e investimento: para você que quer fortalecer a imagem profissional do seu negócio, transmitir confiança e conquistar oportunidades pela internet.',
       price: 1632.9,
       photo: '/images/catalog/inovexa-04-business.webp',
       photoAlt: 'Arte do catálogo com a faixa “04. Inovexa Business” e um notebook mostrando um site empresarial verde-escuro.',
@@ -569,7 +577,7 @@ export const catalog = {
       name: 'Pro',
       kind: 'site' as const,
       tagline: 'Sofisticado e ousado.',
-      body: 'Mais sofisticação para ir além. Para negócios que buscam presença digital diferenciada, maior personalização e atenção aos detalhes.',
+      body: 'Mais sofisticação para ir além: para você que quer uma presença digital diferenciada, com mais personalização e atenção aos detalhes.',
       price: 1926.9,
       photo: '/images/catalog/inovexa-05-pro.webp',
       photoAlt: 'Arte “05. Inovexa Pro”: notebook mostrando um site preto com ondas douradas e o título “Inovação em cada detalhe”.',
@@ -579,7 +587,7 @@ export const catalog = {
       name: 'Prime',
       kind: 'site' as const,
       tagline: 'Exclusivo e refinado.',
-      body: 'O mais alto nível da experiência Inovexa. Para empresas que procuram presença digital sofisticada, exclusiva e acabamento superior.',
+      body: 'O mais alto nível da experiência Inovexa: para você que procura uma presença digital sofisticada, exclusiva e com acabamento superior.',
       price: 2478.9,
       photo: '/images/catalog/inovexa-06-prime.webp',
       photoAlt: 'Arte “06. Inovexa Prime”: notebook mostrando um site escuro com uma montanha ao amanhecer e o título “O ápice da presença digital”.',
@@ -589,7 +597,7 @@ export const catalog = {
       name: 'Mousepad',
       kind: 'kit' as const,
       tagline: 'Sua marca presente em cada detalhe.',
-      body: 'Mousepads personalizados com a arte escolhida pelo cliente, ideais para empresas que desejam levar sua identidade visual para mesas de trabalho, escritórios e ambientes corporativos.',
+      body: 'Mousepads personalizados com a arte que você escolher, para levar a sua identidade visual às mesas de trabalho, aos escritórios e aos ambientes corporativos.',
       price: 382.9,
       photo: '/images/catalog/inovexa-07-mousepad.webp',
       photoAlt: 'Mousepad roxo e preto com a logo da Inovexa Studio ao lado de um mouse.',
@@ -600,7 +608,7 @@ export const catalog = {
       name: 'Deskpad',
       kind: 'kit' as const,
       tagline: 'Mais espaço para sua marca se destacar.',
-      body: 'Deskpads personalizados com a arte escolhida pelo cliente, oferecendo uma área ampla para destacar a identidade visual da empresa e transformar o ambiente de trabalho.',
+      body: 'Deskpads personalizados com a arte que você escolher: uma área ampla para destacar a sua identidade visual e transformar o ambiente de trabalho.',
       price: 468.9,
       photo: '/images/catalog/inovexa-08-deskpad.webp',
       photoAlt: 'Deskpad grande roxo e preto com a logo da Inovexa Studio, sob teclado e mouse.',
@@ -611,7 +619,7 @@ export const catalog = {
       name: 'Polo',
       kind: 'kit' as const,
       tagline: 'Profissionalismo e identidade em um só uniforme.',
-      body: 'Conjunto de 5 camisas polo personalizadas para equipes administrativas que desejam transmitir profissionalismo e fortalecer a identidade visual da empresa. Uma apresentação alinhada à sua marca em todos os detalhes.',
+      body: 'Conjunto de 5 camisas polo personalizadas para a sua equipe administrativa: profissionalismo e identidade visual alinhados à sua marca em todos os detalhes.',
       price: 456.9,
       photo: '/images/catalog/inovexa-09-polo.webp',
       photoAlt: 'Camisa polo preta com a logo da Inovexa Studio bordada no peito.',
@@ -622,7 +630,7 @@ export const catalog = {
       name: 'Uniforme operacional',
       kind: 'kit' as const,
       tagline: 'Equipe uniformizada, marca fortalecida.',
-      body: 'Conjunto de 5 uniformes personalizados (camiseta Dry-Fit + boné) para equipes operacionais que precisam de praticidade e identidade visual no dia a dia. Uma solução para manter sua equipe identificada e sua marca presente em cada atividade.',
+      body: 'Conjunto de 5 uniformes personalizados (camiseta Dry-Fit + boné) para a sua equipe operacional, com praticidade e identidade visual no dia a dia: a sua equipe identificada e a sua marca presente em cada atividade.',
       price: 468.9,
       photo: '/images/catalog/inovexa-10-uniforme.webp',
       photoAlt: 'Camiseta preta Dry-Fit e boné preto com a logo da Inovexa Studio.',
@@ -659,8 +667,8 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-001': {
     deadline: 'Cerca de 2 semanas',
     summary: 'A porta de entrada: site essencial, de uma página, para começar na internet sem grande investimento.',
-    forWho: 'Pequenos negócios e profissionais que querem começar a ter presença na internet sem um grande investimento.',
-    objective: 'Entregar um site bonito, funcional e acessível, que permita ao cliente apresentar o seu negócio na internet.',
+    forWho: 'Você que tem um pequeno negócio ou atende por conta própria e quer começar a ter presença na internet sem um grande investimento.',
+    objective: 'Entregar um site bonito, funcional e acessível que permita a você apresentar o seu negócio na internet.',
     includes: [
       'Site institucional simples, preferencialmente de uma página',
       'Apresentação da empresa e dos serviços',
@@ -675,8 +683,8 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-002': {
     deadline: 'Cerca de 2 semanas',
     summary: 'Site essencial ampliado, com mais seções e páginas para apresentar melhor a empresa.',
-    forWho: 'Empresas que precisam apresentar melhor os seus serviços e oferecer mais informação aos visitantes.',
-    objective: 'Proporcionar uma apresentação empresarial mais completa, permitindo que o visitante conheça melhor a empresa.',
+    forWho: 'Você que precisa apresentar melhor os seus serviços e oferecer mais informação a quem visita o seu site.',
+    objective: 'Proporcionar uma apresentação mais completa do seu negócio, para que quem visita conheça melhor a sua empresa.',
     includes: [
       'Site institucional com várias seções ou páginas',
       'Página inicial personalizada',
@@ -693,8 +701,8 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-003': {
     deadline: 'Cerca de 3 semanas',
     summary: 'Site profissional, com portfólio e mais recursos para apresentar produtos e diferenciais.',
-    forWho: 'Empresas que querem uma presença digital mais elaborada, com maior destaque para produtos, serviços e diferenciais.',
-    objective: 'Construir uma presença digital mais atrativa, completa e preparada para apresentar os diferenciais da empresa.',
+    forWho: 'Você que quer uma presença digital mais elaborada, com maior destaque para produtos, serviços e diferenciais.',
+    objective: 'Construir uma presença digital mais atrativa, completa e preparada para apresentar os seus diferenciais.',
     includes: [
       'Site institucional com estrutura ampliada',
       'Páginas personalizadas',
@@ -712,7 +720,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-004': {
     deadline: 'De 3 a 4 semanas',
     summary: 'Site empresarial completo: o carro-chefe, com estrutura, conteúdo e acabamento equilibrados.',
-    forWho: 'Empresas que querem transmitir profissionalismo, fortalecer a marca e apresentar os serviços de forma completa.',
+    forWho: 'Você que quer transmitir profissionalismo, fortalecer a sua marca e apresentar os serviços de forma completa.',
     objective:
       'Entregar uma solução empresarial equilibrada, com boa variedade de recursos, apresentação profissional e excelente custo-benefício.',
     includes: [
@@ -734,7 +742,7 @@ export const catalogPlans: Record<string, CatalogPlan> = {
   'INV-WEB-005': {
     deadline: 'De 3 a 4 semanas',
     summary: 'Site avançado, com projeto visual mais elaborado e mais recursos de apresentação.',
-    forWho: 'Empresas que querem uma presença digital diferenciada, com mais personalização, recursos e profundidade de apresentação.',
+    forWho: 'Você que quer uma presença digital diferenciada, com mais personalização, recursos e profundidade de apresentação.',
     objective:
       'Oferecer uma experiência digital mais sofisticada, com recursos adicionais e maior liberdade de apresentação.',
     includes: [
@@ -755,9 +763,9 @@ export const catalogPlans: Record<string, CatalogPlan> = {
     deadline: 'De 3 a 4 semanas',
     summary: 'Solução premium: projeto visual personalizado, catálogo avançado e acabamento superior.',
     forWho:
-      'Empresas que querem um projeto digital com alto nível de personalização, apresentação visual e recursos.',
+      'Você que quer um projeto digital com alto nível de personalização, apresentação visual e recursos.',
     objective:
-      'Proporcionar uma presença digital premium, com projeto visual diferenciado e maior capacidade de atender às necessidades específicas da empresa.',
+      'Proporcionar uma presença digital premium, com projeto visual diferenciado e maior capacidade de atender às necessidades específicas do seu negócio.',
     includes: [
       'Desenvolvimento visual altamente personalizado',
       'Estrutura ampla de páginas e conteúdos',
@@ -877,7 +885,7 @@ export const planFinder = {
       q: 'Quanta personalização visual?',
       options: [
         { label: 'Seguir o padrão, com a nossa direção', step: 1 },
-        { label: 'Ajustar a identidade da empresa', step: 2 },
+        { label: 'Ajustar a identidade da sua empresa', step: 2 },
         { label: 'Projeto visual sob medida, com detalhes próprios', step: 3 },
       ],
     },
@@ -975,7 +983,7 @@ export const company = {
   body: 'A Inovavexa Studio foi fundada em 2026, em São Paulo, por dois sócios: uma empresa online, sem endereço fixo, que atende de onde estiver. Não somos apenas um estúdio de sites. Somos a empresa que resolve a presença digital do seu negócio — site, conteúdo, identidade e materiais personalizados — com o site no centro de tudo. Cada projeto é desenvolvido do conteúdo ao código.',
   values: [
     { title: 'Atenção ao detalhe', body: 'Um espaçamento incorreto ou um botão lento custa confiança. Revisamos tudo antes de publicar.' },
-    { title: 'Clareza antes do estilo', body: 'Se o visitante não entende o que a empresa faz em cinco segundos, nenhum efeito visual resolve.' },
+    { title: 'Clareza antes do estilo', body: 'Se o visitante não entende o que o seu negócio faz em cinco segundos, nenhum efeito visual resolve.' },
     { title: 'Parceria no projeto', body: 'Explicamos o critério de cada escolha e entregamos o projeto pronto para a sua equipe dar continuidade.' },
   ],
 }
@@ -1101,7 +1109,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Orçamentos e propostas',
         paragraphs: [
-          'O pedido de orçamento pelo site é o início de uma conversa. Escopo, prazo e valor são definidos caso a caso, direto com o cliente, e só valem depois de uma proposta aceita pelas duas partes.',
+          'O pedido de orçamento pelo site é o início de uma conversa. Escopo, prazo e valor são definidos caso a caso, direto com você, e só valem depois de uma proposta aceita pelas duas partes.',
           'Nenhum valor é cobrado pelo envio do formulário ou pelo atendimento inicial.',
         ],
       },
@@ -1109,7 +1117,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
         title: 'Serviços e plano mensal',
         paragraphs: [
           'O site tem um valor único, pago à vista. A manutenção é feita por um plano mensal pago à Inovavexa Studio, que inclui hospedagem, domínio, manutenção, pequenos ajustes e suporte. O valor do plano é definido na proposta conforme o tamanho do site e o suporte combinado.',
-          'Textos e identidade visual são produzidos de acordo com o que o cliente precisar e autorizar. Nada é publicado sem a aprovação dele.',
+          'Textos e identidade visual são produzidos de acordo com o que você precisar e autorizar. Nada é publicado sem a sua aprovação.',
         ],
       },
       {
@@ -1121,7 +1129,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Código e propriedade',
         paragraphs: [
-          'O código do site é da Inovavexa Studio. O cliente recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se o cliente preferir ficar com o código, o repositório é transferido com 30 dias de garantia e a hospedagem passa a ser contratada por ele.',
+          'O código do site é da Inovavexa Studio. Você recebe acesso ao repositório no GitHub para acompanhar e conferir o projeto. Se preferir ficar com o código, o repositório é transferido com 30 dias de garantia e a hospedagem passa a ser contratada por você.',
         ],
       },
       {

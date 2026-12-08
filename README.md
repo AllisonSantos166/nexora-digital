@@ -4,6 +4,10 @@ Site do estúdio de criação de sites Inovavexa Studio: preto e roxo, com o log
 o fundo fornecidos pela marca. Todo o texto fica em `src/content.ts`; o catálogo
 é uma lista que vira mensagem no WhatsApp.
 
+Uma só voz em toda a copy: o estúdio fala em primeira pessoa do plural ("nós"),
+e o leitor é sempre "você" ("o seu negócio", "a sua empresa") — nunca "o
+cliente", "a empresa" ou "quem deseja" no lugar de quem está lendo.
+
 Não há número, preço, prazo, cliente, depoimento, endereço ou pessoa inventados
 no site: preços e quantidades do catálogo vêm das artes e das tabelas da própria
 loja, e o resto entra em `src/content.ts` somente quando a empresa fornecer os
@@ -13,7 +17,7 @@ valores reais.
 
 | Caminho | O que é |
 |---|---|
-| `/` | Hero, "Para quem criamos soluções digitais?", "Por que a Inovavexa?", como um projeto acontece, convite final |
+| `/` | Hero, "Três formatos de site para o seu negócio", "Por que a Inovavexa?", como um projeto acontece, convite final |
 | `/servicos` | Explorador de etapas (hotspots + abas com setas) e princípios de trabalho |
 | `/catalogo` | Seis categorias de site e quatro kits, arte, preço, lista que vira mensagem no WhatsApp, guia por intenção, recomendador e comparativo |
 | `/solucoes` | Os dois formatos: site institucional e landing page |

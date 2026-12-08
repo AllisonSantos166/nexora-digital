@@ -20,7 +20,7 @@ const caption: Record<Segment, string> = {
   catalogo: 'Catálogo digital',
 }
 
-/** "Para quem criamos soluções digitais?": the three formats, each with a preview and structure. */
+/** "Três formatos de site para o seu negócio": the three formats, each with a preview and structure. */
 export function Audiences() {
   return (
     <section aria-labelledby="audiences-title" className="pb-10 pt-24 sm:pb-12 sm:pt-32">
@@ -29,8 +29,8 @@ export function Audiences() {
           <SectionHeading
             id="audiences-title"
             eyebrow="Formatos"
-            title="Para quem criamos soluções digitais?"
-            body="Quem podemos ajudar? Conheça os negócios que podemos transformar. Três formatos de site, cada um com uma estrutura própria — as imagens mostram o tipo de página que o seu projeto recebe."
+            title="Três formatos de site para o seu negócio"
+            body="Cada um deles pode ser o que você procura. Abaixo, o tipo de página que a sua empresa recebe em cada formato."
             size="md"
           />
         </Reveal>
