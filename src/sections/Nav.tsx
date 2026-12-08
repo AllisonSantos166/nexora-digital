@@ -1,13 +1,14 @@
-import { Menu } from 'lucide-react'
+import { Menu, MessageCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
-import { ButtonLink, IconButton } from '../components/Button'
+import { ButtonLink, IconButton, buttonClass } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
 import { VenomButton } from '../components/VenomButton'
-import { cta, nav } from '../content'
+import { contact, cta, nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
+import { whatsappUrl } from '../lib/whatsapp'
 
 export function Nav() {
   const { path } = useLocation()
@@ -86,10 +87,21 @@ export function Nav() {
               )
             })}
           </ul>
-          <div className="mt-auto pt-6">
+          <div className="mt-auto flex flex-col gap-3 pt-6">
             <ButtonLink href={cta.href} size="lg" className="w-full">
               {cta.label}
             </ButtonLink>
+            {/* The phone's WhatsApp shortcut: the floating pill is hidden at this
+                width, because it would sit over the text column. */}
+            <a
+              href={whatsappUrl(contact.whatsappMessage)}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass('secondary', 'lg', 'w-full')}
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              {contact.whatsappCta}
+            </a>
           </div>
         </nav>
       </Sheet>

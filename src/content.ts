@@ -1011,6 +1011,9 @@ export const contact = {
   eyebrow: 'Contato',
   title: 'Fale com a Inovavexa',
   body: 'Orçamento, suporte, parceria ou uma dúvida: conte o que precisa. Respondemos em até um dia útil no WhatsApp e em até dois dias úteis por e-mail.',
+  whatsappCta: 'Falar no WhatsApp',
+  whatsappMessage:
+    'Olá! Gostaria de falar com a Inovavexa Studio sobre um projeto de site para a minha empresa.',
   support: {
     title: 'Suporte e assuntos gerais',
     body: 'Para dúvidas, ajustes e assuntos que não envolvam o fechamento de uma proposta.',
