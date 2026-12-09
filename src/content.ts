@@ -1048,13 +1048,14 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
   privacy: {
     eyebrow: 'Privacidade',
     title: 'Política de privacidade',
-    updated: 'Atualizada em novembro de 2026.',
+    updated: 'Atualizada em dezembro de 2026.',
     sections: [
       {
         title: 'Quais dados coletamos',
         paragraphs: [
           'Coletamos apenas o que você preenche nos formulários do site: nome, e-mail, empresa ou projeto, cargo e o conteúdo da mensagem. Se você informar um telefone ou WhatsApp, ele também é usado para o atendimento.',
-          'Os formulários não enviam nada para um servidor nosso. Ao concluir, o resumo é montado e aberto no seu WhatsApp (ou no seu aplicativo de e-mail) para você conferir e enviar. O envio só acontece quando você confirma no aplicativo.',
+          'Os formulários não gravam nada em um banco de dados nosso. Ao concluir, o resumo é montado e aberto no seu WhatsApp (ou no seu aplicativo de e-mail) para você conferir e enviar. Junto com isso, uma cópia do pedido é enviada por e-mail para o nosso atendimento, para não se perder se você fechar a janela antes de enviar.',
+          'Essa cópia passa por um serviço de envio de e-mail, que apenas entrega a mensagem para nós e não usa os dados para outra finalidade.',
           'Não pedimos CPF, dados de pagamento ou qualquer informação sensível. O site não cria cadastro nem login.',
         ],
       },
@@ -1075,7 +1076,7 @@ export const legal: { privacy: LegalDoc; terms: LegalDoc; cookies: LegalDoc } = 
       {
         title: 'Quem tem acesso',
         paragraphs: [
-          'Apenas as pessoas da Inovavexa Studio que atendem o seu contato. O site roda em um serviço de hospedagem que processa as informações necessárias para mantê-lo no ar.',
+          'Apenas as pessoas da Inovavexa Studio que atendem o seu contato. O site roda em um serviço de hospedagem que processa as informações necessárias para mantê-lo no ar, e o aviso de formulário passa por um serviço de envio de e-mail, que só entrega a mensagem.',
         ],
       },
       {

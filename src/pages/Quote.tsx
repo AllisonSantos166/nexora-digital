@@ -11,6 +11,7 @@ import { Field, Input, Textarea } from '../components/Field'
 import { Streaks } from '../components/Streaks'
 import { Eyebrow } from '../components/Typography'
 import { catalog, contactInfo, quote } from '../content'
+import { sendLead } from '../lib/lead'
 import { Link, useLocation } from '../lib/router'
 import { useStored } from '../lib/store'
 import { PROJECT_TYPES, hasErrors, validateQuote, validateQuoteStep1, validateQuoteStep2 } from '../lib/validate'
@@ -106,6 +107,7 @@ export function Quote() {
     }
     const text = message(draft)
     openWhatsApp(text)
+    sendLead({ kind: 'orcamento', ...draft, segmentLabel: segmentLabel(draft.segment) })
     setReceipt({ name: draft.name, email: draft.email, segment: draft.segment, at: new Date().toISOString(), message: text })
     clearDraft()
     setStep(0)
@@ -259,7 +261,7 @@ export function Quote() {
                     ))}
                   </dl>
                   <p className="text-[13px] text-faint">
-                    O resumo abre no seu WhatsApp já escrito: nada é enviado sem você confirmar. Seu rascunho fica neste dispositivo. Veja a{' '}
+                    O resumo abre no seu WhatsApp já escrito e uma cópia vai por e-mail para o nosso atendimento, para o pedido não se perder. Seu rascunho fica neste dispositivo. Veja a{' '}
                     <Link href="/privacidade" className="text-soft underline underline-offset-4 hover:text-white">
                       política de privacidade
                     </Link>

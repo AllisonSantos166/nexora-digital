@@ -14,7 +14,7 @@ confirmados no atendimento, antes de qualquer cobrança.
 - [Catálogo](https://inovavexastudio.vercel.app/catalogo): seis categorias de site e quatro kits, com valor de referência e simulação de orçamento pelo WhatsApp.
 - [Soluções](https://inovavexastudio.vercel.app/solucoes): site institucional, landing page e catálogo digital.
 - [Empresa](https://inovavexastudio.vercel.app/empresa): apresentação do estúdio, valores e cronograma do projeto.
-- [Orçamento](https://inovavexastudio.vercel.app/orcamento): briefing em três passos, sem enviar nada a um servidor.
+- [Orçamento](https://inovavexastudio.vercel.app/orcamento): briefing em três passos, que abre no WhatsApp e manda uma cópia do pedido por e-mail.
 - [Contato](https://inovavexastudio.vercel.app/contato): WhatsApp, e-mail de suporte e e-mail comercial.
 
 ## Catálogo de sites
@@ -36,6 +36,6 @@ com a equipe no atendimento.
 ## Contato e documentos
 
 - [WhatsApp](https://wa.me/5511947602467): atendimento, com resposta em até um dia útil.
-- [Privacidade](https://inovavexastudio.vercel.app/privacidade): quais dados os formulários usam e o que fica no navegador.
+- [Privacidade](https://inovavexastudio.vercel.app/privacidade): quais dados os formulários enviam e o que fica no navegador.
 - [Termos de uso](https://inovavexastudio.vercel.app/termos): condições do site e do pedido de orçamento.
 - [Cookies](https://inovavexastudio.vercel.app/cookies): o site não usa cookies de rastreamento.

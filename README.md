@@ -57,9 +57,12 @@ o link reabre a mesma lista, pode ser copiado pelo botão da barra fixa e o
   proposta", gera uma folha branca com o escopo, o que não está incluído, o
   valor e as perguntas do plano (as regras estão em `src/styles.css`,
   `@media print`).
-- A origem pública (`https://inovavexastudio.vercel.app`) aparece em
-  `src/lib/seo.ts`, `index.html`, `robots.txt` e `sitemap.xml`. Ao mudar para um
-  domínio próprio, troque nos quatro.
+- A origem pública (`https://inovavexastudio.vercel.app`) aparece em sete
+  arquivos: `src/lib/seo.ts`, `index.html`, `public/robots.txt`,
+  `public/sitemap.xml`, `public/llms.txt`, `public/.well-known/ai-catalog.json`
+  e `public/.well-known/ard.json` (mais este README). Ao mudar para um domínio
+  próprio, troque nos sete. Escolha um endereço só (`www` ou sem `www`) e
+  redirecione o outro para ele, para o Google não ver duas cópias do site.
 
 ## Rodar
 
@@ -88,16 +91,31 @@ Os scripts em `scripts/` são executados com `node`:
 
 ## Formulários
 
-O briefing e o contato não enviam nada para um servidor: eles montam o texto e
-abrem o WhatsApp (ou o e-mail) do visitante, que confirma o envio no aplicativo.
-O Worker (`src/worker/index.ts`) expõe as rotas abaixo, validadas com as mesmas
-regras do navegador (`src/lib/validate.ts`), prontas para um dia receberem um
-destino (CRM, caixa de entrada ou uma tabela D1). Nada é armazenado no servidor.
+O briefing e o contato montam o texto e abrem o WhatsApp (ou o e-mail) do
+visitante, que confirma o envio no aplicativo. Antes disso, os dois mandam o
+mesmo pedido para `POST /api/lead` (`api/lead.ts`, uma função da Vercel): a
+função valida com as mesmas regras do navegador (`src/lib/leadMail.ts` chama
+`src/lib/validate.ts`) e envia um aviso por e-mail para o atendimento, para o
+pedido não se perder se o visitante fechar o WhatsApp sem enviar.
 
-| Rota | Formulário |
+A cópia nunca bloqueia a janela do WhatsApp: sem destino configurado, a rota
+responde 503 e a página funciona como antes. Nada fica em banco de dados — o
+aviso é um e-mail na caixa de destino.
+
+| Variável (Vercel) | Para quê |
 |---|---|
-| `POST /api/orcamento` | Orçamento |
-| `POST /api/contact` | Contato |
+| `RESEND_API_KEY` | chave do Resend (resend.com), o serviço que entrega o aviso |
+| `LEAD_TO` | caixa que recebe os avisos, por exemplo `comercial@inovavexastudio.com` |
+| `LEAD_FROM` | remetente verificado no Resend; sem ela, usa `onboarding@resend.dev` |
+
+O Worker (`src/worker/index.ts`) repete as rotas do formulário para o
+`bun run dev`: ele valida e imprime o pedido no console, sem enviar e-mail.
+
+| Rota | O que faz |
+|---|---|
+| `POST /api/lead` | Aviso por e-mail do orçamento e do contato (na Vercel; no Worker, só o log) |
+| `POST /api/orcamento` | Valida o orçamento (Worker, `bun run dev`) |
+| `POST /api/contact` | Valida o contato (Worker, `bun run dev`) |
 | `GET /api/health` | `{ ok: true }` |
 
 Salvo em localStorage (chaves `inovavexa:*`, `src/lib/store.ts`): rascunho e

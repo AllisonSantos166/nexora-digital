@@ -9,6 +9,7 @@ import { ChoiceGroup, SuccessMark } from '../components/Controls'
 import { Field, Input, Textarea } from '../components/Field'
 import { PageHeader } from '../components/PageHeader'
 import { contact, contactInfo } from '../content'
+import { sendLead } from '../lib/lead'
 import { useLocation } from '../lib/router'
 import { useStored } from '../lib/store'
 import { TOPICS, hasErrors, validateContact } from '../lib/validate'
@@ -54,6 +55,7 @@ export function Contact() {
       v.message,
     ].join('\n')
     openWhatsApp(text)
+    sendLead({ kind: 'contato', ...v, topicLabel: topic })
     setSent({ message: text, mail: mailtoUrl(`${topic} — ${v.name}`, text) })
     setV(empty)
   }
@@ -137,7 +139,7 @@ export function Contact() {
                     {(p) => <Textarea {...p} value={v.message} onChange={(e) => set('message', e.target.value)} />}
                   </Field>
                 </div>
-                <p className="text-[13px] text-faint">A mensagem abre no seu WhatsApp já escrita. Nada é enviado sem você confirmar.</p>
+                <p className="text-[13px] text-faint">A mensagem abre no seu WhatsApp já escrita e uma cópia vai por e-mail para o nosso atendimento.</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Button type="submit" size="lg">
                     <MessageCircle className="size-4" aria-hidden />
