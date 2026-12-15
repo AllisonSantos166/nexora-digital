@@ -20,7 +20,12 @@ export function Why() {
         <Reveal>
           <div className="depth relative isolate overflow-hidden rounded-panel border border-white/12 bg-[#0a0512]/55 p-7 sm:p-10 lg:p-14">
             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_85%_0%,rgba(139,92,246,0.18),transparent_70%)]" aria-hidden />
-            <div className="grid gap-10 lg:grid-cols-[0.95fr_1.25fr] lg:gap-14">
+            {/*
+              The heading fills the top of the panel and the topics run in two
+              columns. A single column beside the title left a tall empty strip
+              on wide screens, because the list is far longer than the heading.
+            */}
+            <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-14">
               <div className="flex flex-col items-start">
                 <Eyebrow>Por que a Inovavexa</Eyebrow>
                 <h2 id="why-title" className="display mt-4 text-balance text-[32px] sm:text-[38px] lg:text-[42px]">
@@ -30,27 +35,29 @@ export function Why() {
                     </span>
                   ))}
                 </h2>
-                <p className="mt-5 text-pretty text-[16px] leading-[1.6] text-muted">{why.lead}</p>
-                <TextLink href="/servicos" className="mt-6">
-                  Ver como trabalhamos
-                </TextLink>
-                <LogoMark className="mt-10 size-16 rounded-[18px] ring-1 ring-white/20 lg:mt-auto" />
               </div>
-
-              <ol className="flex flex-col divide-y divide-white/[0.09] border-t border-white/[0.09]">
-                {why.topics.map((topic, i) => (
-                  <li key={topic.title} className="grid gap-2 py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
-                    <span className="text-[13px] font-medium tabular-nums text-violet-text/80">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h3 className="text-[17px] font-medium tracking-[-0.01em] text-white">{topic.title}</h3>
-                      <p className="mt-1.5 text-pretty text-[15px] leading-[1.6] text-muted">{topic.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div className="flex flex-col items-start">
+                <p className="text-pretty text-[16px] leading-[1.6] text-muted">{why.lead}</p>
+                <div className="mt-6 flex w-full items-center justify-between gap-6">
+                  <TextLink href="/servicos">Ver como trabalhamos</TextLink>
+                  <LogoMark className="size-14 rounded-[16px] ring-1 ring-white/20" />
+                </div>
+              </div>
             </div>
+
+            <ol className="mt-10 grid md:grid-cols-2 md:gap-x-12">
+              {why.topics.map((topic, i) => (
+                <li key={topic.title} className="grid gap-2 border-t border-white/[0.09] py-5 sm:grid-cols-[2.5rem_1fr] sm:gap-4">
+                  <span className="text-[13px] font-medium tabular-nums text-violet-text/80">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-[17px] font-medium tracking-[-0.01em] text-white">{topic.title}</h3>
+                    <p className="mt-1.5 text-pretty text-[15px] leading-[1.6] text-muted">{topic.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </Reveal>
       </Container>
